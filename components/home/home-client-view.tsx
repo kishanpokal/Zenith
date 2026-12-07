@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import { Navigation } from "@/components/navigation";
 import { HeroSection } from "@/components/hero-section";
 import { SelectedWork } from "@/components/selected-work";
@@ -28,30 +29,51 @@ export function HomeClientView({
   initialProjects,
   initialSettings,
 }: HomeClientViewProps) {
+  const [settings, setSettings] = useState(initialSettings);
   const [selectedShowreel, setSelectedShowreel] = useState<Project | null>(null);
-  const [inquiryPackage, setInquiryPackage] = useState<string>("Talking-Head Reels");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [inquiryPackage, setInquiryPackage] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    setSettings(initialSettings);
+  }, [initialSettings]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/settings", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((fresh) => {
+        if (active && fresh && fresh.pricing) {
+          setSettings(fresh);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const heroProject: Project =
     initialProjects.find((p) => p.featured) ||
     initialProjects[0];
 
   const openHeroShowreel = () => {
-    if (initialSettings?.hero?.youtubeId) {
+    if (settings?.hero?.youtubeId) {
       const isShort =
-        initialSettings?.hero?.youtubeUrl?.includes("shorts") ||
+        settings?.hero?.youtubeUrl?.includes("shorts") ||
         heroProject?.aspectRatio === "9:16";
       setSelectedShowreel({
         id: "hero-showreel",
         title:
-          initialSettings.hero.title ||
+          settings.hero.title ||
           (isShort ? "Featured Reel" : "2026 Master Editorial Showreel"),
-        youtubeId: initialSettings.hero.youtubeId,
-        videoSrc: initialSettings.hero.youtubeUrl,
+        youtubeId: settings.hero.youtubeId,
+        videoSrc: settings.hero.youtubeUrl,
         aspectRatio: isShort ? "9:16" : "16:9",
         category: isShort ? "Short-Form / Reel" : "Showreel",
         clientContext: "Flagship Showreel",
-        description: initialSettings.hero.subheadline || "",
-        thumbnail: initialSettings.hero.thumbnail,
+        description: settings.hero.subheadline || "",
+        thumbnail: settings.hero.thumbnail,
       } as Project);
     } else {
       setSelectedShowreel(heroProject);
@@ -63,38 +85,43 @@ export function HomeClientView({
   };
 
   const heroAspectRatio: "9:16" | "16:9" =
-    initialSettings?.hero?.aspectRatio === "16:9" &&
-    !initialSettings?.hero?.youtubeUrl?.includes("shorts")
+    settings?.hero?.aspectRatio === "16:9" &&
+    !settings?.hero?.youtubeUrl?.includes("shorts")
       ? "16:9"
       : "9:16";
 
   return (
-    <SmoothScroll>
+    <MotionConfig reducedMotion="user">
+      <SmoothScroll>
       {/* Studio Ident Preloader */}
       <CinematicPreloader />
 
       {/* Razor-thin Top Scroll Progress Bar */}
       <ScrollProgressBar />
 
-      <main className="min-h-screen bg-[#09090B] text-[#F4F4F6] selection:bg-[#D4AF37] selection:text-[#09090B]">
+      <main className="min-h-screen bg-[#090909] text-[#F5F0E8] selection:bg-[#C49A5A] selection:text-[#090909]">
         {/* Navigation & Floating Mobile Bar */}
-        <Navigation isLightboxOpen={!!selectedShowreel} />
+        <Navigation
+          isLightboxOpen={!!selectedShowreel}
+          onMobileMenuChange={setIsMobileMenuOpen}
+        />
 
         {/* SECTION 1: Above-the-fold Hero + Instant Showreel Stage */}
         <HeroSection
           onOpenShowreelModal={openHeroShowreel}
-          featuredThumbnail={initialSettings?.hero?.thumbnail || heroProject?.thumbnail}
-          featuredTitle={initialSettings?.hero?.title || heroProject?.title}
+          featuredThumbnail={settings?.hero?.thumbnail || heroProject?.thumbnail}
+          featuredTitle={settings?.hero?.title || heroProject?.title}
           videoUrl={
-            initialSettings?.hero?.youtubeUrl ||
+            settings?.hero?.youtubeUrl ||
             (heroProject?.youtubeId
               ? `https://www.youtube.com/watch?v=${heroProject.youtubeId}`
               : undefined)
           }
-          headline={initialSettings?.hero?.headline}
-          headlineHighlight={initialSettings?.hero?.headlineHighlight}
-          subheadline={initialSettings?.hero?.subheadline}
+          headline={settings?.hero?.headline}
+          headlineHighlight={settings?.hero?.headlineHighlight}
+          subheadline={settings?.hero?.subheadline}
           aspectRatio={heroAspectRatio}
+          isOverlayOpen={!!selectedShowreel || isMobileMenuOpen}
         />
 
         {/* SECTION 2: Curated Work Showcase (16:9 Long-Form & Commercials) */}
@@ -107,20 +134,20 @@ export function HomeClientView({
         <VerticalReelsSection
           projects={initialProjects}
           onSelectProject={(p) => setSelectedShowreel(p)}
-          retentionReelIds={initialSettings?.retentionReels?.reelIds}
+          retentionReelIds={settings?.retentionReels?.reelIds}
         />
 
         {/* SECTION 4: Inside the Timeline: The Editing Craft & Interactive Before/After */}
         <BeforeAfter
-          headline={initialSettings?.beforeAfter?.headline}
-          headlineHighlight={initialSettings?.beforeAfter?.headlineHighlight}
-          subheadline={initialSettings?.beforeAfter?.subheadline}
-          beforeImage={initialSettings?.beforeAfter?.beforeImage}
-          afterImage={initialSettings?.beforeAfter?.afterImage}
-          beforeLabel={initialSettings?.beforeAfter?.beforeLabel}
-          afterLabel={initialSettings?.beforeAfter?.afterLabel}
-          beforeNotice={initialSettings?.beforeAfter?.beforeNotice}
-          footerNote={initialSettings?.beforeAfter?.footerNote}
+          headline={settings?.beforeAfter?.headline}
+          headlineHighlight={settings?.beforeAfter?.headlineHighlight}
+          subheadline={settings?.beforeAfter?.subheadline}
+          beforeImage={settings?.beforeAfter?.beforeImage}
+          afterImage={settings?.beforeAfter?.afterImage}
+          beforeLabel={settings?.beforeAfter?.beforeLabel}
+          afterLabel={settings?.beforeAfter?.afterLabel}
+          beforeNotice={settings?.beforeAfter?.beforeNotice}
+          footerNote={settings?.beforeAfter?.footerNote}
         />
 
         {/* SECTION 5: Streamlined Services, 4-Step Process & Transparent Packages */}
@@ -128,7 +155,7 @@ export function HomeClientView({
         <ProcessSection />
         <PricingSection
           onSelectPackage={handleSelectPackage}
-          pricingSettings={initialSettings?.pricing}
+          pricingSettings={settings?.pricing}
         />
 
         {/* SECTION 6: Client Proof, FAQ & Direct Booking CTA */}
@@ -136,8 +163,8 @@ export function HomeClientView({
         <FAQSection />
         <ContactSection
           initialPackage={inquiryPackage}
-          plans={initialSettings?.pricing?.plans}
-          currencySymbol={initialSettings?.pricing?.currencySymbol}
+          plans={settings?.pricing?.plans}
+          currencySymbol={settings?.pricing?.currencySymbol}
         />
 
         {/* Footer */}
@@ -152,5 +179,6 @@ export function HomeClientView({
         )}
       </main>
     </SmoothScroll>
+    </MotionConfig>
   );
 }

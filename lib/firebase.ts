@@ -31,6 +31,8 @@ export const auth = getAuth(app);
 const PROJECTS_COLLECTION = "portfolio_projects";
 const VAULT_CONFIG_COLLECTION = "admin_config";
 const VAULT_CONFIG_DOC = "secret_vault";
+const SHOWCASE_SETTINGS_COLLECTION = "showcase_settings";
+const SHOWCASE_SETTINGS_DOC = "main";
 const LEADS_COLLECTION = "leads";
 const DEFAULT_URL_TOKEN = process.env.ADMIN_SECRET_TOKEN || "zenith-vault-2026";
 
@@ -200,4 +202,41 @@ export async function saveLeadToDb(lead: ContactLead): Promise<string> {
     console.warn("Firestore lead persistence warning:", error);
     return `fallback-${Date.now()}`;
   }
+}
+
+/**
+ * Fetch showcase & pricing settings document from Firestore ('showcase_settings/main').
+ * Returns null if the document does not exist or cannot be fetched.
+ */
+export async function getShowcaseSettingsFromDb(): Promise<Record<string, any> | null> {
+  try {
+    const docRef = doc(db, SHOWCASE_SETTINGS_COLLECTION, SHOWCASE_SETTINGS_DOC);
+    const docSnap = await getDoc(docRef);
+    if (!docSnap.exists()) {
+      return null;
+    }
+    return docSnap.data() as Record<string, any>;
+  } catch (error) {
+    console.warn("Firestore showcase settings fetch error:", error);
+    return null;
+  }
+}
+
+/**
+ * Persist showcase & pricing settings into Firestore ('showcase_settings/main').
+ * Requires authenticated Firebase Admin session per firestore.rules.
+ */
+export async function saveShowcaseSettingsToDb(
+  settings: Record<string, any>
+): Promise<boolean> {
+  const docRef = doc(db, SHOWCASE_SETTINGS_COLLECTION, SHOWCASE_SETTINGS_DOC);
+  await setDoc(
+    docRef,
+    {
+      ...settings,
+      updatedAt: new Date().toISOString(),
+    },
+    { merge: true }
+  );
+  return true;
 }

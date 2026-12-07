@@ -94,19 +94,22 @@ export function formatPlanPrice(
   price: string | number | undefined | null,
   currencySymbol: string = "$"
 ): string {
+  const symbol = (currencySymbol || "$").trim() || "$";
   if (price === undefined || price === null) return "CUSTOM";
   const str = String(price).trim();
   if (!str || /^custom$/i.test(str)) return "CUSTOM";
 
-  // If purely numeric e.g. "299" or "299.00"
-  if (/^\d+(\.\d+)?$/.test(str)) {
-    return `${currencySymbol}${str}`;
+  // Pure numeric value (with optional commas/decimals), e.g. "299" or "2,999" or "299.00"
+  if (/^\d[\d,]*(?:\.\d+)?$/.test(str)) {
+    return `${symbol}${str}`;
   }
 
-  // If starts with an existing currency symbol followed by numbers
-  const match = str.match(/^([$€£₹¥]|C\$|A\$|AED\s*)?\s*(\d+(\.\d+)?)(.*)$/i);
-  if (match && match[2]) {
-    return `${currencySymbol}${match[2]}${match[4] || ""}`;
+  // Starts with an existing currency symbol or code followed by a number
+  const match = str.match(
+    /^(?:C\$|A\$|[$€£₹¥]|(?:USD|EUR|GBP|INR|AED|CHF|Rs\.?)\s*)?\s*(\d[\d,]*(?:\.\d+)?)(.*)$/i
+  );
+  if (match && match[1]) {
+    return `${symbol}${match[1]}${match[2] || ""}`;
   }
 
   return str;

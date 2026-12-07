@@ -11,8 +11,6 @@ import {
   Copy,
   Check,
   Film,
-  Clock,
-  Music,
   Scissors,
   Sparkles,
   Layers,
@@ -54,6 +52,7 @@ export function AdminVideoPreviewModal({
   if (!project) return null;
 
   const isVertical = project.aspectRatio === "9:16";
+  const isPublished = project.published !== false;
   const youtubeUrl = project.youtubeId
     ? `https://www.youtube.com/watch?v=${project.youtubeId}`
     : project.videoSrc;
@@ -70,79 +69,54 @@ export function AdminVideoPreviewModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-2xl animate-in fade-in duration-200 select-none overflow-y-auto"
+      aria-label={`Preview ${project.title}`}
+      className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 backdrop-blur-md animate-in fade-in duration-150 overflow-y-auto"
+      style={{ backgroundColor: "var(--adm-backdrop)" }}
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-6xl bg-[#121216] border border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92vh]"
+        className="relative w-full max-w-5xl bg-[var(--adm-surface)] border border-[var(--adm-border-strong)] rounded-2xl shadow-[var(--adm-shadow-lg)] overflow-hidden flex flex-col my-auto max-h-[92vh]"
       >
-        {/* MODAL HEADER */}
-        <header className="px-5 py-4 border-b border-white/[0.08] bg-[#09090B]/80 flex items-center justify-between gap-4 shrink-0">
+        {/* Header */}
+        <header className="px-5 py-4 border-b border-[var(--adm-border)] bg-[var(--adm-bg-subtle)] flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[var(--adm-accent-soft)] border border-[var(--adm-accent-border)] flex items-center justify-center text-[var(--adm-accent)] shrink-0">
               <Film className="w-4 h-4" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="font-display font-bold text-base sm:text-lg text-white uppercase tracking-tight truncate">
+                <h2 className="font-semibold text-base sm:text-lg text-[var(--adm-text)] truncate">
                   {project.title}
                 </h2>
-                <span className="px-2 py-0.5 rounded-sm bg-[#09090B] border border-white/[0.08] text-[9px] font-mono text-[#D4AF37] uppercase">
-                  {project.category}
+                <span className="px-2 py-0.5 rounded-md bg-[var(--adm-accent-soft)] text-[var(--adm-accent)] text-xs font-medium">
+                  {project.category === "Short-Form / Reel"
+                    ? "Shorts & Reels"
+                    : project.category}
                 </span>
-                <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#09090B] border border-white/[0.08] text-[9px] font-mono text-white/50 uppercase">
-                  {isVertical ? <Smartphone className="w-3 h-3" /> : <Monitor className="w-3 h-3" />}
-                  <span>{project.aspectRatio}</span>
-                </span>
-                <span
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[9px] font-mono uppercase font-semibold ${
-                    project.published !== false
-                      ? "bg-emerald-500/15 border border-emerald-500/30 text-emerald-400"
-                      : "bg-amber-500/15 border border-amber-500/30 text-amber-400"
-                  }`}
-                >
-                  {project.published !== false ? (
-                    <>
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>Live on Website</span>
-                    </>
+                <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--adm-surface-2)] border border-[var(--adm-border)] text-xs text-[var(--adm-text-2)] font-mono">
+                  {isVertical ? (
+                    <Smartphone className="w-3 h-3" />
                   ) : (
-                    <>
-                      <EyeOff className="w-2.5 h-2.5" />
-                      <span>Draft (Admin Only)</span>
-                    </>
+                    <Monitor className="w-3 h-3" />
                   )}
+                  <span>{project.aspectRatio}</span>
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Quick Header Actions */}
           <div className="flex items-center gap-2 shrink-0">
-            {onTogglePublish && (
-              <button
-                type="button"
-                onClick={() => onTogglePublish(project)}
-                className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-mono uppercase transition-colors border ${
-                  project.published !== false
-                    ? "bg-amber-500/10 border-amber-500/30 text-amber-400 hover:bg-amber-500/20"
-                    : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20"
-                }`}
-                title="Toggle public visibility"
+            {youtubeUrl && (
+              <a
+                href={youtubeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hidden sm:inline-flex adm-btn-secondary min-h-[36px] py-1.5 px-3 text-xs"
               >
-                {project.published !== false ? (
-                  <>
-                    <EyeOff className="w-3.5 h-3.5" />
-                    <span>Hide from Public</span>
-                  </>
-                ) : (
-                  <>
-                    <Eye className="w-3.5 h-3.5" />
-                    <span>Make Public</span>
-                  </>
-                )}
-              </button>
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>YouTube</span>
+              </a>
             )}
 
             {onEdit && (
@@ -152,50 +126,36 @@ export function AdminVideoPreviewModal({
                   onClose();
                   onEdit(project);
                 }}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#09090B] border border-white/[0.08] hover:border-[#D4AF37]/50 text-white hover:text-[#D4AF37] text-xs font-mono uppercase transition-colors"
+                className="hidden sm:inline-flex adm-btn-primary min-h-[36px] py-1.5 px-3.5 text-xs"
               >
                 <Edit3 className="w-3.5 h-3.5" />
-                <span>Edit</span>
+                <span>Edit Details</span>
               </button>
-            )}
-
-            {youtubeUrl && (
-              <a
-                href={youtubeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#09090B] border border-white/[0.08] text-white/70 hover:text-white text-xs font-mono uppercase transition-colors"
-                title="Open directly on YouTube"
-              >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>YouTube</span>
-              </a>
             )}
 
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 sm:px-3 sm:py-1.5 rounded-sm bg-[#09090B] hover:bg-[#D4AF37] border border-white/[0.08] hover:border-[#D4AF37] text-white/70 hover:text-[#09090B] text-xs font-mono font-bold uppercase transition-all flex items-center gap-1"
-              title="Close modal (ESC)"
+              aria-label="Close preview"
+              className="p-2 rounded-lg bg-[var(--adm-surface-2)] hover:bg-[var(--adm-hover)] border border-[var(--adm-border)] text-[var(--adm-text-2)] hover:text-[var(--adm-text)] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
-              <span className="hidden sm:inline">Close</span>
             </button>
           </div>
         </header>
 
-        {/* MODAL BODY (STUDIO WORKSPACE) */}
+        {/* Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* VIDEO MONITOR STAGE (Left Column: 7 or 8 cols for landscape, 6 for portrait) */}
+          {/* Video Stage */}
           <div
             className={`w-full flex flex-col items-center justify-center ${
-              isVertical ? "lg:col-span-6 xl:col-span-5" : "lg:col-span-8"
+              isVertical ? "lg:col-span-5" : "lg:col-span-7"
             }`}
           >
             <div
-              className={`relative w-full rounded-xl overflow-hidden bg-black border border-white/[0.1] shadow-2xl flex items-center justify-center ${
+              className={`relative w-full rounded-xl overflow-hidden bg-black border border-[var(--adm-border-strong)] shadow-lg flex items-center justify-center ${
                 isVertical
-                  ? "aspect-[9/16] max-h-[72vh] max-w-[390px] mx-auto ring-1 ring-white/[0.08]"
+                  ? "aspect-[9/16] max-h-[68vh] max-w-[360px] mx-auto"
                   : "aspect-video w-full"
               }`}
             >
@@ -215,50 +175,52 @@ export function AdminVideoPreviewModal({
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="text-center p-8 text-white/40 font-mono text-xs">
-                  No video source available for this project.
+                <div className="text-center p-8 text-white/50 text-xs">
+                  No video source configured for this item.
                 </div>
               )}
             </div>
-
-            {/* Quick playback info caption below player */}
-            <div className="mt-3 flex items-center justify-between w-full max-w-[390px] px-1 text-[11px] font-mono text-white/40">
-              <span className="flex items-center gap-1.5 text-[#D4AF37]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
-                <span>STUDIO BROADCAST MONITOR</span>
-              </span>
-              <span>{project.duration || "0:30"}</span>
-            </div>
           </div>
 
-          {/* INSPECTOR & METADATA SUITE (Right Column) */}
+          {/* Inspector Details */}
           <div
             className={`w-full space-y-4 ${
-              isVertical ? "lg:col-span-6 xl:col-span-7" : "lg:col-span-4"
+              isVertical ? "lg:col-span-7" : "lg:col-span-5"
             }`}
           >
-            {/* Visibility Callout Card */}
+            {/* Visibility Banner */}
             <div
-              className={`p-4 rounded-xl border flex items-center justify-between gap-3 ${
-                project.published !== false
-                  ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
-                  : "bg-amber-500/10 border-amber-500/30 text-amber-300"
-              }`}
+              className="p-4 rounded-xl border flex items-center justify-between gap-3"
+              style={{
+                backgroundColor: isPublished
+                  ? "var(--adm-success-soft)"
+                  : "var(--adm-warning-soft)",
+                borderColor: isPublished
+                  ? "var(--adm-success-border)"
+                  : "var(--adm-warning-border)",
+              }}
             >
-              <div className="flex items-center gap-2.5">
-                {project.published !== false ? (
-                  <Eye className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="flex items-start gap-2.5">
+                {isPublished ? (
+                  <Eye className="w-4 h-4 text-[var(--adm-success)] shrink-0 mt-0.5" />
                 ) : (
-                  <EyeOff className="w-4 h-4 text-amber-400 shrink-0" />
+                  <EyeOff className="w-4 h-4 text-[var(--adm-warning)] shrink-0 mt-0.5" />
                 )}
                 <div>
-                  <p className="text-xs font-mono font-bold uppercase tracking-wider">
-                    {project.published !== false ? "Visible to Public" : "Draft / Private Cut"}
+                  <p
+                    className="text-xs font-semibold uppercase tracking-wide"
+                    style={{
+                      color: isPublished
+                        ? "var(--adm-success)"
+                        : "var(--adm-warning)",
+                    }}
+                  >
+                    {isPublished ? "Live on Public Website" : "Hidden Draft"}
                   </p>
-                  <p className="text-[11px] text-white/60 font-sans mt-0.5">
-                    {project.published !== false
-                      ? "Currently displayed on the live portfolio grid."
-                      : "Hidden from live visitors. Only visible to you in this admin console."}
+                  <p className="text-xs text-[var(--adm-text-2)] mt-0.5">
+                    {isPublished
+                      ? "Visitors can see and play this video on your portfolio."
+                      : "Only visible inside this admin console."}
                   </p>
                 </div>
               </div>
@@ -267,58 +229,70 @@ export function AdminVideoPreviewModal({
                 <button
                   type="button"
                   onClick={() => onTogglePublish(project)}
-                  className="px-3 py-1.5 rounded-sm bg-[#09090B] border border-white/[0.1] text-xs font-mono uppercase text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors shrink-0"
+                  className="adm-btn-secondary min-h-[34px] py-1 px-3 text-xs shrink-0"
                 >
-                  {project.published !== false ? "Unpublish" : "Publish"}
+                  {isPublished ? "Make Draft" : "Publish Live"}
                 </button>
               )}
             </div>
 
-            {/* Project Specs Card */}
-            <div className="p-4 rounded-xl bg-[#09090B]/60 border border-white/[0.08] space-y-3">
-              <h4 className="text-[10px] font-mono text-[#D4AF37] uppercase tracking-widest font-bold flex items-center gap-1.5">
-                <Sparkles className="w-3 h-3" />
-                <span>Technical Specifications</span>
+            {/* Technical Specs */}
+            <div className="adm-card-nested p-4 space-y-3">
+              <h4 className="text-xs font-semibold text-[var(--adm-accent)] flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Video Details</span>
               </h4>
 
-              <div className="grid grid-cols-2 gap-3 text-xs font-mono">
+              <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
-                  <span className="text-[10px] text-white/40 uppercase block">Client / Channel</span>
-                  <span className="text-white font-semibold">{project.clientContext || "Zenith Studio"}</span>
+                  <span className="text-[var(--adm-muted)] block">Client / Channel</span>
+                  <span className="font-medium text-[var(--adm-text)]">
+                    {project.clientContext || "Zenith Studio"}
+                  </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-white/40 uppercase block">Duration</span>
-                  <span className="text-white font-semibold">{project.duration || "N/A"}</span>
+                  <span className="text-[var(--adm-muted)] block">Duration</span>
+                  <span className="font-medium font-mono text-[var(--adm-text)]">
+                    {project.duration || "0:30"}
+                  </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-white/40 uppercase block">Format</span>
-                  <span className="text-white font-semibold">{project.aspectRatio === "9:16" ? "9:16 Vertical Reel" : "16:9 Landscape"}</span>
+                  <span className="text-[var(--adm-muted)] block">Format</span>
+                  <span className="font-medium text-[var(--adm-text)]">
+                    {isVertical ? "9:16 Vertical Reel" : "16:9 Landscape"}
+                  </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-white/40 uppercase block">Home Featured</span>
-                  <span className="text-white font-semibold">{project.featured ? "★ Yes (Showcase)" : "No"}</span>
+                  <span className="text-[var(--adm-muted)] block">Selected Work</span>
+                  <span className="font-medium text-[var(--adm-text)]">
+                    {project.featured ? "Featured on Home" : "Archive Only"}
+                  </span>
                 </div>
               </div>
 
               {project.metrics && (
-                <div className="pt-2 border-t border-white/[0.06]">
-                  <span className="text-[10px] text-white/40 uppercase block font-mono">Specs Tag</span>
-                  <span className="text-xs font-mono text-[#D4AF37]">{project.metrics}</span>
+                <div className="pt-2.5 border-t border-[var(--adm-border)]">
+                  <span className="text-[11px] text-[var(--adm-muted)] block">
+                    Specs Tag
+                  </span>
+                  <span className="text-xs font-mono text-[var(--adm-accent)]">
+                    {project.metrics}
+                  </span>
                 </div>
               )}
             </div>
 
-            {/* Editorial Breakdown Highlights */}
+            {/* Editorial Notes */}
             {project.editBreakdown && project.editBreakdown.length > 0 && (
-              <div className="p-4 rounded-xl bg-[#09090B]/60 border border-white/[0.08] space-y-2.5">
-                <h4 className="text-[10px] font-mono text-[#D4AF37] uppercase tracking-widest font-bold flex items-center gap-1.5">
-                  <Scissors className="w-3 h-3" />
-                  <span>Editorial Highlights & Notes</span>
+              <div className="adm-card-nested p-4 space-y-2">
+                <h4 className="text-xs font-semibold text-[var(--adm-text)] flex items-center gap-1.5">
+                  <Scissors className="w-3.5 h-3.5 text-[var(--adm-accent)]" />
+                  <span>Edit Highlights</span>
                 </h4>
-                <ul className="space-y-1.5 text-xs font-sans text-white/70">
+                <ul className="space-y-1.5 text-xs text-[var(--adm-text-2)]">
                   {project.editBreakdown.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <span className="text-[#D4AF37] mt-0.5">•</span>
+                      <span className="text-[var(--adm-accent)]">•</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -326,35 +300,35 @@ export function AdminVideoPreviewModal({
               </div>
             )}
 
-            {/* Overview / Editorial Description */}
+            {/* Description */}
             {project.description && (
-              <div className="p-4 rounded-xl bg-[#09090B]/60 border border-white/[0.08] space-y-2">
-                <h4 className="text-[10px] font-mono text-white/40 uppercase tracking-widest font-bold flex items-center gap-1.5">
-                  <Layers className="w-3 h-3 text-[#D4AF37]" />
-                  <span>Cut Overview</span>
+              <div className="adm-card-nested p-4 space-y-1.5">
+                <h4 className="text-xs font-semibold text-[var(--adm-text)] flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-[var(--adm-accent)]" />
+                  <span>Description</span>
                 </h4>
-                <p className="text-xs font-sans text-white/70 leading-relaxed">
+                <p className="text-xs text-[var(--adm-text-2)] leading-relaxed">
                   {project.description}
                 </p>
               </div>
             )}
 
-            {/* Quick Actions Footer Bar */}
-            <div className="pt-2 flex items-center gap-3">
+            {/* Footer Actions */}
+            <div className="flex items-center gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="flex-1 py-2 px-3 rounded-sm bg-[#09090B] border border-white/[0.08] hover:border-[#D4AF37]/50 text-white text-xs font-mono flex items-center justify-center gap-1.5 transition-colors"
+                className="adm-btn-secondary flex-1 text-xs"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-emerald-400 font-bold">Link Copied!</span>
+                    <Check className="w-3.5 h-3.5 text-[var(--adm-success)]" />
+                    <span className="text-[var(--adm-success)]">Link Copied</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-white/60" />
-                    <span>Copy Video URL</span>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copy Video Link</span>
                   </>
                 )}
               </button>
@@ -366,10 +340,10 @@ export function AdminVideoPreviewModal({
                     onClose();
                     onEdit(project);
                   }}
-                  className="py-2 px-4 rounded-sm bg-[#D4AF37] hover:bg-[#F59E0B] text-[#09090B] font-mono text-xs font-bold uppercase transition-colors flex items-center gap-1.5"
+                  className="adm-btn-primary text-xs sm:hidden"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
-                  <span>Edit Cut</span>
+                  <span>Edit</span>
                 </button>
               )}
             </div>

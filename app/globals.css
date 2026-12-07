@@ -3,94 +3,113 @@
 @tailwind utilities;
 
 :root {
-  /* 60-30-10 Dark Obsidian & Midnight Gold System */
-  --bg-primary: #09090B;
-  --bg-elevated: #121216;
-  --bg-surface: #121216;
-  --bg-surface-hover: #18181E;
-  
-  --text-primary: #F4F4F6;
-  --text-secondary: #CBD5E1;
-  --text-muted: #8E8E93;
-  --text-dim: #52525B;
-  
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hairline: rgba(255, 255, 255, 0.07);
-  --border-active: rgba(212, 175, 55, 0.4);
-  
-  --accent-gold: #D4AF37;
-  --accent-gold-hover: #F59E0B;
-  --accent-glow: rgba(212, 175, 55, 0.2);
-  --accent-dim: rgba(212, 175, 55, 0.06);
+  /* ==========================================================================
+     HOLLYWOOD NOIR — CINEMATIC EDITORIAL LUXURY DESIGN TOKENS
+     ========================================================================== */
 
-  /* Legacy & Theme Variable Compatibility */
-  --bg: #09090B;
-  --bg-card: #121216;
-  --navy: #09090B;
-  --navy-2: #121216;
-  --accent: #D4AF37;
-  --cyan: #D4AF37;
-  --white: #F4F4F6;
-  --soft: #E4E4E7;
-  --muted: #8E8E93;
-  --dim: #52525B;
-  --line: rgba(255, 255, 255, 0.07);
-  --line-2: rgba(255, 255, 255, 0.12);
-  --glass: rgba(18, 18, 22, 0.82);
+  /* Primary Background & Surface Hierarchy */
+  --color-background: #090909;
+  --color-background-secondary: #111111;
+  --color-surface: #181818;
+  --color-surface-elevated: #222222;
+  --color-surface-hover: #292929;
 
-  --font: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --mono: var(--font-mono), ui-monospace, Menlo, Consolas, monospace;
-  --display: var(--font-display), var(--font-sans), sans-serif;
+  /* Brand Accent Colours (Champagne Gold — Used Sparingly) */
+  --color-primary: #C49A5A;
+  --color-primary-hover: #D6B477;
+  --color-primary-active: #A98245;
+  --color-accent-secondary: #A88C67;
+
+  /* Typography Colours */
+  --color-text-primary: #F5F0E8;
+  --color-text-secondary: #C1BBB2;
+  --color-text-muted: #888078;
+  --color-text-inverse: #090909;
+
+  /* Border Colours */
+  --color-border: #303030;
+  --color-border-subtle: #242424;
+  --color-border-highlight: #665238;
+
+  /* Functional Colours */
+  --color-success: #779879;
+  --color-warning: #C49A5A;
+  --color-error: #C96860;
+
+  /* Typography Families */
+  --font-editorial-display: var(--font-display, Georgia), Georgia, serif;
+  --font-editorial-sans: var(--font-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-editorial-mono: var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: var(--font-display, Georgia), Georgia, serif;
+
+  /* Motion Timing */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   * {
-    border-color: var(--line);
+    border-color: var(--color-border-subtle);
     box-sizing: border-box;
   }
-  
+
   html {
     scroll-behavior: smooth;
     color-scheme: dark;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
 
-  body {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    overflow-x: clip;
-    font-family: var(--font);
-    selection-background-color: #D4AF37;
-    selection-color: #09090B;
+  html.lenis,
+  html.lenis body {
+    height: auto;
   }
 
-  /* Minimal editorial scrollbar */
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    overflow-x: clip;
+    font-family: var(--font-editorial-sans);
+    font-size: clamp(0.9375rem, 0.25vw + 0.88rem, 1.125rem);
+    line-height: 1.65;
+  }
+
+  /* Minimal noir scrollbar */
   ::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
   }
+
   ::-webkit-scrollbar-track {
-    background: #09090B;
+    background: var(--color-background);
   }
+
   ::-webkit-scrollbar-thumb {
-    background: #27272A;
-    border-radius: 2px;
+    background: var(--color-border);
+    border-radius: 3px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
-    background: #3F3F46;
+    background: var(--color-border-highlight);
   }
 
   ::selection {
-    background-color: #D4AF37;
-    color: #09090B;
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
   }
 }
 
-/* Fixed Non-Intrusive Film Grain Noise Overlay — Uses 100% instead of 100vw to prevent horizontal scrollbar wobble */
+/* Subtle non-intrusive celluloid film grain overlay */
 .bg-film-grain {
   position: fixed;
   inset: 0;
@@ -98,191 +117,196 @@
   height: 100%;
   pointer-events: none;
   z-index: 999;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
 
-/* Hide scrollbar utility for touch/mobile carousels */
+/* Hide scrollbar utility for horizontal touch carousels */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* Standardized Container & Section Spacing Tokens */
+/* ==========================================================================
+   CONTAINER & SECTION RHYTHM (1280px–1440px Max Width, Generous Whitespace)
+   ========================================================================== */
 .container-editorial {
   width: 100%;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1rem; /* 16px safe gutters on mobile <640px */
-  padding-right: 1rem;
+  padding-left: 1.125rem;
+  padding-right: 1.125rem;
 }
 
 @media (min-width: 640px) {
   .container-editorial {
-    padding-left: 1.5rem; /* 24px on tablet 640px–1023px */
-    padding-right: 1.5rem;
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
   }
 }
 
 @media (min-width: 1024px) {
   .container-editorial {
-    max-width: 1280px; /* 1280px on laptop 1024px–1440px */
-    padding-left: 2rem; /* 32px gutters */
-    padding-right: 2rem;
+    max-width: 1280px;
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
   }
 }
 
 @media (min-width: 1440px) {
   .container-editorial {
-    max-width: 1400px; /* 1400px on large desktop >1440px */
-    padding-left: 2.5rem; /* 40px gutters */
+    max-width: 1400px;
+    padding-left: 2.5rem;
     padding-right: 2.5rem;
   }
 }
 
 .section-editorial {
-  padding-top: 3.5rem; /* 56px vertical spacing on mobile <640px */
-  padding-bottom: 3.5rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
 }
 
 @media (min-width: 640px) {
   .section-editorial {
-    padding-top: 5rem; /* 80px vertical spacing on tablet 640px–1023px */
-    padding-bottom: 5rem;
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .section-editorial {
-    padding-top: 6rem; /* 96px vertical spacing on laptop 1024px–1440px */
-    padding-bottom: 6rem;
+    padding-top: 6.5rem;
+    padding-bottom: 6.5rem;
   }
 }
 
 @media (min-width: 1440px) {
   .section-editorial {
-    padding-top: 7rem; /* 112px vertical spacing on large desktop >1440px */
-    padding-bottom: 7rem;
+    padding-top: 7.5rem;
+    padding-bottom: 7.5rem;
   }
 }
 
-/* Razor-sharp 1px structural editorial hairline borders */
+/* Hairline Architectural Borders */
 .border-hairline {
-  border: 1px solid rgba(255, 255, 255, 0.07);
-}
-.border-hairline-t {
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
-.border-hairline-b {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-.border-hairline-r {
-  border-right: 1px solid rgba(255, 255, 255, 0.07);
-}
-.border-hairline-l {
-  border-left: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--color-border);
 }
 
-/* Fluid Editorial Typography Utilities */
+.border-hairline-t {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.border-hairline-b {
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* ==========================================================================
+   FLUID HOLLYWOOD NOIR TYPOGRAPHY HIERARCHY
+   Desktop: Hero 80–110px | Section 52–72px | Card 24–32px | Body 16–18px | Meta 10–12px
+   Mobile:  Hero 42–58px | Section 34–44px | Card 21–26px | Body 15–16px | Meta 10–11px
+   ========================================================================== */
 .type-hero {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: clamp(2.25rem, 5.2vw + 0.5rem, 5.25rem);
-  line-height: 0.96;
-  letter-spacing: -0.035em;
+  font-family: var(--font-editorial-display);
+  font-size: clamp(2.625rem, 4.8vw + 1.5rem, 6.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  font-weight: 500;
   text-wrap: balance;
-  font-weight: 700;
 }
 
 .type-section-title {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: clamp(1.75rem, 3.5vw + 0.4rem, 3.5rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-family: var(--font-editorial-display);
+  font-size: clamp(2.125rem, 2.8vw + 1.45rem, 4.25rem);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  font-weight: 500;
   text-wrap: balance;
-  font-weight: 700;
 }
 
 .type-card-title {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: clamp(1.125rem, 1.4vw + 0.25rem, 1.5rem);
-  line-height: 1.2;
+  font-family: var(--font-editorial-display);
+  font-size: clamp(1.3125rem, 0.8vw + 1.1rem, 1.875rem);
+  line-height: 1.15;
   letter-spacing: -0.015em;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .type-body {
-  font-family: var(--font-sans), sans-serif;
-  font-size: clamp(0.95rem, 0.4vw + 0.85rem, 1.125rem);
+  font-family: var(--font-editorial-sans);
+  font-size: clamp(0.9375rem, 0.25vw + 0.88rem, 1.125rem);
   line-height: 1.65;
-  color: #A1A1AA;
+  color: var(--color-text-secondary);
   text-wrap: pretty;
 }
 
-.type-timecode {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
+.type-timecode,
+.type-metadata {
+  font-family: var(--font-editorial-mono);
+  font-size: clamp(0.625rem, 0.12vw + 0.6rem, 0.75rem);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
 .font-editorial {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-editorial-display);
   font-style: italic;
-  font-weight: 400;
-}
-
-.text-display-xl {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: clamp(2.75rem, 7.5vw, 7.5rem);
-  line-height: 0.94;
-  letter-spacing: -0.035em;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.text-editorial-h2 {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: clamp(1.85rem, 4.2vw, 3.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 500;
 }
 
 .font-timecode {
-  font-family: var(--font-mono), monospace;
-  font-feature-settings: "tnum" on, "zero" on;
-  letter-spacing: -0.01em;
+  font-family: var(--font-editorial-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
 }
 
-/* Minimalist Editorial Grid Overlay */
+/* Subtle Architectural Editorial Grid */
 .bg-editorial-grid {
-  background-size: 64px 64px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-}
-
-/* Subtle Mask Line Reveal */
-.mask-line-reveal {
-  overflow: hidden;
-  display: block;
-}
-.mask-line-reveal > * {
-  display: block;
-  transform: translateY(105%);
-  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.mask-line-reveal.is-in > * {
-  transform: translateY(0%);
+  background-size: 72px 72px;
+  background-image:
+    linear-gradient(to right, rgba(245, 240, 232, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 240, 232, 0.022) 1px, transparent 1px);
 }
 
 /* Zero-flash preloader protection */
 html.zenith-skip-preloader #zenith-preloader {
   display: none !important;
+}
+
+/* Respect prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Pure champagne-gold dot cursor: suppress native OS cursor whenever active */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor *,
+  html.has-custom-cursor *::before,
+  html.has-custom-cursor *::after {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor input:not([type="range"]):not([type="color"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+  html.has-custom-cursor textarea {
+    cursor: text !important;
+  }
+
+  html.has-custom-cursor select,
+  html.has-custom-cursor input[type="color"],
+  html.has-custom-cursor input[type="file"] {
+    cursor: pointer !important;
+  }
 }

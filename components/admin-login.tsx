@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   Lock,
   Mail,
@@ -11,9 +12,12 @@ import {
   AlertCircle,
   CheckCircle2,
   Loader2,
+  Sparkles,
+  ArrowLeft,
 } from "lucide-react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { AdminThemeToggle } from "@/components/admin/admin-theme-context";
 
 interface AdminLoginProps {
   onSuccess: (token: string, email: string) => void;
@@ -36,7 +40,7 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
     const cleanPassword = password.trim();
 
     if (!cleanEmail || !cleanPassword) {
-      setError("Please enter both email and password.");
+      setError("Please enter both your email address and password.");
       return;
     }
 
@@ -51,25 +55,33 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
       const user = userCredential.user;
       const idToken = await user.getIdToken();
 
-      setSuccessMsg("Confirmed! Unlocking Vault...");
+      setSuccessMsg("Verified! Opening studio workspace...");
 
       setTimeout(() => {
         onSuccess(idToken, user.email || cleanEmail);
-      }, 500);
+      }, 450);
     } catch (err: any) {
       const code = err?.code || "";
       console.error("Firebase Auth login error:", code, err);
 
-      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-        setError("Invalid email or password. Please verify your credentials.");
+      if (
+        code === "auth/invalid-credential" ||
+        code === "auth/wrong-password" ||
+        code === "auth/user-not-found"
+      ) {
+        setError("Incorrect email or password. Please check your credentials and try again.");
       } else if (code === "auth/operation-not-allowed") {
-        setError("Email/Password provider is disabled. Enable it in Firebase Console > Authentication > Sign-in method.");
+        setError(
+          "Email/Password sign-in is disabled. Enable it in Firebase Console > Authentication > Sign-in method."
+        );
       } else if (code === "auth/too-many-requests") {
-        setError("Access temporarily blocked due to many failed login attempts. Try again later or reset password.");
+        setError(
+          "Too many failed attempts. Please wait a few minutes before trying again."
+        );
       } else if (code === "auth/invalid-email") {
         setError("Please enter a valid email address.");
       } else {
-        setError(err?.message || "Failed to authenticate with Firebase.");
+        setError(err?.message || "Could not sign in. Please try again.");
       }
     } finally {
       setLoading(false);
@@ -77,90 +89,119 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] flex flex-col justify-center items-center px-4 py-12 relative selection:bg-[#D4AF37] selection:text-[#09090B]">
-      {/* Background Ambience */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(212,175,55,0.06),transparent_60%)] pointer-events-none" />
+    <div className="min-h-screen bg-[var(--adm-bg)] text-[var(--adm-text)] flex flex-col justify-between px-4 py-6 sm:px-8 relative overflow-hidden">
+      {/* Subtle Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[620px] h-[360px] rounded-full blur-3xl opacity-30"
+        style={{ background: "radial-gradient(circle, var(--adm-accent-soft), transparent 70%)" }}
+      />
 
-      <div className="w-full max-w-md relative z-10">
-        {/* Header Branding */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#121216] border border-white/[0.08] mb-4 text-[10px] font-mono uppercase tracking-wider text-[#D4AF37]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
-            <span>ZENITH VAULT ACCESS</span>
+      {/* Top Navigation & Theme Toggle */}
+      <header className="relative z-10 w-full max-w-5xl mx-auto flex items-center justify-between">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--adm-surface)] border border-[var(--adm-border)] hover:border-[var(--adm-border-strong)] text-xs font-medium text-[var(--adm-text-2)] hover:text-[var(--adm-text)] transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to Portfolio</span>
+        </Link>
+
+        <AdminThemeToggle variant="segmented" />
+      </header>
+
+      {/* Main Centered Auth Card */}
+      <main className="relative z-10 w-full max-w-md mx-auto my-auto py-8">
+        <div className="text-center mb-7">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--adm-accent-soft)] border border-[var(--adm-accent-border)] text-xs font-semibold text-[var(--adm-accent)] mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Zenith Studio Admin</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-display font-bold uppercase tracking-tight text-white mb-2">
-            ADMIN GATEWAY
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--adm-text)] tracking-tight">
+            Welcome Back
           </h1>
-          <p className="text-xs text-white/50 font-sans">
-            Enter your admin email and password to access the studio control panel.
+          <p className="text-sm text-[var(--adm-text-2)] mt-2">
+            Sign in to manage videos, showcase sections, pricing, and client inquiries.
           </p>
         </div>
 
-        {/* Card Form */}
-        <div className="bg-[#121216] border border-white/[0.08] rounded-sm p-6 sm:p-8 shadow-2xl relative">
+        <div className="adm-card p-6 sm:p-8 shadow-[var(--adm-shadow-lg)]">
           <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Email Field */}
+            {/* Email */}
             <div>
-              <label className="block text-[10px] font-mono uppercase tracking-wider text-white/60 mb-2">
-                Admin Email
+              <label htmlFor="admin-email" className="adm-label">
+                Email Address
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-white/40">
-                  <Mail className="w-4 h-4" />
-                </div>
+                <Mail className="w-4 h-4 text-[var(--adm-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
+                  id="admin-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@zenithstudio.com"
                   required
                   autoComplete="email"
-                  className="w-full bg-[#09090B] border border-white/[0.1] rounded-sm pl-10 pr-4 py-2.5 text-xs text-white placeholder-white/20 focus:outline-none focus:border-[#D4AF37] transition-colors font-mono"
+                  className="adm-input pl-10"
                 />
               </div>
             </div>
 
-            {/* Password Field */}
+            {/* Password */}
             <div>
-              <label className="block text-[10px] font-mono uppercase tracking-wider text-white/60 mb-2">
+              <label htmlFor="admin-password" className="adm-label">
                 Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-white/40">
-                  <Lock className="w-4 h-4" />
-                </div>
+                <Lock className="w-4 h-4 text-[var(--adm-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
+                  id="admin-password"
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
+                  placeholder="Enter your password"
                   required
                   autoComplete="current-password"
-                  className="w-full bg-[#09090B] border border-white/[0.1] rounded-sm pl-10 pr-10 py-2.5 text-xs text-white placeholder-white/20 focus:outline-none focus:border-[#D4AF37] transition-colors font-mono tracking-wider"
+                  className="adm-input pl-10 pr-10"
                 />
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-white/40 hover:text-white transition-colors"
-                  tabIndex={-1}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-[var(--adm-muted)] hover:text-[var(--adm-text)] hover:bg-[var(--adm-hover)] transition-colors cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
 
-            {/* Error Message */}
+            {/* Error Alert */}
             {error && (
-              <div className="p-3 rounded-sm bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-start gap-2">
+              <div
+                role="alert"
+                className="p-3.5 rounded-xl border text-xs sm:text-[13px] flex items-start gap-2.5"
+                style={{
+                  backgroundColor: "var(--adm-danger-soft)",
+                  borderColor: "var(--adm-danger-border)",
+                  color: "var(--adm-danger)",
+                }}
+              >
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
 
-            {/* Success Message */}
+            {/* Success Alert */}
             {successMsg && (
-              <div className="p-3 rounded-sm bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono flex items-center gap-2">
+              <div
+                className="p-3.5 rounded-xl border text-xs sm:text-[13px] flex items-center gap-2.5 font-medium"
+                style={{
+                  backgroundColor: "var(--adm-success-soft)",
+                  borderColor: "var(--adm-success-border)",
+                  color: "var(--adm-success)",
+                }}
+              >
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{successMsg}</span>
               </div>
@@ -170,30 +211,30 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 px-4 rounded-sm bg-[#D4AF37] hover:bg-[#F59E0B] text-[#09090B] font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-[#D4AF37]/20"
+              className="adm-btn-primary w-full min-h-[44px]"
             >
               {loading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Verifying Account...</span>
+                  <span>Signing In...</span>
                 </>
               ) : (
                 <>
                   <ShieldCheck className="w-4 h-4" />
-                  <span>Sign In & Unlock</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Sign In to Admin Panel</span>
+                  <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
           </form>
         </div>
+      </main>
 
-        {/* Security Footer Note */}
-        <div className="text-center mt-6 text-[10px] font-mono text-white/30 uppercase tracking-wider flex items-center justify-center gap-2">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]/60" />
-          <span>Protected by Firebase Authentication</span>
-        </div>
-      </div>
+      {/* Footer Note */}
+      <footer className="relative z-10 text-center text-xs text-[var(--adm-muted)] flex items-center justify-center gap-2">
+        <ShieldCheck className="w-3.5 h-3.5 text-[var(--adm-accent)]" />
+        <span>Secured with Firebase Authentication</span>
+      </footer>
     </div>
   );
 }

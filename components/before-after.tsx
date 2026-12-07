@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { SlidersHorizontal, Gauge, Volume2, Palette, Sparkles, ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { Gauge, Volume2, Palette, MoveHorizontal } from "lucide-react";
 
 interface BeforeAfterProps {
   headline?: string;
@@ -57,43 +56,48 @@ export function BeforeAfter({
   beforeNotice = "CAMERA TAKE",
   footerNote = "Great editing cuts out the boring parts so only the best moments remain.",
 }: BeforeAfterProps) {
-  const [split, setSplit] = useState(50);
+  const [split, setSplit] = useState(62);
 
   return (
-    <section className="section-editorial bg-[#09090B] border-b border-white/[0.07] relative select-none" id="before-after" aria-labelledby="ba-title">
+    <section
+      className="section-editorial bg-[#111111] border-b border-[#242424] relative select-none"
+      id="before-after"
+      aria-labelledby="ba-title"
+    >
       <div className="container-editorial">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14 pb-6 border-b border-white/[0.07]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14 pb-6 border-b border-[#242424]">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#121216] border border-white/[0.07] mb-3 type-timecode text-white/70">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-              <span>BEFORE & AFTER</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#181818] border border-[#303030] mb-4 type-timecode text-[#C1BBB2]">
+              <span className="text-[#C49A5A] font-bold">03</span>
+              <span className="text-[#303030]">/</span>
+              <span>BEFORE &amp; AFTER</span>
             </div>
 
-            <h2 className="type-section-title text-[#F4F4F6]" id="ba-title">
+            <h2 className="type-section-title text-[#F5F0E8]" id="ba-title">
               {headline} <br />
-              <span className="font-editorial text-[#D4AF37] lowercase">
+              <span className="font-editorial text-[#C49A5A] lowercase">
                 {headlineHighlight}
               </span>
             </h2>
           </div>
 
-          <p className="type-body text-sm max-w-md md:text-right">
+          <p className="type-body text-[#C1BBB2] max-w-md md:text-right">
             {subheadline}
           </p>
         </div>
 
-        {/* Viewer Container: touch-pan-y so vertical scroll is smooth, while horizontal drag handles slider */}
-        <div className="relative w-full max-w-5xl mx-auto aspect-video rounded-xl overflow-hidden bg-black border border-white/[0.08] shadow-2xl touch-pan-y">
+        {/* Comparison Monitor */}
+        <div className="relative w-full max-w-5xl mx-auto aspect-video rounded-[10px] overflow-hidden bg-[#090909] border border-[#303030] touch-pan-y">
           {/* FINAL MASTER SIDE */}
           <div className="absolute inset-0 z-0">
             <img
               src={afterImage}
               alt="Finished edit frame"
+              loading="lazy"
               className="w-full h-full object-cover"
             />
-            {/* Visual Overlays: Corner labels positioned safely */}
-            <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 px-2 sm:px-2.5 py-1 rounded-sm bg-[#09090B]/85 backdrop-blur-md border border-white/[0.08] text-[9px] sm:text-[10px] font-mono text-[#D4AF37] font-semibold tracking-wider">
+            <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 px-2.5 py-1 rounded-[4px] bg-[#090909]/90 backdrop-blur-sm border border-[#665238] text-[10px] font-mono text-[#C49A5A] font-bold tracking-[0.12em]">
               {afterLabel}
             </div>
           </div>
@@ -108,30 +112,31 @@ export function BeforeAfter({
             <img
               src={beforeImage}
               alt="Raw footage frame"
+              loading="lazy"
               className="w-full h-full object-cover"
-              style={{ filter: "saturate(0.2) contrast(0.8) brightness(1.15)" }}
+              style={{ filter: "saturate(0.2) contrast(0.82) brightness(1.12)" }}
             />
-            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 px-2 sm:px-2.5 py-1 rounded-sm bg-[#09090B]/85 backdrop-blur-md border border-white/[0.08] text-[9px] sm:text-[10px] font-mono text-white/60 tracking-wider">
+            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 px-2.5 py-1 rounded-[4px] bg-[#090909]/90 backdrop-blur-sm border border-[#303030] text-[10px] font-mono text-[#C1BBB2] tracking-[0.12em]">
               {beforeLabel}
             </div>
             {beforeNotice && (
-              <div className="hidden sm:block absolute bottom-4 left-4 z-10 px-2 py-0.5 rounded-sm bg-red-950/80 border border-red-500/30 text-[9px] font-mono text-red-300">
+              <div className="hidden sm:block absolute bottom-4 left-4 z-10 px-2.5 py-1 rounded-[4px] bg-[#090909]/90 border border-[#C96860]/50 text-[10px] font-mono text-[#C96860] tracking-wider">
                 {beforeNotice}
               </div>
             )}
           </div>
 
-          {/* Draggable Hairline Handle with 44px min touch target */}
+          {/* Champagne Gold Scrubber Line & Handle */}
           <div
-            className="absolute top-0 bottom-0 z-20 w-[1px] bg-[#D4AF37] pointer-events-none shadow-[0_0_12px_rgba(212,175,55,0.7)]"
+            className="absolute top-0 bottom-0 z-20 w-[1px] bg-[#C49A5A] pointer-events-none"
             style={{ left: `${split}%` }}
           >
-            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#121216] border border-[#D4AF37] text-[#D4AF37] flex items-center justify-center shadow-2xl touch-none select-none">
-              <span className="text-xs font-mono font-bold tracking-tighter">&lt;&nbsp;&gt;</span>
+            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-[6px] bg-[#181818] border border-[#C49A5A] text-[#C49A5A] flex items-center justify-center touch-none select-none">
+              <MoveHorizontal className="w-4 h-4" />
             </div>
           </div>
 
-          {/* Range Input Overlay: touch-none so dragging left/right works without scroll conflict */}
+          {/* Accessible Comparison Range Control */}
           <input
             type="range"
             min="0"
@@ -143,53 +148,61 @@ export function BeforeAfter({
           />
         </div>
 
-        {/* Caption */}
-        <p className="text-center type-timecode text-white/50 mt-5 tracking-wider text-[11px]">
-          {footerNote}
-        </p>
+        {/* Comparison Readout & Footer Note */}
+        <div className="max-w-5xl mx-auto mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-[#888078]">
+          <span>{footerNote}</span>
+          <span className="text-[#C49A5A] shrink-0">
+            RAW {Math.round(split)}% · MASTER {Math.round(100 - split)}%
+          </span>
+        </div>
 
-        {/* 3 CORE PILLARS */}
-        <div className="mt-14 sm:mt-16 pt-10 sm:pt-12 border-t border-white/[0.07]">
-          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-            <span className="type-timecode text-[#D4AF37] mb-2 block">
-              OUR EDITING STANDARDS
+        {/* 3 CORE EDITING STANDARDS */}
+        <div className="mt-14 sm:mt-16 pt-10 sm:pt-12 border-t border-[#242424]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="type-timecode text-[#C49A5A] mb-2 block">
+                OUR EDITING STANDARDS
+              </span>
+              <h3 className="type-card-title text-[#F5F0E8]">
+                Three core elements of every edit
+              </h3>
+            </div>
+            <span className="type-timecode text-[#888078]">
+              POST-PRODUCTION BENCHMARK
             </span>
-            <h3 className="type-card-title text-[#F4F4F6] text-xl sm:text-2xl uppercase">
-              Three core elements of every edit
-            </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 rounded-[10px] bg-[#181818] border border-[#303030] divide-y md:divide-y-0 md:divide-x divide-[#242424] overflow-hidden">
             {EDITORIAL_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={pillar.index}
-                  className="p-5 sm:p-6 lg:p-7 rounded-xl bg-[#121216] border border-white/[0.07] hover:border-[#D4AF37]/40 transition-colors flex flex-col justify-between group shadow-lg"
+                  className="p-6 sm:p-8 flex flex-col justify-between hover:bg-[#222222]/60 transition-colors duration-300 group"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-9 h-9 rounded-sm bg-[#09090B] border border-white/[0.08] text-[#D4AF37] flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="w-9 h-9 rounded-[5px] bg-[#111111] border border-[#303030] text-[#C49A5A] flex items-center justify-center group-hover:border-[#665238] transition-colors">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <span className="type-timecode text-white/40">
+                      <span className="type-timecode text-[#888078]">
                         PILLAR {pillar.index}
                       </span>
                     </div>
 
-                    <h4 className="type-card-title text-[#F4F4F6] uppercase mb-1">
+                    <h4 className="font-display text-2xl font-medium text-[#F5F0E8] mb-1">
                       {pillar.title}
                     </h4>
-                    <span className="type-timecode text-[#D4AF37] block mb-3 font-semibold">
+                    <span className="type-timecode text-[#C49A5A] block mb-3">
                       {pillar.highlight}
                     </span>
 
-                    <p className="type-body text-xs sm:text-sm leading-relaxed">
+                    <p className="text-sm text-[#C1BBB2] font-sans leading-relaxed">
                       {pillar.description}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-3.5 border-t border-white/[0.06] type-timecode text-[9px] text-white/40">
+                  <div className="mt-6 pt-4 border-t border-[#242424] type-timecode text-[10px] text-[#888078]">
                     {pillar.spec}
                   </div>
                 </div>

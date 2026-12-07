@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
               embeds: [
                 {
                   title: `Lead Inquiry: ${name}`,
-                  color: 0xd4af37, // Midnight Gold (#D4AF37)
+                  color: 0xc49a5a, // Champagne Gold (#C49A5A)
                   fields: [
                     { name: "Client Name", value: name, inline: true },
                     { name: "Client Email", value: email, inline: true },
@@ -154,38 +154,38 @@ export async function POST(req: NextRequest) {
           "Zenith Video Studio <onboarding@resend.dev>";
 
         const htmlContent = `
-          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #09090B; color: #F4F4F6; padding: 32px 20px;">
-            <div style="max-width: 580px; margin: 0 auto; background: #121216; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden;">
-              <div style="background: #18181E; padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.08);">
-                <div style="color: #D4AF37; font-family: monospace; font-size: 11px; letter-spacing: 0.2em; font-weight: bold;">
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #090909; color: #F5F0E8; padding: 32px 20px;">
+            <div style="max-width: 580px; margin: 0 auto; background: #181818; border: 1px solid #303030; border-radius: 10px; overflow: hidden;">
+              <div style="background: #111111; padding: 20px 24px; border-bottom: 1px solid #242424;">
+                <div style="color: #C49A5A; font-family: monospace; font-size: 11px; letter-spacing: 0.2em; font-weight: bold;">
                   ZENITH STUDIO // NEW INQUIRY
                 </div>
               </div>
               <div style="padding: 24px;">
-                <h2 style="font-size: 20px; font-weight: 700; color: #FFFFFF; margin: 0 0 16px 0;">
+                <h2 style="font-size: 20px; font-weight: 600; color: #F5F0E8; margin: 0 0 16px 0;">
                   Project Brief from ${escapeHtml(name)}
                 </h2>
                 <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
                   <tr>
-                    <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); font-size: 12px; font-family: monospace; width: 130px;">CLIENT NAME</td>
-                    <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-size: 14px; font-weight: 600;">${escapeHtml(name)}</td>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #242424; color: #888078; font-size: 12px; font-family: monospace; width: 130px;">CLIENT NAME</td>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #242424; color: #F5F0E8; font-size: 14px; font-weight: 600;">${escapeHtml(name)}</td>
                   </tr>
                   <tr>
-                    <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); font-size: 12px; font-family: monospace;">CLIENT EMAIL</td>
-                    <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: #D4AF37; font-size: 14px;">${escapeHtml(email)}</td>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #242424; color: #888078; font-size: 12px; font-family: monospace;">CLIENT EMAIL</td>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #242424; color: #C49A5A; font-size: 14px;">${escapeHtml(email)}</td>
                   </tr>
                   <tr>
-                    <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); font-size: 12px; font-family: monospace;">SCOPE / PACKAGE</td>
-                    <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-size: 14px;">${escapeHtml(finalProjectType)}</td>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #242424; color: #888078; font-size: 12px; font-family: monospace;">SCOPE / PACKAGE</td>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #242424; color: #F5F0E8; font-size: 14px;">${escapeHtml(finalProjectType)}</td>
                   </tr>
                   <tr>
-                    <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); font-size: 12px; font-family: monospace;">ESTIMATED BUDGET</td>
-                    <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-size: 14px;">${escapeHtml(finalBudget)}</td>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #242424; color: #888078; font-size: 12px; font-family: monospace;">ESTIMATED BUDGET</td>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #242424; color: #F5F0E8; font-size: 14px;">${escapeHtml(finalBudget)}</td>
                   </tr>
                 </table>
                 <div style="margin-top: 16px;">
-                  <div style="font-size: 11px; font-family: monospace; color: rgba(255,255,255,0.5); margin-bottom: 8px;">OVERVIEW & NOTES:</div>
-                  <div style="background: #09090B; border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 14px; font-size: 14px; color: rgba(255,255,255,0.85); white-space: pre-wrap;">${escapeHtml(finalMessage || "No notes provided.")}</div>
+                  <div style="font-size: 11px; font-family: monospace; color: #888078; margin-bottom: 8px;">OVERVIEW & NOTES:</div>
+                  <div style="background: #090909; border: 1px solid #303030; border-radius: 6px; padding: 14px; font-size: 14px; color: #C1BBB2; white-space: pre-wrap;">${escapeHtml(finalMessage || "No notes provided.")}</div>
                 </div>
               </div>
             </div>

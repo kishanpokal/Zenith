@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Zenith Video Editing is a premium post-production studio crafting high-retention reels, YouTube longform, and commercial motion graphics.",
     start_url: "/",
     display: "standalone",
-    background_color: "#09090B",
-    theme_color: "#09090B",
+    background_color: "#090909",
+    theme_color: "#090909",
     icons: [
       {
         src: "/icon-192.png",

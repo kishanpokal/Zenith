@@ -1,35 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Syne, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
-import "./yash-theme.css";
 import { CustomCursor } from "@/components/custom-cursor";
 
-const sansFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const displayFont = Syne({
+const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const monoFont = JetBrains_Mono({
+const sansFont = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-sans",
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const serifFont = Instrument_Serif({
+const monoFont = Space_Mono({
   subsets: ["latin"],
-  variable: "--font-serif",
-  weight: "400",
-  style: ["normal", "italic"],
+  variable: "--font-mono",
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -135,7 +127,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090B",
+  themeColor: "#090909",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -150,7 +142,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${sansFont.variable} ${displayFont.variable} ${monoFont.variable} ${serifFont.variable} dark scroll-smooth`}
+      className={`${sansFont.variable} ${displayFont.variable} ${monoFont.variable} dark scroll-smooth`}
     >
       <head>
         <meta
@@ -169,7 +161,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                if (sessionStorage.getItem('zenith_preloader_shown')) {
+                if (sessionStorage.getItem('zenith_preloader_shown') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                   document.documentElement.classList.add('zenith-skip-preloader');
                 }
               } catch (e) {}
@@ -202,7 +194,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="bg-[#09090B] text-[#F4F4F6] min-h-screen selection:bg-[#D4AF37] selection:text-black antialiased font-sans relative"
+        className="bg-[#090909] text-[#F5F0E8] min-h-screen selection:bg-[#C49A5A] selection:text-[#090909] antialiased font-sans relative"
       >
         {/* Subtle fixed SVG film grain noise overlay */}
         <div className="bg-film-grain" aria-hidden="true" />

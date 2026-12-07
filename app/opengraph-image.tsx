@@ -16,8 +16,8 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#09090B",
-          color: "#F4F4F6",
+          backgroundColor: "#090909",
+          color: "#F5F0E8",
           padding: "52px 64px",
           position: "relative",
           fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
@@ -29,12 +29,12 @@ export default async function Image() {
             position: "absolute",
             inset: 0,
             backgroundImage:
-              "linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px)",
+              "linear-gradient(to right, rgba(245, 240, 232, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(245, 240, 232, 0.03) 1px, transparent 1px)",
             backgroundSize: "60px 60px",
           }}
         />
 
-        {/* Viewfinder Crop Corner Brackets (#D4AF37 Gold) */}
+        {/* Viewfinder Crop Corner Brackets (#C49A5A Champagne Gold) */}
         {/* Top-Left */}
         <div
           style={{
@@ -43,8 +43,8 @@ export default async function Image() {
             left: "32px",
             width: "36px",
             height: "36px",
-            borderTop: "3px solid #D4AF37",
-            borderLeft: "3px solid #D4AF37",
+            borderTop: "2px solid #C49A5A",
+            borderLeft: "2px solid #C49A5A",
           }}
         />
         {/* Top-Right */}
@@ -55,8 +55,8 @@ export default async function Image() {
             right: "32px",
             width: "36px",
             height: "36px",
-            borderTop: "3px solid #D4AF37",
-            borderRight: "3px solid #D4AF37",
+            borderTop: "2px solid #C49A5A",
+            borderRight: "2px solid #C49A5A",
           }}
         />
         {/* Bottom-Left */}
@@ -67,8 +67,8 @@ export default async function Image() {
             left: "32px",
             width: "36px",
             height: "36px",
-            borderBottom: "3px solid #D4AF37",
-            borderLeft: "3px solid #D4AF37",
+            borderBottom: "2px solid #C49A5A",
+            borderLeft: "2px solid #C49A5A",
           }}
         />
         {/* Bottom-Right */}
@@ -79,8 +79,8 @@ export default async function Image() {
             right: "32px",
             width: "36px",
             height: "36px",
-            borderBottom: "3px solid #D4AF37",
-            borderRight: "3px solid #D4AF37",
+            borderBottom: "2px solid #C49A5A",
+            borderRight: "2px solid #C49A5A",
           }}
         />
 
@@ -97,18 +97,17 @@ export default async function Image() {
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <div
               style={{
-                width: "14px",
-                height: "14px",
+                width: "12px",
+                height: "12px",
                 borderRadius: "50%",
-                backgroundColor: "#EF4444",
-                boxShadow: "0 0 12px #EF4444",
+                backgroundColor: "#C96860",
               }}
             />
             <span
               style={{
-                color: "#EF4444",
+                color: "#C96860",
                 fontSize: "15px",
-                fontWeight: "800",
+                fontWeight: "700",
                 fontFamily: "monospace",
                 letterSpacing: "2px",
               }}
@@ -117,7 +116,7 @@ export default async function Image() {
             </span>
             <span
               style={{
-                color: "rgba(255, 255, 255, 0.45)",
+                color: "#888078",
                 fontFamily: "monospace",
                 fontSize: "13px",
                 marginLeft: "12px",
@@ -129,7 +128,7 @@ export default async function Image() {
 
           <div
             style={{
-              color: "#D4AF37",
+              color: "#C49A5A",
               fontFamily: "monospace",
               fontSize: "13px",
               letterSpacing: "3px",
@@ -152,7 +151,7 @@ export default async function Image() {
           {/* Eyebrow */}
           <div
             style={{
-              color: "#D4AF37",
+              color: "#C49A5A",
               fontFamily: "monospace",
               fontSize: "14px",
               letterSpacing: "4px",
@@ -167,9 +166,9 @@ export default async function Image() {
           <div
             style={{
               fontSize: "82px",
-              fontWeight: "900",
-              letterSpacing: "-2.5px",
-              color: "#FFFFFF",
+              fontWeight: "700",
+              letterSpacing: "-2px",
+              color: "#F5F0E8",
               lineHeight: 0.95,
               textTransform: "uppercase",
             }}
@@ -181,7 +180,7 @@ export default async function Image() {
           <div
             style={{
               fontSize: "26px",
-              color: "rgba(255, 255, 255, 0.82)",
+              color: "#C1BBB2",
               maxWidth: "960px",
               lineHeight: 1.35,
               marginTop: "16px",
@@ -202,11 +201,11 @@ export default async function Image() {
           >
             <div
               style={{
-                backgroundColor: "rgba(212, 175, 55, 0.12)",
-                border: "1px solid rgba(212, 175, 55, 0.45)",
-                color: "#D4AF37",
+                backgroundColor: "#181818",
+                border: "1px solid #665238",
+                color: "#C49A5A",
                 padding: "8px 18px",
-                borderRadius: "4px",
+                borderRadius: "5px",
                 fontFamily: "monospace",
                 fontSize: "14px",
                 letterSpacing: "2px",
@@ -217,11 +216,11 @@ export default async function Image() {
             </div>
             <div
               style={{
-                backgroundColor: "rgba(255, 255, 255, 0.06)",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
-                color: "rgba(255, 255, 255, 0.7)",
+                backgroundColor: "#111111",
+                border: "1px solid #303030",
+                color: "#C1BBB2",
                 padding: "8px 16px",
-                borderRadius: "4px",
+                borderRadius: "5px",
                 fontFamily: "monospace",
                 fontSize: "13px",
               }}
@@ -245,8 +244,8 @@ export default async function Image() {
             style={{
               width: "100%",
               height: "44px",
-              backgroundColor: "#121216",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
+              backgroundColor: "#111111",
+              border: "1px solid #303030",
               borderRadius: "6px",
               position: "relative",
               display: "flex",
@@ -261,9 +260,9 @@ export default async function Image() {
               style={{
                 height: "26px",
                 flex: "0 0 160px",
-                backgroundColor: "rgba(212, 175, 55, 0.35)",
-                borderRadius: "3px",
-                border: "1px solid rgba(212, 175, 55, 0.6)",
+                backgroundColor: "rgba(196, 154, 90, 0.28)",
+                borderRadius: "4px",
+                border: "1px solid #665238",
               }}
             />
             {/* Cut segment 2 */}
@@ -271,9 +270,9 @@ export default async function Image() {
               style={{
                 height: "26px",
                 flex: "0 0 240px",
-                backgroundColor: "rgba(255, 255, 255, 0.1)",
-                borderRadius: "3px",
-                border: "1px solid rgba(255, 255, 255, 0.15)",
+                backgroundColor: "#181818",
+                borderRadius: "4px",
+                border: "1px solid #303030",
               }}
             />
             {/* Cut segment 3 */}
@@ -281,9 +280,9 @@ export default async function Image() {
               style={{
                 height: "26px",
                 flex: "0 0 190px",
-                backgroundColor: "rgba(212, 175, 55, 0.25)",
-                borderRadius: "3px",
-                border: "1px solid rgba(212, 175, 55, 0.5)",
+                backgroundColor: "rgba(196, 154, 90, 0.2)",
+                borderRadius: "4px",
+                border: "1px solid #665238",
               }}
             />
             {/* Cut segment 4 */}
@@ -291,22 +290,21 @@ export default async function Image() {
               style={{
                 height: "26px",
                 flex: "1",
-                backgroundColor: "rgba(255, 255, 255, 0.08)",
-                borderRadius: "3px",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
+                backgroundColor: "#181818",
+                borderRadius: "4px",
+                border: "1px solid #242424",
               }}
             />
 
-            {/* Glowing Golden Playhead Cursor */}
+            {/* Champagne Gold Playhead Cursor */}
             <div
               style={{
                 position: "absolute",
                 left: "480px",
                 top: 0,
                 bottom: 0,
-                width: "3px",
-                backgroundColor: "#D4AF37",
-                boxShadow: "0 0 14px #D4AF37, 0 0 4px #D4AF37",
+                width: "2px",
+                backgroundColor: "#C49A5A",
               }}
             />
             {/* Playhead Top Scrubber Cap */}
@@ -315,9 +313,9 @@ export default async function Image() {
                 position: "absolute",
                 left: "474px",
                 top: "2px",
-                width: "15px",
+                width: "14px",
                 height: "10px",
-                backgroundColor: "#D4AF37",
+                backgroundColor: "#C49A5A",
                 borderRadius: "2px",
               }}
             />
@@ -334,7 +332,7 @@ export default async function Image() {
           >
             <div
               style={{
-                color: "rgba(255, 255, 255, 0.4)",
+                color: "#888078",
                 fontFamily: "monospace",
                 fontSize: "12px",
                 letterSpacing: "1px",
@@ -345,7 +343,7 @@ export default async function Image() {
 
             <div
               style={{
-                color: "#D4AF37",
+                color: "#C49A5A",
                 fontFamily: "monospace",
                 fontSize: "13px",
                 fontWeight: "700",

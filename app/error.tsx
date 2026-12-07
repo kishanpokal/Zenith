@@ -16,19 +16,19 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-[#030712] text-white flex flex-col items-center justify-center p-6 select-none font-mono">
-      <div className="w-full max-w-md bg-[#080E1C] border border-white/15 rounded-2xl p-8 text-center shadow-2xl backdrop-blur-xl">
-        <div className="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mx-auto mb-4">
-          <AlertCircle className="w-7 h-7" />
+    <div className="min-h-screen bg-[#090909] text-[#F5F0E8] flex flex-col items-center justify-center p-6 select-none font-mono">
+      <div className="w-full max-w-md bg-[#111111] border border-[#303030] rounded-[10px] p-8 text-center">
+        <div className="w-12 h-12 rounded-[8px] bg-[#181818] border border-[#C96860]/50 flex items-center justify-center text-[#C96860] mx-auto mb-5">
+          <AlertCircle className="w-6 h-6" />
         </div>
 
-        <div className="text-[11px] text-cyan-400 font-bold uppercase tracking-widest mb-1">
+        <div className="text-[10px] text-[#C49A5A] uppercase tracking-[0.16em] mb-2">
           STUDIO ENGINE INTERRUPTION
         </div>
-        <h2 className="text-xl font-black text-white uppercase tracking-tight mb-3">
+        <h2 className="font-display text-3xl font-medium text-[#F5F0E8] mb-3">
           Playback Stalled
         </h2>
-        <p className="text-xs text-[#94A3B8] leading-relaxed mb-6 font-sans">
+        <p className="text-sm text-[#C1BBB2] leading-relaxed mb-6 font-sans">
           An unexpected interruption occurred in the timeline rendering engine. You can reset the stage or return to the top of the portfolio.
         </p>
 
@@ -36,7 +36,7 @@ export default function ErrorBoundary({
           <button
             type="button"
             onClick={() => reset()}
-            className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25"
+            className="w-full sm:flex-1 py-3 px-4 rounded-[5px] bg-[#C49A5A] hover:bg-[#D6B477] text-[#090909] font-sans font-semibold text-xs uppercase tracking-[0.08em] transition-colors flex items-center justify-center gap-2 min-h-[44px]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset Stage</span>
@@ -44,9 +44,9 @@ export default function ErrorBoundary({
 
           <Link
             href="/"
-            className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white/90 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+            className="w-full sm:flex-1 py-3 px-4 rounded-[5px] bg-[#181818] hover:bg-[#222222] border border-[#303030] text-[#F5F0E8] font-sans font-medium text-xs uppercase tracking-[0.08em] transition-colors flex items-center justify-center gap-2 min-h-[44px]"
           >
-            <Home className="w-3.5 h-3.5" />
+            <Home className="w-3.5 h-3.5 text-[#C49A5A]" />
             <span>Home</span>
           </Link>
         </div>

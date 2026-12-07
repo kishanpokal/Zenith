@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { ChevronDown, Plus, Minus, HelpCircle } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 
 const faqs = [
   {
@@ -52,66 +53,108 @@ export function FaqSection() {
 
   return (
     <section
-      className="section-editorial bg-[#09090B] border-b border-white/[0.07]"
+      className="section-editorial bg-[#090909] border-b border-[#242424]"
       id="faq"
       aria-labelledby="faq-title"
     >
       <div className="container-editorial">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14 pb-6 border-b border-white/[0.07]">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#121216] border border-white/[0.07] mb-3 text-[10px] font-mono text-white/70">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Editorial Header */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#111111] border border-[#242424] mb-4 type-timecode text-[#C1BBB2]">
+              <span className="text-[#C49A5A] font-bold">08</span>
+              <span className="text-[#303030]">/</span>
               <span>FREQUENT QUESTIONS</span>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold uppercase tracking-tight text-[#F4F4F6] leading-[1.0]" id="faq-title">
-              QUESTIONS & <br />
-              <span className="font-serif italic font-normal text-[#D4AF37] lowercase">
+            <h2 className="type-section-title text-[#F5F0E8]" id="faq-title">
+              QUESTIONS &amp; <br />
+              <span className="font-editorial text-[#C49A5A] lowercase">
                 answers.
               </span>
             </h2>
+
+            <p className="mt-5 type-body text-[#C1BBB2] max-w-md">
+              Quick, honest answers about turnaround time, revisions, file transfer, and pricing.
+            </p>
           </div>
 
-          <p className="text-sm text-white/70 max-w-md font-sans leading-relaxed">
-            Quick, honest answers about turnaround time, revisions, file transfer, and pricing.
-          </p>
-        </div>
+          {/* Right Accordion Stack */}
+          <div className="lg:col-span-7 divide-y divide-[#242424] border-y border-[#303030]">
+            {faqs.map((faq, idx) => {
+              const isOpen = openIndex === idx;
+              const triggerId = `faq-trigger-${faq.num}`;
+              const panelId = `faq-panel-${faq.num}`;
 
-        {/* Accordion List: Constrained to max-w-3xl for optimal 60-75ch line length */}
-        <div className="divide-y divide-white/[0.07] border-y border-white/[0.07] max-w-3xl mx-auto">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div key={faq.num} className="transition-colors">
-                <button
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  aria-expanded={isOpen}
-                  className="w-full py-4 sm:py-5 flex items-center justify-between text-left group gap-4 min-h-[52px]"
-                >
-                  <div className="flex items-center gap-3.5 sm:gap-4">
-                    <span className="font-mono text-xs text-[#D4AF37] font-semibold shrink-0">
-                      {faq.num}
+              return (
+                <div key={faq.num}>
+                  <button
+                    id={triggerId}
+                    type="button"
+                    onClick={() => toggle(idx)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="w-full py-5 sm:py-6 flex items-center justify-between text-left group gap-4 min-h-[56px] focus:outline-none focus-visible:text-[#C49A5A]"
+                  >
+                    <div className="flex items-baseline gap-4 sm:gap-5">
+                      <span
+                        className={cn(
+                          "font-mono text-xs shrink-0 transition-colors duration-200",
+                          isOpen ? "text-[#C49A5A] font-bold" : "text-[#888078] group-hover:text-[#C49A5A]"
+                        )}
+                      >
+                        {faq.num}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-base sm:text-lg font-sans font-medium transition-colors duration-200 leading-snug",
+                          isOpen
+                            ? "text-[#C49A5A]"
+                            : "text-[#F5F0E8] group-hover:text-[#C49A5A]"
+                        )}
+                      >
+                        {faq.question}
+                      </span>
+                    </div>
+
+                    <span
+                      className={cn(
+                        "w-8 h-8 rounded-[5px] border flex items-center justify-center shrink-0 transition-colors duration-200",
+                        isOpen
+                          ? "bg-[#181818] border-[#C49A5A] text-[#C49A5A]"
+                          : "bg-[#111111] border-[#303030] text-[#888078] group-hover:border-[#665238] group-hover:text-[#C49A5A]"
+                      )}
+                    >
+                      {isOpen ? (
+                        <Minus className="w-3.5 h-3.5" />
+                      ) : (
+                        <Plus className="w-3.5 h-3.5" />
+                      )}
                     </span>
-                    <span className="text-sm sm:text-base font-display font-semibold text-[#F4F4F6] group-hover:text-[#D4AF37] transition-colors uppercase tracking-tight">
-                      {faq.question}
-                    </span>
-                  </div>
+                  </button>
 
-                  <span className="w-7 h-7 rounded-sm bg-[#121216] border border-white/[0.08] flex items-center justify-center shrink-0 text-white/70 group-hover:border-[#D4AF37]/40 group-hover:text-[#D4AF37] transition-all">
-                    {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div className="pb-5 pl-8 sm:pl-10 pr-4 text-xs sm:text-sm text-white/70 leading-relaxed font-sans max-w-2xl animate-in fade-in duration-200">
-                    <p>{faq.answer}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={triggerId}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-6 pl-8 sm:pl-10 pr-6 text-sm sm:text-[15px] text-[#C1BBB2] leading-relaxed font-sans max-w-2xl">
+                          <p>{faq.answer}</p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

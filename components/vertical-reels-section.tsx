@@ -36,14 +36,13 @@ export function VerticalReelsSection({
             setAllProjects(data.filter((p: Project) => p.published !== false));
           }
         }
-      } catch (err) {
+      } catch {
         // Fallback
       }
     }
     loadProjects();
   }, [initialProjects]);
 
-  // Strictly select 3 reels chosen by Admin in retentionReelIds, falling back to featured 9:16 reels
   const configuredReels = (retentionReelIds || [])
     .map((id) => allProjects.find((p) => p.id === id))
     .filter((p): p is Project => Boolean(p && p.published !== false));
@@ -56,7 +55,6 @@ export function VerticalReelsSection({
     (p) => p.aspectRatio === "9:16" && p.published !== false
   );
 
-  // Combine and deduplicate, strictly limiting to 3 reels
   const combinedReels: Project[] = [];
   const seenIds = new Set<string>();
 
@@ -75,52 +73,50 @@ export function VerticalReelsSection({
 
   return (
     <section
-      className="section-editorial bg-[#09090B] border-b border-white/[0.07] relative select-none"
+      className="section-editorial bg-[#090909] border-b border-[#242424] relative select-none"
       id="vertical-reels"
       aria-label="9:16 Vertical Reels & Shorts Showcase"
     >
       <div className="container-editorial relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-white/[0.07]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12 pb-6 border-b border-[#242424]">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#121216] border border-white/[0.07] mb-3 type-timecode text-white/70">
-              <Smartphone className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>SHORTS & REELS</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#111111] border border-[#242424] mb-4 type-timecode text-[#C1BBB2]">
+              <span className="text-[#C49A5A] font-bold">02</span>
+              <span className="text-[#303030]">/</span>
+              <Smartphone className="w-3.5 h-3.5 text-[#C49A5A]" />
+              <span>SHORTS &amp; REELS</span>
             </div>
 
-            <h2 className="type-section-title text-[#F4F4F6]">
+            <h2 className="type-section-title text-[#F5F0E8]">
               HIGH-RETENTION <br />
-              <span className="font-editorial text-[#D4AF37] lowercase">
-                shorts & reels.
+              <span className="font-editorial text-[#C49A5A] lowercase">
+                shorts &amp; reels.
               </span>
             </h2>
           </div>
 
           <div className="max-w-md md:text-right">
-            <p className="type-body text-sm leading-relaxed mb-3">
+            <p className="type-body text-[#C1BBB2] mb-3">
               Short videos made for Instagram, TikTok, and YouTube Shorts. Strong hooks, animated captions, and sound effects that keep viewers engaged.
             </p>
-            <div className="inline-flex items-center gap-2 type-timecode text-[#D4AF37]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+            <div className="inline-flex items-center gap-2 type-timecode text-[#C49A5A]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C49A5A]" />
               <span>{displayReels.length} FEATURED REELS</span>
             </div>
           </div>
         </div>
 
-        {/* Reels Feed Component (Swipe on Mobile, 3 Centered Phone Mockups on Desktop) */}
-        <ReelsFeed
-          projects={displayReels}
-          onSelectProject={onSelectProject}
-        />
+        <ReelsFeed projects={displayReels} onSelectProject={onSelectProject} />
 
         {/* Bottom CTA to View Full Archive */}
-        <div className="mt-8 text-center">
+        <div className="mt-10 text-center">
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-white/60 hover:text-[#D4AF37] transition-colors py-2 px-4 rounded-sm border border-white/[0.08] hover:border-[#D4AF37]/40 bg-[#121216]/60"
+            className="inline-flex items-center gap-2 text-xs font-sans font-semibold tracking-[0.08em] uppercase text-[#F5F0E8] hover:text-[#090909] bg-[#181818] hover:bg-[#C49A5A] border border-[#665238] hover:border-[#C49A5A] transition-colors duration-200 py-3 px-6 rounded-[5px] min-h-[44px]"
           >
-            <span>VIEW ALL ARCHIVED WORK</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <span>View All Archived Work</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#C49A5A] group-hover:text-[#090909]" />
           </Link>
         </div>
       </div>

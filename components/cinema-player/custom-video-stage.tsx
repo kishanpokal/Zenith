@@ -1,16 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import {
-  Play,
-  Pause,
-  Volume2,
-  VolumeX,
-  Maximize2,
-  RotateCcw,
-  Sliders,
-  Grid,
-} from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import { Grid, Volume2, VolumeX, Maximize2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface CustomVideoStageProps {
@@ -21,10 +12,22 @@ interface CustomVideoStageProps {
   aspectRatio: "9:16" | "16:9";
   timecode?: string;
   duration?: string;
+  hideIframe?: boolean;
+  mode?: "hero" | "lightbox";
+  onExpand?: () => void;
   onChapterChange?: (chapterIndex: number) => void;
 }
 
 type LutMode = "kodak" | "teal-orange" | "s-log" | "mono";
+
+const LUT_SEQUENCE: LutMode[] = ["kodak", "teal-orange", "s-log", "mono"];
+
+const LUT_LABELS: Record<LutMode, string> = {
+  kodak: "2383",
+  "teal-orange": "CINE",
+  "s-log": "LOG",
+  mono: "B&W",
+};
 
 export function CustomVideoStage({
   youtubeId,
@@ -33,32 +36,95 @@ export function CustomVideoStage({
   title,
   aspectRatio,
   timecode: initialTimecode = "00:00:35:00",
-  duration: durationText = "0:35",
+  hideIframe = false,
+  mode = "lightbox",
+  onExpand,
 }: CustomVideoStageProps) {
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(false);
   const [lutMode, setLutMode] = useState<LutMode>("kodak");
   const [showSafeGuides, setShowSafeGuides] = useState(false);
-  const [smpteFrame, setSmpteFrame] = useState("00:00:00:00");
+  const [isMuted, setIsMuted] = useState(true);
+  const [smpteFrame, setSmpteFrame] = useState(
+    initialTimecode.slice(0, 11) || "00:00:00:00"
+  );
+  const [posterSrc, setPosterSrc] = useState(
+    thumbnail ||
+      (youtubeId
+        ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
+        : "/images/projects/project-1.svg")
+  );
 
-  const containerRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const isVertical = aspectRatio === "9:16";
+  const isHeroPreview = mode === "hero";
 
-  // Simulate SMPTE frame counter progression
   useEffect(() => {
+    setPosterSrc(
+      thumbnail ||
+        (youtubeId
+          ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
+          : "/images/projects/project-1.svg")
+    );
+  }, [thumbnail, youtubeId]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     let frame = 0;
     const interval = setInterval(() => {
-      frame = (frame + 1) % 1440;
+      frame = (frame + 6) % 1440;
       const ff = frame % 24;
       const ss = Math.floor(frame / 24) % 60;
       const mm = Math.floor(frame / (24 * 60));
       setSmpteFrame(
-        `00:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}:${String(ff).padStart(2, "0")}`
+        `00:${String(mm).padStart(2, "0")}:${String(ss).padStart(
+          2,
+          "0"
+        )}:${String(ff).padStart(2, "0")}`
       );
-    }, 41); // ~24fps
+    }, 250);
 
     return () => clearInterval(interval);
   }, []);
+
+  // Re-mute hero preview automatically whenever modal opens over it
+  useEffect(() => {
+    if (!isHeroPreview || !hideIframe) return;
+    setIsMuted(true);
+  }, [isHeroPreview, hideIframe]);
+
+  const cycleLutMode = () => {
+    const idx = LUT_SEQUENCE.indexOf(lutMode);
+    setLutMode(LUT_SEQUENCE[(idx + 1) % LUT_SEQUENCE.length]);
+  };
+
+  const toggleHeroMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+
+    if (iframeRef.current?.contentWindow) {
+      try {
+        iframeRef.current.contentWindow.postMessage(
+          JSON.stringify({
+            event: "command",
+            func: nextMuted ? "mute" : "unMute",
+            args: "",
+          }),
+          "*"
+        );
+      } catch {
+        // Ignore cross-origin command warning
+      }
+    }
+
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted;
+    }
+  };
 
   const getLutFilter = () => {
     switch (lutMode) {
@@ -74,129 +140,191 @@ export function CustomVideoStage({
     }
   };
 
+  const youtubeSrc = youtubeId
+    ? isHeroPreview
+      ? `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${youtubeId}&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1`
+      : `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&mute=0&controls=1&loop=1&playlist=${youtubeId}&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`
+    : "";
+
   return (
     <div
-      ref={containerRef}
       className={cn(
-        "relative w-full flex flex-col items-center select-none",
-        isVertical ? "max-w-[320px] sm:max-w-[340px] xl:max-w-[360px] mx-auto" : "max-w-full"
+        "relative w-full select-none isolate rounded-[10px] overflow-hidden bg-[#111111] border border-[#303030]",
+        isVertical
+          ? "max-w-[320px] sm:max-w-[348px] xl:max-w-[368px] mx-auto"
+          : "max-w-full"
       )}
     >
-      {/* TOP STUDIO TOOLBAR (LUT, Guides, Timecode) */}
-      <div className="w-full flex items-center justify-between gap-1.5 mb-2 px-1 text-[10px] font-mono">
-        <div className="flex items-center gap-1 flex-wrap">
-          {/* LUT PROFILE SELECTOR */}
-          <div className="flex items-center gap-0.5 bg-[#121216] p-0.5 rounded-sm border border-white/[0.07]">
-            <span className="text-white/40 px-1 text-[8px] sm:text-[9px]">LUT:</span>
-            {(["kodak", "teal-orange", "s-log", "mono"] as LutMode[]).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => setLutMode(mode)}
-                className={cn(
-                  "px-1.5 sm:px-2 py-0.5 rounded-sm uppercase tracking-wider text-[8px] sm:text-[9px] transition-all",
-                  lutMode === mode
-                    ? "bg-[#D4AF37] text-[#09090B] font-bold"
-                    : "text-white/50 hover:text-white"
-                )}
-              >
-                {mode === "teal-orange" ? "CINE" : mode.toUpperCase()}
-              </button>
-            ))}
-          </div>
-
-          {/* Safe Zone Grid Toggle */}
-          <button
-            type="button"
-            onClick={() => setShowSafeGuides(!showSafeGuides)}
-            className={cn(
-              "px-1.5 py-0.5 rounded-sm border text-[8px] sm:text-[9px] flex items-center gap-1 transition-all",
-              showSafeGuides
-                ? "bg-[#D4AF37]/20 border-[#D4AF37] text-[#D4AF37]"
-                : "bg-[#121216] border-white/[0.07] text-white/50 hover:text-white"
-            )}
-            title="Action Safe Guides"
-          >
-            <Grid className="w-2.5 h-2.5" />
-            <span className="hidden sm:inline">GUIDES</span>
-          </button>
+      {/* UNIFIED SINGLE-LINE TOP STUDIO MONITOR BEZEL */}
+      <div className="w-full h-9 bg-[#111111] border-b border-[#242424] px-3 flex items-center justify-between gap-2 text-[10px] font-mono whitespace-nowrap">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#C96860] animate-pulse-record shrink-0" />
+          <span className="text-[#F5F0E8] tabular-nums tracking-[0.06em]">
+            {smpteFrame}
+          </span>
         </div>
 
-        {/* Live SMPTE Timecode */}
-        <div className="flex items-center gap-1.5 bg-[#121216] px-2 py-0.5 rounded-sm border border-white/[0.07] text-white/90 shrink-0">
-          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-          <span className="text-white/40 hidden sm:inline text-[9px]">TC:</span>
-          <span className="text-[#D4AF37] font-semibold text-[9px] sm:text-[10px]">{smpteFrame}</span>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={cycleLutMode}
+            className="h-6 px-2 rounded-[4px] bg-[#181818] hover:bg-[#222222] border border-[#303030] hover:border-[#665238] flex items-center gap-1.5 transition-colors duration-200 whitespace-nowrap"
+            title="Cycle studio LUT look"
+          >
+            <span className="text-[#888078] text-[9px]">LUT</span>
+            <span className="text-[#C49A5A] font-bold text-[9px] tracking-[0.08em]">
+              {LUT_LABELS[lutMode]}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowSafeGuides((prev) => !prev)}
+            className={cn(
+              "w-6 h-6 rounded-[4px] border flex items-center justify-center transition-colors duration-200 shrink-0",
+              showSafeGuides
+                ? "bg-[#C49A5A]/15 border-[#C49A5A] text-[#C49A5A]"
+                : "bg-[#181818] border-[#303030] text-[#888078] hover:text-[#F5F0E8] hover:border-[#665238]"
+            )}
+            title="Toggle Action Safe Guides"
+            aria-label="Toggle action safe guides"
+            aria-pressed={showSafeGuides}
+          >
+            <Grid className="w-3 h-3" />
+          </button>
         </div>
       </div>
 
-      {/* MAIN SCREEN CANVAS */}
+      {/* MAIN SCREENING CANVAS */}
       <div
         className={cn(
-          "relative overflow-hidden bg-black border border-white/[0.08] shadow-2xl transition-all duration-300 w-full",
-          isVertical
-            ? "aspect-[9/16] rounded-t-xl"
-            : "aspect-video rounded-t-xl"
+          "relative overflow-hidden bg-[#090909] w-full transform-gpu isolate group",
+          isVertical ? "aspect-[9/16]" : "aspect-video",
+          isHeroPreview && onExpand && "cursor-pointer"
         )}
+        onClick={isHeroPreview && onExpand ? onExpand : undefined}
+        data-cursor={isHeroPreview && onExpand ? "play" : undefined}
       >
-        {/* VIDEO CONTENT LAYER */}
-        <div
-          className="w-full h-full relative"
-          style={{ filter: getLutFilter() }}
-        >
+        <div className="w-full h-full relative" style={{ filter: getLutFilter() }}>
+          {/* Base Poster Image Layer */}
+          <img
+            src={posterSrc}
+            alt={title}
+            onError={() => {
+              if (youtubeId)
+                setPosterSrc(`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`);
+            }}
+            className="w-full h-full object-cover absolute inset-0"
+          />
+
           {youtubeId ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&rel=0&modestbranding=1&playsinline=1`}
-              title={title}
-              className="w-full h-full border-0 absolute inset-0 object-cover"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+            !hideIframe && (
+              <iframe
+                ref={iframeRef}
+                src={youtubeSrc}
+                title={title}
+                className={cn(
+                  "w-full h-full border-0 absolute inset-0 object-cover",
+                  isHeroPreview && "pointer-events-none"
+                )}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen={!isHeroPreview}
+              />
+            )
           ) : (
             <video
+              ref={videoRef}
               src={videoSrc}
-              poster={thumbnail}
+              poster={posterSrc}
               playsInline
               autoPlay
-              muted
+              muted={isHeroPreview ? isMuted : false}
               loop
-              controls
-              className="w-full h-full object-cover"
+              controls={!isHeroPreview}
+              className="w-full h-full object-cover relative z-10"
             />
           )}
         </div>
 
-        {/* PRO SAFE ZONE GUIDES OVERLAY (Action & Title Safe) */}
+        {/* Subtle Hero Edge Scrim & Clean Expand Affordance on Hover */}
+        {isHeroPreview && (
+          <>
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#090909]/55 to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090909]/65 to-transparent z-10" />
+          </>
+        )}
+
+        {/* SAFE ZONE GUIDES OVERLAY */}
         {showSafeGuides && (
-          <div className="absolute inset-0 pointer-events-none border border-[#D4AF37]/30 m-3 sm:m-4 flex flex-col justify-between p-2 z-20">
-            <div className="flex justify-between text-[8px] font-mono text-[#D4AF37]/70">
+          <div className="absolute inset-0 pointer-events-none border border-[#C49A5A]/50 m-3 sm:m-4 flex flex-col justify-between p-2 z-20">
+            <div className="flex justify-between text-[8px] font-mono text-[#C49A5A]/85">
               <span>90% ACTION SAFE</span>
               <span>80% TITLE SAFE</span>
             </div>
-            <div className="border border-dashed border-[#D4AF37]/20 m-2 flex-1 flex items-center justify-center">
-              <span className="text-[#D4AF37]/40 font-mono text-xs">+</span>
+            <div className="border border-dashed border-[#C49A5A]/30 m-2 flex-1 flex items-center justify-center">
+              <span className="text-[#C49A5A]/55 font-mono text-xs">+</span>
             </div>
-            <div className="text-[8px] font-mono text-[#D4AF37]/70 text-right">
+            <div className="text-[8px] font-mono text-[#C49A5A]/85 text-right">
               CENTERED
             </div>
           </div>
         )}
       </div>
 
-      {/* BOTTOM SLIM TIMECODE & STATUS BAR (36px height max) */}
-      <div className="w-full h-8 max-h-[36px] bg-[#121216] border border-white/[0.08] border-t-0 rounded-b-xl px-3 flex items-center justify-between text-[10px] font-mono text-white/60">
-        <div className="flex items-center gap-2 truncate">
-          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse shrink-0" />
-          <span className="text-white/80 font-medium truncate uppercase text-[9px] sm:text-[10px]">{title}</span>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="text-[#D4AF37] font-semibold tracking-wider font-mono text-[9px] sm:text-[10px]">
-            {isVertical ? "9:16 REEL" : "4K UHD"}
-          </span>
-          <span className="px-1.5 py-0.5 rounded-sm bg-white/[0.06] text-white/70 text-[9px] hidden sm:inline">
-            {isVertical ? "4K 60FPS" : "4K"}
+      {/* BOTTOM SLIM MONITOR BAR */}
+      <div className="w-full h-10 bg-[#111111] border-t border-[#242424] px-3.5 flex items-center justify-between gap-2 text-[10px] font-mono text-[#888078]">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#C49A5A] shrink-0" />
+          <span className="text-[#F5F0E8] font-medium truncate uppercase text-[10px] tracking-[0.06em]">
+            {title}
           </span>
         </div>
+
+        {isHeroPreview ? (
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={toggleHeroMute}
+              className={cn(
+                "h-6 px-2 rounded-[4px] border flex items-center gap-1 text-[9px] transition-colors duration-200 whitespace-nowrap",
+                isMuted
+                  ? "bg-[#181818] border-[#303030] text-[#C1BBB2] hover:text-[#F5F0E8] hover:border-[#665238]"
+                  : "bg-[#C49A5A]/15 border-[#C49A5A] text-[#C49A5A]"
+              )}
+              title={isMuted ? "Unmute preview audio" : "Mute preview audio"}
+              aria-label={isMuted ? "Unmute preview audio" : "Mute preview audio"}
+            >
+              {isMuted ? (
+                <VolumeX className="w-3 h-3" />
+              ) : (
+                <Volume2 className="w-3 h-3" />
+              )}
+              <span className="hidden sm:inline">{isMuted ? "MUTED" : "LIVE"}</span>
+            </button>
+
+            {onExpand && (
+              <button
+                type="button"
+                onClick={onExpand}
+                className="h-6 px-2 rounded-[4px] bg-[#181818] hover:bg-[#C49A5A] border border-[#303030] hover:border-[#C49A5A] text-[#C49A5A] hover:text-[#090909] flex items-center gap-1 text-[9px] font-bold transition-colors duration-200 whitespace-nowrap"
+                title="Open fullscreen screening player"
+                aria-label="Open fullscreen screening player"
+              >
+                <Maximize2 className="w-2.5 h-2.5" />
+                <span>EXPAND</span>
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-[#C49A5A] tracking-wider text-[10px]">
+              {isVertical ? "9:16 REEL" : "4K UHD"}
+            </span>
+            <span className="px-1.5 py-0.5 rounded-[4px] bg-[#181818] border border-[#242424] text-[#C1BBB2] text-[9px] hidden sm:inline">
+              {isVertical ? "4K 60FPS" : "PRORES"}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );
