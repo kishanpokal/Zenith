@@ -39,8 +39,8 @@ function ReelPoster({ reel, hoverZoom = false }: { reel: Project; hoverZoom?: bo
 
   if (!imgSrc) {
     return (
-      <div className="w-full h-full bg-[#181818] flex items-center justify-center p-6 text-center">
-        <span className="font-display text-2xl text-[#888078] italic">{reel.title}</span>
+      <div className="w-full h-full bg-[#1B2420] flex items-center justify-center p-6 text-center">
+        <span className="font-display text-2xl text-[#9BAAA2] italic">{reel.title}</span>
       </div>
     );
   }
@@ -64,8 +64,8 @@ function ReelPoster({ reel, hoverZoom = false }: { reel: Project; hoverZoom?: bo
 export function ReelsFeed({ projects, onSelectProject }: ReelsFeedProps) {
   if (projects.length === 0) {
     return (
-      <div className="py-20 text-center rounded-[10px] border border-[#303030] bg-[#181818] max-w-lg mx-auto p-8">
-        <p className="text-[#888078] font-mono text-xs uppercase tracking-wider">
+      <div className="py-20 text-center rounded-[10px] border border-[#2A3832] bg-[#1B2420] max-w-lg mx-auto p-8">
+        <p className="text-[#9BAAA2] font-mono text-xs uppercase tracking-wider">
           No reels registered in this view.
         </p>
       </div>
@@ -82,10 +82,10 @@ export function ReelsFeed({ projects, onSelectProject }: ReelsFeedProps) {
       {/* MOBILE EXPERIENCE (< md): HORIZONTAL TOUCH-SCROLL SNAP CAROUSEL */}
       <div className="w-full md:hidden">
         <div className="flex items-center justify-between mb-3 px-1">
-          <span className="text-[10px] font-mono tracking-[0.14em] text-[#C49A5A] flex items-center gap-1.5">
+          <span className="text-[10px] font-mono tracking-[0.14em] text-[#00E5A0] flex items-center gap-1.5">
             <span>← SWIPE REELS →</span>
           </span>
-          <span className="type-timecode text-[#888078] text-[10px]">
+          <span className="type-timecode text-[#9BAAA2] text-[10px]">
             {reels.length} VERTICAL CUTS
           </span>
         </div>
@@ -95,37 +95,37 @@ export function ReelsFeed({ projects, onSelectProject }: ReelsFeedProps) {
             <div
               key={reel.id}
               onClick={() => onSelectProject(reel)}
-              className="w-[74vw] max-w-[275px] shrink-0 snap-center aspect-[9/16] rounded-[10px] overflow-hidden relative bg-[#181818] border border-[#303030] group cursor-pointer active:scale-[0.98] transition-transform select-none"
+              className="w-[74vw] max-w-[275px] shrink-0 snap-center aspect-[9/16] rounded-[10px] overflow-hidden relative bg-[#1B2420] border border-[#2A3832] group cursor-pointer active:scale-[0.98] transition-transform select-none"
             >
               <ReelPoster reel={reel} />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/20 to-[#090909]/60 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090D0B] via-[#090D0B]/20 to-[#090D0B]/60 pointer-events-none" />
 
               {/* Top Index & Format */}
-              <div className="absolute top-3 inset-x-3 flex items-center justify-between type-timecode text-[#F5F0E8] z-10 pointer-events-none">
-                <span className="bg-[#090909]/85 backdrop-blur-sm px-2 py-0.5 rounded-[4px] text-[10px] border border-[#303030] text-[#C49A5A] font-bold">
+              <div className="absolute top-3 inset-x-3 flex items-center justify-between type-timecode text-[#F5F7F6] z-10 pointer-events-none">
+                <span className="bg-[#090D0B]/85 backdrop-blur-sm px-2 py-0.5 rounded-[4px] text-[10px] border border-[#2A3832] text-[#00E5A0] font-bold">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <span className="bg-[#090909]/85 backdrop-blur-sm px-2 py-0.5 rounded-[4px] text-[10px] border border-[#303030] text-[#C1BBB2]">
+                <span className="bg-[#090D0B]/85 backdrop-blur-sm px-2 py-0.5 rounded-[4px] text-[10px] border border-[#2A3832] text-[#CBD6D0]">
                   9:16 · {reel.duration}
                 </span>
               </div>
 
               {/* Center Play Control */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-                <div className="w-12 h-12 rounded-full bg-[#090909]/70 border border-[#F5F0E8]/25 backdrop-blur-sm flex items-center justify-center text-[#C49A5A]">
+                <div className="w-12 h-12 rounded-full bg-[#090D0B]/70 border border-[#F5F7F6]/25 backdrop-blur-sm flex items-center justify-center text-[#00E5A0]">
                   <Play className="w-4 h-4 fill-current ml-0.5" />
                 </div>
               </div>
 
               {/* Bottom Editorial Caption */}
-              <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-[#090909] via-[#090909]/95 to-transparent pt-8 z-10 pointer-events-none">
-                <div className="text-[10px] font-mono text-[#C49A5A] uppercase tracking-[0.12em] mb-1">
+              <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-[#090D0B] via-[#090D0B]/95 to-transparent pt-8 z-10 pointer-events-none">
+                <div className="text-[10px] font-mono text-[#00E5A0] uppercase tracking-[0.12em] mb-1">
                   {reel.category}
                 </div>
-                <h4 className="font-display text-xl font-medium text-[#F5F0E8] line-clamp-1 leading-tight">
+                <h4 className="font-display text-xl font-medium text-[#F5F7F6] line-clamp-1 leading-tight">
                   {reel.title}
                 </h4>
-                <div className="text-xs font-sans text-[#C1BBB2] line-clamp-1 mt-0.5">
+                <div className="text-xs font-sans text-[#CBD6D0] line-clamp-1 mt-0.5">
                   {reel.clientContext}
                 </div>
               </div>
@@ -151,38 +151,38 @@ export function ReelsFeed({ projects, onSelectProject }: ReelsFeedProps) {
             viewport={{ once: true }}
             transition={{ duration: 0.35, delay: idx * 0.05 }}
             onClick={() => onSelectProject(reel)}
-            className="aspect-[9/16] rounded-[10px] overflow-hidden relative bg-[#181818] border border-[#303030] hover:border-[#665238] group cursor-pointer transition-colors duration-300 select-none"
+            className="aspect-[9/16] rounded-[10px] overflow-hidden relative bg-[#1B2420] border border-[#2A3832] hover:border-[#1B5E47] group cursor-pointer transition-colors duration-300 select-none"
             data-cursor="play"
           >
             <ReelPoster reel={reel} hoverZoom />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/20 to-[#090909]/60 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#090D0B] via-[#090D0B]/20 to-[#090D0B]/60 pointer-events-none" />
 
             {/* Top Index & Duration */}
-            <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between type-timecode text-[#F5F0E8] z-10 pointer-events-none">
-              <span className="bg-[#090909]/85 backdrop-blur-sm px-2 py-0.5 rounded-[4px] text-[10px] border border-[#303030] text-[#C49A5A] font-bold">
+            <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between type-timecode text-[#F5F7F6] z-10 pointer-events-none">
+              <span className="bg-[#090D0B]/85 backdrop-blur-sm px-2 py-0.5 rounded-[4px] text-[10px] border border-[#2A3832] text-[#00E5A0] font-bold">
                 {String(idx + 1).padStart(2, "0")}
               </span>
-              <span className="bg-[#090909]/85 backdrop-blur-sm px-2 py-0.5 rounded-[4px] text-[10px] border border-[#303030] text-[#C1BBB2]">
+              <span className="bg-[#090D0B]/85 backdrop-blur-sm px-2 py-0.5 rounded-[4px] text-[10px] border border-[#2A3832] text-[#CBD6D0]">
                 {reel.duration}
               </span>
             </div>
 
             {/* Center Play Control */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-              <div className="w-12 h-12 rounded-full bg-[#090909]/70 border border-[#F5F0E8]/25 backdrop-blur-sm flex items-center justify-center text-[#C49A5A] group-hover:bg-[#C49A5A] group-hover:text-[#090909] group-hover:border-[#C49A5A] transition-all duration-300">
+              <div className="w-12 h-12 rounded-full bg-[#090D0B]/70 border border-[#F5F7F6]/25 backdrop-blur-sm flex items-center justify-center text-[#00E5A0] group-hover:bg-[#00E5A0] group-hover:text-[#090D0B] group-hover:border-[#00E5A0] transition-all duration-300">
                 <Play className="w-4 h-4 fill-current ml-0.5" />
               </div>
             </div>
 
             {/* Bottom Metadata Info */}
-            <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 bg-gradient-to-t from-[#090909] via-[#090909]/95 to-transparent pt-9 z-10 pointer-events-none">
-              <div className="text-[10px] font-mono text-[#C49A5A] uppercase tracking-[0.12em] mb-1">
+            <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 bg-gradient-to-t from-[#090D0B] via-[#090D0B]/95 to-transparent pt-9 z-10 pointer-events-none">
+              <div className="text-[10px] font-mono text-[#00E5A0] uppercase tracking-[0.12em] mb-1">
                 {reel.category}
               </div>
-              <h4 className="font-display text-xl sm:text-2xl font-medium text-[#F5F0E8] group-hover:text-[#C49A5A] transition-colors line-clamp-1 leading-tight">
+              <h4 className="font-display text-xl sm:text-2xl font-medium text-[#F5F7F6] group-hover:text-[#00E5A0] transition-colors line-clamp-1 leading-tight">
                 {reel.title}
               </h4>
-              <div className="text-xs font-sans text-[#C1BBB2] line-clamp-1 mt-0.5">
+              <div className="text-xs font-sans text-[#CBD6D0] line-clamp-1 mt-0.5">
                 {reel.clientContext}
               </div>
             </div>

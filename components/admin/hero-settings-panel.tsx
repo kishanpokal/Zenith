@@ -229,31 +229,31 @@ export function HeroSettingsPanel({
               <span>Live Hero Preview</span>
             </div>
             <span className="text-[11px] font-mono text-[var(--adm-muted)]">
-              Public Theme: Noir
+              Public Theme: Emerald × Graphite
             </span>
           </div>
 
-          {/* Mini Simulated Hero Card (always Hollywood Noir to match live homepage) */}
-          <div className="rounded-xl bg-[#090909] border border-[#242424] p-5 text-[#F5F0E8] space-y-5 overflow-hidden">
+          {/* Mini Simulated Hero Card (matches live homepage Emerald × Graphite theme) */}
+          <div className="rounded-xl bg-[#090D0B] border border-[#1F2A25] p-5 text-[#F5F7F6] space-y-5 overflow-hidden">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#111111] border border-[#242424] text-[9px] font-mono text-[#C1BBB2]">
+              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#151C19] border border-[#1F2A25] text-[9px] font-mono text-[#CBD6D0]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#C96860]" />
                 <span>REC | ZENITH STUDIO</span>
               </div>
               <div className="font-display text-2xl sm:text-3xl leading-[0.95] font-medium">
                 <div>{form.headline || "WE EDIT FOR"}</div>
-                <div className="italic text-[#C49A5A]">
+                <div className="italic text-[#00E5A0]">
                   {form.headlineHighlight || "RETENTION."}
                 </div>
               </div>
-              <p className="text-xs text-[#C1BBB2] leading-relaxed line-clamp-3">
+              <p className="text-xs text-[#CBD6D0] leading-relaxed line-clamp-3">
                 {form.subheadline}
               </p>
             </div>
 
             {form.youtubeId && (
               <div
-                className={`relative rounded-xl overflow-hidden bg-black border border-[#303030] mx-auto ${
+                className={`relative rounded-xl overflow-hidden bg-black border border-[#2A3832] mx-auto ${
                   isVertical
                     ? "aspect-[9/16] max-w-[210px]"
                     : "aspect-video w-full"
@@ -269,8 +269,8 @@ export function HeroSettingsPanel({
               </div>
             )}
 
-            <div className="flex items-center justify-between text-[11px] font-mono text-[#888078] pt-2 border-t border-[#242424]">
-              <span className="flex items-center gap-1.5 text-[#C49A5A]">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#9BAAA2] pt-2 border-t border-[#1F2A25]">
+              <span className="flex items-center gap-1.5 text-[#00E5A0]">
                 <Play className="w-3 h-3 fill-current" />
                 <span>{form.title || "Showreel"}</span>
               </span>

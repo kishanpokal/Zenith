@@ -638,7 +638,7 @@ export function PricingPanel({
           </div>
 
           {showLivePreview && (
-            <div className="rounded-xl bg-[#090909] p-5 sm:p-6 border border-[#242424]">
+            <div className="rounded-xl bg-[#090D0B] p-5 sm:p-6 border border-[#1F2A25]">
               <div
                 className={`grid gap-5 items-stretch ${
                   form.plans.length === 1
@@ -667,52 +667,52 @@ export function PricingPanel({
                       key={`preview-${plan.id}`}
                       className={`p-5 rounded-xl border relative flex flex-col justify-between ${
                         isPop
-                          ? "bg-[#181818] border-[#C49A5A] ring-1 ring-[#C49A5A]/40"
-                          : "bg-[#111111] border-[#303030]"
+                          ? "bg-[#1B2420] border-[#00E5A0] ring-1 ring-[#00E5A0]/40"
+                          : "bg-[#151C19] border-[#2A3832]"
                       }`}
                     >
                       {isPop && (
-                        <div className="absolute -top-2.5 left-5 px-2.5 py-0.5 rounded bg-[#C49A5A] text-[#090909] font-mono text-[9px] font-bold uppercase tracking-wider">
+                        <div className="absolute -top-2.5 left-5 px-2.5 py-0.5 rounded bg-[#00E5A0] text-[#090D0B] font-mono text-[9px] font-bold uppercase tracking-wider">
                           RECOMMENDED CHOICE
                         </div>
                       )}
 
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-2">
-                          <span className="font-sans font-semibold text-xs text-[#F5F0E8] tracking-widest uppercase">
+                          <span className="font-sans font-semibold text-xs text-[#F5F7F6] tracking-widest uppercase">
                             {plan.name}
                           </span>
                           {plan.volume && (
-                            <span className="text-[10px] font-mono text-[#C49A5A] bg-[#222222] px-2 py-0.5 rounded border border-[#665238]">
+                            <span className="text-[10px] font-mono text-[#00E5A0] bg-[#222D28] px-2 py-0.5 rounded border border-[#1B5E47]">
                               {plan.volume}
                             </span>
                           )}
                         </div>
 
                         <div className="flex items-baseline gap-1.5 my-2">
-                          <span className="font-display text-3xl font-medium text-[#F5F0E8]">
+                          <span className="font-display text-3xl font-medium text-[#F5F7F6]">
                             {displayPrice}
                           </span>
                           {cadence && (
-                            <span className="text-xs font-mono text-[#888078]">
+                            <span className="text-xs font-mono text-[#9BAAA2]">
                               {cadence}
                             </span>
                           )}
                         </div>
 
                         {plan.tagline && (
-                          <p className="text-xs text-[#C1BBB2] mb-4">
+                          <p className="text-xs text-[#CBD6D0] mb-4">
                             {plan.tagline}
                           </p>
                         )}
 
-                        <div className="space-y-2 pt-3 border-t border-[#242424] mb-5">
+                        <div className="space-y-2 pt-3 border-t border-[#1F2A25] mb-5">
                           {plan.features.map((feat, i) => (
                             <div
                               key={i}
-                              className="flex items-start gap-2 text-xs text-[#C1BBB2]"
+                              className="flex items-start gap-2 text-xs text-[#CBD6D0]"
                             >
-                              <Check className="w-3.5 h-3.5 text-[#C49A5A] shrink-0 mt-0.5" />
+                              <Check className="w-3.5 h-3.5 text-[#00E5A0] shrink-0 mt-0.5" />
                               <span>{feat}</span>
                             </div>
                           ))}
@@ -722,8 +722,8 @@ export function PricingPanel({
                       <div
                         className={`w-full py-2.5 rounded text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 ${
                           isPop
-                            ? "bg-[#C49A5A] text-[#090909]"
-                            : "bg-[#181818] text-[#F5F0E8] border border-[#665238]"
+                            ? "bg-[#00E5A0] text-[#090D0B]"
+                            : "bg-[#1B2420] text-[#F5F7F6] border border-[#1B5E47]"
                         }`}
                       >
                         <span>{plan.ctaText || "Select Plan"}</span>

@@ -8,23 +8,23 @@ export function WhyZenith() {
   const [activeTab, setActiveTab] = useState<"agency" | "zenith">("zenith");
 
   return (
-    <section className="py-20 sm:py-28 bg-[#09090B] border-b border-white/[0.07] relative select-none" id="why" aria-labelledby="why-title">
+    <section className="py-20 sm:py-28 bg-[#090D0B] border-b border-white/[0.07] relative select-none" id="why" aria-labelledby="why-title">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-white/[0.07]">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#121216] border border-white/[0.07] mb-3 text-[10px] font-mono text-white/70">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#151C19] border border-white/[0.07] mb-3 text-[10px] font-mono text-white/70">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0]" />
               <span>SC 05 // THE DIFFERENCE</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold uppercase tracking-tight text-[#F4F4F6] leading-[1.0]" id="why-title">
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold uppercase tracking-tight text-[#F5F7F6] leading-[1.0]" id="why-title">
               FREELANCER FLEXIBILITY. <br />
-              <span className="font-serif italic font-normal text-[#D4AF37] lowercase">
+              <span className="font-serif italic font-normal text-[#00E5A0] lowercase">
                 agency execution.
               </span>
             </h2>
           </div>
 
-          <div className="flex items-center gap-1 p-1 rounded-sm bg-[#121216] border border-white/[0.07] text-[11px] font-mono self-start md:self-auto">
+          <div className="flex items-center gap-1 p-1 rounded-sm bg-[#151C19] border border-white/[0.07] text-[11px] font-mono self-start md:self-auto">
             <button
               type="button"
               onClick={() => setActiveTab("agency")}
@@ -43,7 +43,7 @@ export function WhyZenith() {
               className={cn(
                 "px-3 py-1.5 rounded-sm transition-colors",
                 activeTab === "zenith"
-                  ? "bg-[#D4AF37] text-[#09090B] font-bold"
+                  ? "bg-[#00E5A0] text-[#090D0B] font-bold"
                   : "text-white/60 hover:text-white"
               )}
             >
@@ -57,8 +57,8 @@ export function WhyZenith() {
           {/* Traditional Agency */}
           <div
             className={cn(
-              "p-6 sm:p-8 rounded-xl border transition-all duration-200 bg-[#121216]/50 border-white/[0.07]",
-              activeTab === "agency" && "border-white/30 bg-[#121216]"
+              "p-6 sm:p-8 rounded-xl border transition-all duration-200 bg-[#151C19]/50 border-white/[0.07]",
+              activeTab === "agency" && "border-white/30 bg-[#151C19]"
             )}
           >
             <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider mb-4 pb-3 border-b border-white/[0.06]">
@@ -87,28 +87,28 @@ export function WhyZenith() {
           {/* Zenith Direct */}
           <div
             className={cn(
-              "p-6 sm:p-8 rounded-xl border transition-all duration-200 bg-[#121216] border-[#D4AF37]/50 shadow-xl",
-              activeTab === "zenith" && "ring-1 ring-[#D4AF37]/40"
+              "p-6 sm:p-8 rounded-xl border transition-all duration-200 bg-[#151C19] border-[#00E5A0]/50 shadow-xl",
+              activeTab === "zenith" && "ring-1 ring-[#00E5A0]/40"
             )}
           >
-            <div className="text-[10px] font-mono text-[#D4AF37] uppercase tracking-wider mb-4 pb-3 border-b border-white/[0.06] font-semibold">
+            <div className="text-[10px] font-mono text-[#00E5A0] uppercase tracking-wider mb-4 pb-3 border-b border-white/[0.06] font-semibold">
               ZENITH EDITORIAL PIPELINE
             </div>
             <ul className="space-y-3.5 text-xs font-mono text-white/90">
               <li className="flex items-center gap-2.5">
-                <Check className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                <Check className="w-3.5 h-3.5 text-[#00E5A0] shrink-0" />
                 <span>Direct async collaboration on WhatsApp & Frame.io</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Check className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                <Check className="w-3.5 h-3.5 text-[#00E5A0] shrink-0" />
                 <span>Dedicated lead creative editor on every cut</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Check className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                <Check className="w-3.5 h-3.5 text-[#00E5A0] shrink-0" />
                 <span>Consistent visual & psychoacoustic brand guidelines</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Check className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                <Check className="w-3.5 h-3.5 text-[#00E5A0] shrink-0" />
                 <span>Surgical 24–48h feedback and delivery turnaround</span>
               </li>
             </ul>

@@ -149,17 +149,17 @@ export function CustomVideoStage({
   return (
     <div
       className={cn(
-        "relative w-full select-none isolate rounded-[10px] overflow-hidden bg-[#111111] border border-[#303030]",
+        "relative w-full select-none isolate rounded-[10px] overflow-hidden bg-[#151C19] border border-[#2A3832]",
         isVertical
           ? "max-w-[320px] sm:max-w-[348px] xl:max-w-[368px] mx-auto"
           : "max-w-full"
       )}
     >
       {/* UNIFIED SINGLE-LINE TOP STUDIO MONITOR BEZEL */}
-      <div className="w-full h-9 bg-[#111111] border-b border-[#242424] px-3 flex items-center justify-between gap-2 text-[10px] font-mono whitespace-nowrap">
+      <div className="w-full h-9 bg-[#151C19] border-b border-[#1F2A25] px-3 flex items-center justify-between gap-2 text-[10px] font-mono whitespace-nowrap">
         <div className="flex items-center gap-2 min-w-0">
           <span className="w-1.5 h-1.5 rounded-full bg-[#C96860] animate-pulse-record shrink-0" />
-          <span className="text-[#F5F0E8] tabular-nums tracking-[0.06em]">
+          <span className="text-[#F5F7F6] tabular-nums tracking-[0.06em]">
             {smpteFrame}
           </span>
         </div>
@@ -168,11 +168,11 @@ export function CustomVideoStage({
           <button
             type="button"
             onClick={cycleLutMode}
-            className="h-6 px-2 rounded-[4px] bg-[#181818] hover:bg-[#222222] border border-[#303030] hover:border-[#665238] flex items-center gap-1.5 transition-colors duration-200 whitespace-nowrap"
+            className="h-6 px-2 rounded-[4px] bg-[#1B2420] hover:bg-[#222D28] border border-[#2A3832] hover:border-[#1B5E47] flex items-center gap-1.5 transition-colors duration-200 whitespace-nowrap"
             title="Cycle studio LUT look"
           >
-            <span className="text-[#888078] text-[9px]">LUT</span>
-            <span className="text-[#C49A5A] font-bold text-[9px] tracking-[0.08em]">
+            <span className="text-[#9BAAA2] text-[9px]">LUT</span>
+            <span className="text-[#00E5A0] font-bold text-[9px] tracking-[0.08em]">
               {LUT_LABELS[lutMode]}
             </span>
           </button>
@@ -183,8 +183,8 @@ export function CustomVideoStage({
             className={cn(
               "w-6 h-6 rounded-[4px] border flex items-center justify-center transition-colors duration-200 shrink-0",
               showSafeGuides
-                ? "bg-[#C49A5A]/15 border-[#C49A5A] text-[#C49A5A]"
-                : "bg-[#181818] border-[#303030] text-[#888078] hover:text-[#F5F0E8] hover:border-[#665238]"
+                ? "bg-[#00E5A0]/15 border-[#00E5A0] text-[#00E5A0]"
+                : "bg-[#1B2420] border-[#2A3832] text-[#9BAAA2] hover:text-[#F5F7F6] hover:border-[#1B5E47]"
             )}
             title="Toggle Action Safe Guides"
             aria-label="Toggle action safe guides"
@@ -198,7 +198,7 @@ export function CustomVideoStage({
       {/* MAIN SCREENING CANVAS */}
       <div
         className={cn(
-          "relative overflow-hidden bg-[#090909] w-full transform-gpu isolate group",
+          "relative overflow-hidden bg-[#090D0B] w-full transform-gpu isolate group",
           isVertical ? "aspect-[9/16]" : "aspect-video",
           isHeroPreview && onExpand && "cursor-pointer"
         )}
@@ -249,22 +249,22 @@ export function CustomVideoStage({
         {/* Subtle Hero Edge Scrim & Clean Expand Affordance on Hover */}
         {isHeroPreview && (
           <>
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#090909]/55 to-transparent z-10" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090909]/65 to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#090D0B]/55 to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090D0B]/65 to-transparent z-10" />
           </>
         )}
 
         {/* SAFE ZONE GUIDES OVERLAY */}
         {showSafeGuides && (
-          <div className="absolute inset-0 pointer-events-none border border-[#C49A5A]/50 m-3 sm:m-4 flex flex-col justify-between p-2 z-20">
-            <div className="flex justify-between text-[8px] font-mono text-[#C49A5A]/85">
+          <div className="absolute inset-0 pointer-events-none border border-[#00E5A0]/50 m-3 sm:m-4 flex flex-col justify-between p-2 z-20">
+            <div className="flex justify-between text-[8px] font-mono text-[#00E5A0]/85">
               <span>90% ACTION SAFE</span>
               <span>80% TITLE SAFE</span>
             </div>
-            <div className="border border-dashed border-[#C49A5A]/30 m-2 flex-1 flex items-center justify-center">
-              <span className="text-[#C49A5A]/55 font-mono text-xs">+</span>
+            <div className="border border-dashed border-[#00E5A0]/30 m-2 flex-1 flex items-center justify-center">
+              <span className="text-[#00E5A0]/55 font-mono text-xs">+</span>
             </div>
-            <div className="text-[8px] font-mono text-[#C49A5A]/85 text-right">
+            <div className="text-[8px] font-mono text-[#00E5A0]/85 text-right">
               CENTERED
             </div>
           </div>
@@ -272,10 +272,10 @@ export function CustomVideoStage({
       </div>
 
       {/* BOTTOM SLIM MONITOR BAR */}
-      <div className="w-full h-10 bg-[#111111] border-t border-[#242424] px-3.5 flex items-center justify-between gap-2 text-[10px] font-mono text-[#888078]">
+      <div className="w-full h-10 bg-[#151C19] border-t border-[#1F2A25] px-3.5 flex items-center justify-between gap-2 text-[10px] font-mono text-[#9BAAA2]">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C49A5A] shrink-0" />
-          <span className="text-[#F5F0E8] font-medium truncate uppercase text-[10px] tracking-[0.06em]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0] shrink-0" />
+          <span className="text-[#F5F7F6] font-medium truncate uppercase text-[10px] tracking-[0.06em]">
             {title}
           </span>
         </div>
@@ -288,8 +288,8 @@ export function CustomVideoStage({
               className={cn(
                 "h-6 px-2 rounded-[4px] border flex items-center gap-1 text-[9px] transition-colors duration-200 whitespace-nowrap",
                 isMuted
-                  ? "bg-[#181818] border-[#303030] text-[#C1BBB2] hover:text-[#F5F0E8] hover:border-[#665238]"
-                  : "bg-[#C49A5A]/15 border-[#C49A5A] text-[#C49A5A]"
+                  ? "bg-[#1B2420] border-[#2A3832] text-[#CBD6D0] hover:text-[#F5F7F6] hover:border-[#1B5E47]"
+                  : "bg-[#00E5A0]/15 border-[#00E5A0] text-[#00E5A0]"
               )}
               title={isMuted ? "Unmute preview audio" : "Mute preview audio"}
               aria-label={isMuted ? "Unmute preview audio" : "Mute preview audio"}
@@ -306,7 +306,7 @@ export function CustomVideoStage({
               <button
                 type="button"
                 onClick={onExpand}
-                className="h-6 px-2 rounded-[4px] bg-[#181818] hover:bg-[#C49A5A] border border-[#303030] hover:border-[#C49A5A] text-[#C49A5A] hover:text-[#090909] flex items-center gap-1 text-[9px] font-bold transition-colors duration-200 whitespace-nowrap"
+                className="h-6 px-2 rounded-[4px] bg-[#1B2420] hover:bg-[#00E5A0] border border-[#2A3832] hover:border-[#00E5A0] text-[#00E5A0] hover:text-[#090D0B] flex items-center gap-1 text-[9px] font-bold transition-colors duration-200 whitespace-nowrap"
                 title="Open fullscreen screening player"
                 aria-label="Open fullscreen screening player"
               >
@@ -317,10 +317,10 @@ export function CustomVideoStage({
           </div>
         ) : (
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-[#C49A5A] tracking-wider text-[10px]">
+            <span className="text-[#00E5A0] tracking-wider text-[10px]">
               {isVertical ? "9:16 REEL" : "4K UHD"}
             </span>
-            <span className="px-1.5 py-0.5 rounded-[4px] bg-[#181818] border border-[#242424] text-[#C1BBB2] text-[9px] hidden sm:inline">
+            <span className="px-1.5 py-0.5 rounded-[4px] bg-[#1B2420] border border-[#1F2A25] text-[#CBD6D0] text-[9px] hidden sm:inline">
               {isVertical ? "4K 60FPS" : "PRORES"}
             </span>
           </div>

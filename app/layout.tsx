@@ -151,7 +151,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#090909",
+  themeColor: "#090D0B",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -218,7 +218,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="bg-[#090909] text-[#F5F0E8] min-h-screen selection:bg-[#C49A5A] selection:text-[#090909] antialiased font-sans relative"
+        className="bg-[#090D0B] text-[#F5F7F6] min-h-screen selection:bg-[#00E5A0] selection:text-[#090D0B] antialiased font-sans relative"
       >
         {/* Subtle fixed SVG film grain noise overlay */}
         <div className="bg-film-grain" aria-hidden="true" />

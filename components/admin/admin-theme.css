@@ -13,26 +13,26 @@
     color 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* DARK THEME — Studio Obsidian */
+/* DARK THEME — Emerald × Graphite */
 .zenith-admin[data-theme="dark"] {
-  --adm-bg: #0b0b0d;
-  --adm-bg-subtle: #111115;
-  --adm-surface: #16161b;
-  --adm-surface-2: #1e1e25;
-  --adm-hover: #26262f;
-  --adm-border: rgba(255, 255, 255, 0.09);
-  --adm-border-strong: rgba(255, 255, 255, 0.18);
+  --adm-bg: #090D0B;
+  --adm-bg-subtle: #111714;
+  --adm-surface: #151C19;
+  --adm-surface-2: #1B2420;
+  --adm-hover: #222D28;
+  --adm-border: rgba(245, 247, 246, 0.09);
+  --adm-border-strong: rgba(245, 247, 246, 0.18);
 
-  --adm-text: #f5f2ec;
-  --adm-text-2: #b9b3a9;
-  --adm-muted: #7f7a72;
+  --adm-text: #F5F7F6;
+  --adm-text-2: #CBD6D0;
+  --adm-muted: #9BAAA2;
 
-  --adm-accent: #c89d5c;
-  --adm-accent-hover: #dab274;
-  --adm-accent-active: #aa8144;
-  --adm-accent-soft: rgba(200, 157, 92, 0.14);
-  --adm-accent-border: rgba(200, 157, 92, 0.35);
-  --adm-accent-fg: #0b0b0d;
+  --adm-accent: #00E5A0;
+  --adm-accent-hover: #63F5C2;
+  --adm-accent-active: #00B880;
+  --adm-accent-soft: rgba(0, 229, 160, 0.14);
+  --adm-accent-border: rgba(0, 229, 160, 0.35);
+  --adm-accent-fg: #090D0B;
 
   --adm-success: #34d399;
   --adm-success-soft: rgba(52, 211, 153, 0.12);
@@ -70,11 +70,11 @@
   --adm-text-2: #4e4b44;
   --adm-muted: #78736a;
 
-  --adm-accent: #9d722e;
-  --adm-accent-hover: #865f22;
-  --adm-accent-active: #724f1a;
-  --adm-accent-soft: rgba(157, 114, 46, 0.11);
-  --adm-accent-border: rgba(157, 114, 46, 0.32);
+  --adm-accent: #059669;
+  --adm-accent-hover: #047857;
+  --adm-accent-active: #065f46;
+  --adm-accent-soft: rgba(5, 150, 105, 0.11);
+  --adm-accent-border: rgba(5, 150, 105, 0.32);
   --adm-accent-fg: #ffffff;
 
   --adm-success: #047857;
@@ -110,14 +110,14 @@ body[data-admin-theme="light"] {
 }
 
 body[data-admin-theme="dark"] {
-  background-color: #0b0b0d !important;
-  color: #f5f2ec !important;
+  background-color: #090D0B !important;
+  color: #F5F7F6 !important;
 }
 
 /* Theme-aware native dropdown options */
 .zenith-admin[data-theme="dark"] select option {
-  background-color: #16161b;
-  color: #f5f2ec;
+  background-color: #151C19;
+  color: #F5F7F6;
 }
 
 .zenith-admin[data-theme="light"] select option {

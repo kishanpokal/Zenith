@@ -96,23 +96,23 @@ export function PaceBreak() {
   return (
     <section
       ref={sectionRef}
-      className="py-20 sm:py-28 bg-[#09090B] relative overflow-hidden select-none border-b border-white/[0.07]"
+      className="py-20 sm:py-28 bg-[#090D0B] relative overflow-hidden select-none border-b border-white/[0.07]"
       id="principles"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* SECTION HEADER */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-white/[0.07]">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#121216] border border-white/[0.07] mb-3 text-[10px] font-mono text-white/70">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#151C19] border border-white/[0.07] mb-3 text-[10px] font-mono text-white/70">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0] animate-pulse" />
               <span>SC 02 {"//"} EDITING CRAFT & PHILOSOPHY</span>
               <span className="text-white/20">|</span>
-              <span className="text-[#D4AF37] font-semibold">FOUR PILLARS</span>
+              <span className="text-[#00E5A0] font-semibold">FOUR PILLARS</span>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold uppercase tracking-tight text-[#F4F4F6] leading-[1.0]">
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold uppercase tracking-tight text-[#F5F7F6] leading-[1.0]">
               EVERY FRAME <br />
-              <span className="font-serif italic font-normal text-[#D4AF37] lowercase">
+              <span className="font-serif italic font-normal text-[#00E5A0] lowercase">
                 has a job.
               </span>
             </h2>
@@ -122,27 +122,27 @@ export function PaceBreak() {
             <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest">
               TIMELINE SCRUBBER {"//"} 60 FPS
             </span>
-            <div className="font-mono text-[#D4AF37] font-semibold text-sm tracking-widest bg-[#121216] px-3 py-1 rounded-sm border border-white/[0.07]">
+            <div className="font-mono text-[#00E5A0] font-semibold text-sm tracking-widest bg-[#151C19] px-3 py-1 rounded-sm border border-white/[0.07]">
               {timecode}
             </div>
           </div>
         </div>
 
         {/* SCROLL-DRIVEN PLAYHEAD SCRUB TRACK */}
-        <div className="mb-8 p-3.5 sm:p-4 rounded-xl bg-[#121216] border border-white/[0.07]">
+        <div className="mb-8 p-3.5 sm:p-4 rounded-xl bg-[#151C19] border border-white/[0.07]">
           <div className="flex items-center justify-between text-[10px] font-mono text-white/40 mb-2">
             <span className="flex items-center gap-1.5 text-white/70">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0]" />
               <span>PLAYHEAD POSITION</span>
             </span>
-            <span className="text-[#D4AF37] font-semibold">
+            <span className="text-[#00E5A0] font-semibold">
               {Math.round(scrollProgressRatio * 100)}% SCRUBBED
             </span>
           </div>
 
           <div className="relative h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
             <motion.div
-              className="absolute top-0 bottom-0 left-0 bg-[#D4AF37]"
+              className="absolute top-0 bottom-0 left-0 bg-[#00E5A0]"
               style={{ width: playheadPercent }}
             />
           </div>
@@ -171,12 +171,12 @@ export function PaceBreak() {
                 className={cn(
                   "p-3.5 sm:p-4 rounded-xl border text-left transition-all duration-200 relative overflow-hidden group",
                   isSelected
-                    ? "bg-[#D4AF37] text-[#09090B] border-[#D4AF37] font-bold shadow-md scale-[1.01]"
-                    : "bg-[#121216] text-white/70 border-white/[0.07] hover:border-white/[0.18]"
+                    ? "bg-[#00E5A0] text-[#090D0B] border-[#00E5A0] font-bold shadow-md scale-[1.01]"
+                    : "bg-[#151C19] text-white/70 border-white/[0.07] hover:border-white/[0.18]"
                 )}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className={cn("text-[10px] font-mono", isSelected ? "text-[#09090B]/70" : "text-[#D4AF37]")}>
+                  <span className={cn("text-[10px] font-mono", isSelected ? "text-[#090D0B]/70" : "text-[#00E5A0]")}>
                     {m.index}
                   </span>
                   <TabIcon className="w-3.5 h-3.5" />
@@ -184,7 +184,7 @@ export function PaceBreak() {
                 <div className="font-display font-bold text-sm uppercase tracking-wider leading-none">
                   {m.label}
                 </div>
-                <div className={cn("text-[9px] font-mono mt-1 truncate", isSelected ? "text-[#09090B]/75" : "text-white/40")}>
+                <div className={cn("text-[9px] font-mono mt-1 truncate", isSelected ? "text-[#090D0B]/75" : "text-white/40")}>
                   {m.badge}
                 </div>
               </button>
@@ -193,7 +193,7 @@ export function PaceBreak() {
         </div>
 
         {/* ACTIVE CRAFT STAGE */}
-        <div className="rounded-xl bg-[#121216] border border-white/[0.07] p-6 sm:p-8 shadow-xl relative overflow-hidden">
+        <div className="rounded-xl bg-[#151C19] border border-white/[0.07] p-6 sm:p-8 shadow-xl relative overflow-hidden">
           <div className="max-w-3xl mx-auto text-center">
             <AnimatePresence mode="wait">
               <motion.div
@@ -203,14 +203,14 @@ export function PaceBreak() {
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               >
-                <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#D4AF37] mb-2 uppercase tracking-widest font-semibold">
+                <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#00E5A0] mb-2 uppercase tracking-widest font-semibold">
                   <Icon className="w-3.5 h-3.5" />
                   <span>PILLAR {cur.index} {"//"} {cur.badge}</span>
                 </div>
 
-                <h3 className="text-2xl sm:text-4xl font-display font-bold text-[#F4F4F6] uppercase tracking-tight leading-tight mb-2">
+                <h3 className="text-2xl sm:text-4xl font-display font-bold text-[#F5F7F6] uppercase tracking-tight leading-tight mb-2">
                   {cur.headline}{" "}
-                  <span className="font-serif italic font-normal text-[#D4AF37] lowercase">
+                  <span className="font-serif italic font-normal text-[#00E5A0] lowercase">
                     {cur.highlight}
                   </span>
                 </h3>
@@ -220,14 +220,14 @@ export function PaceBreak() {
                 </p>
 
                 {/* Live Micro-Visualizer */}
-                <div className="p-4 sm:p-5 rounded-sm bg-[#09090B] border border-white/[0.07]">
+                <div className="p-4 sm:p-5 rounded-sm bg-[#090D0B] border border-white/[0.07]">
                   {activeTab === 0 && (
                     <div>
                       <svg viewBox="0 0 500 80" preserveAspectRatio="none" className="w-full h-14 sm:h-16">
                         <defs>
                           <linearGradient id="curveGlowSection" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.25" />
-                            <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
+                            <stop offset="0%" stopColor="#00E5A0" stopOpacity="0.25" />
+                            <stop offset="100%" stopColor="#00E5A0" stopOpacity="0" />
                           </linearGradient>
                         </defs>
                         <path
@@ -237,14 +237,14 @@ export function PaceBreak() {
                         <path
                           d="M 0 70 C 80 70, 140 10, 250 10 C 360 10, 420 70, 500 70"
                           fill="none"
-                          stroke="#D4AF37"
+                          stroke="#00E5A0"
                           strokeWidth="2.5"
                         />
-                        <circle cx="250" cy="10" r="4" fill="#D4AF37" />
+                        <circle cx="250" cy="10" r="4" fill="#00E5A0" />
                       </svg>
                       <div className="flex justify-between items-center text-[10px] font-mono text-white/40 mt-2">
                         <span>0.8s HOOK</span>
-                        <span className="text-[#D4AF37] font-semibold">PEAK VELOCITY: 340%</span>
+                        <span className="text-[#00E5A0] font-semibold">PEAK VELOCITY: 340%</span>
                         <span>EASE-OUT LANDING</span>
                       </div>
                     </div>
@@ -257,13 +257,13 @@ export function PaceBreak() {
                         <div className="h-full rounded-sm bg-white/[0.06] border border-white/[0.08] flex-1 flex items-center justify-center text-white/80">
                           SHOT A (RAW TAKE)
                         </div>
-                        <div className="h-full rounded-sm bg-[#D4AF37]/15 border border-[#D4AF37]/35 flex-1 flex items-center justify-center text-[#D4AF37] font-semibold">
+                        <div className="h-full rounded-sm bg-[#00E5A0]/15 border border-[#00E5A0]/35 flex-1 flex items-center justify-center text-[#00E5A0] font-semibold">
                           SHOT B (118% PUNCH-IN)
                         </div>
                       </div>
                       <div className="h-7 rounded-sm bg-white/[0.03] border border-white/[0.07] p-1 flex items-center gap-1.5">
                         <span className="w-6 text-white/40 font-bold">A1</span>
-                        <div className="h-full rounded-sm bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex-[1.4] flex items-center justify-center text-[#D4AF37] font-semibold">
+                        <div className="h-full rounded-sm bg-[#00E5A0]/15 border border-[#00E5A0]/30 flex-[1.4] flex items-center justify-center text-[#00E5A0] font-semibold">
                           J-CUT 4-FRAME AUDIO LEAD
                         </div>
                         <div className="h-full rounded-sm bg-white/[0.06] border border-white/[0.08] flex-1 flex items-center justify-center text-white/60">
@@ -283,7 +283,7 @@ export function PaceBreak() {
                             className="flex-1 rounded-t-sm transition-all duration-300"
                             style={{
                               height: `${h}%`,
-                              background: i % 2 === 0 ? "#D4AF37" : "#F4F4F6",
+                              background: i % 2 === 0 ? "#00E5A0" : "#F5F7F6",
                               opacity: 0.8,
                             }}
                           />
@@ -298,9 +298,9 @@ export function PaceBreak() {
                         <span className="text-[9px] text-white/40 block mb-0.5 uppercase">INPUT</span>
                         <span className="text-white/80 font-semibold">FLAT S-LOG3</span>
                       </div>
-                      <div className="text-[#D4AF37] font-bold text-base">→</div>
-                      <div className="p-2.5 rounded-sm bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex-1 text-center">
-                        <span className="text-[9px] text-[#D4AF37] block mb-0.5 uppercase font-semibold">GRADED</span>
+                      <div className="text-[#00E5A0] font-bold text-base">→</div>
+                      <div className="p-2.5 rounded-sm bg-[#00E5A0]/10 border border-[#00E5A0]/30 flex-1 text-center">
+                        <span className="text-[9px] text-[#00E5A0] block mb-0.5 uppercase font-semibold">GRADED</span>
                         <span className="text-white font-semibold">KODAK 2383 PRINT</span>
                       </div>
                     </div>
@@ -309,7 +309,7 @@ export function PaceBreak() {
 
                 <div className="mt-4 flex items-center justify-between text-[10px] font-mono text-white/40">
                   <span>ACTIVE SPEC: {cur.tag}</span>
-                  <span className="text-[#D4AF37]">STAGE {cur.index} / 04</span>
+                  <span className="text-[#00E5A0]">STAGE {cur.index} / 04</span>
                 </div>
               </motion.div>
             </AnimatePresence>

@@ -34,10 +34,6 @@
     "subheadline": "Choose a package that fits your publishing schedule. No surprise fees.",
     "plans": [
       {
-        "cadence": "/ month",
-        "name": "STARTER",
-        "id": "starter",
-        "volume": "30 REELS / MO",
         "features": [
           "30 High-retention vertical reels",
           "Fast pacing with zero dead pauses",
@@ -45,21 +41,20 @@
           "Sound effects & background music",
           "48-hour delivery & fast revisions"
         ],
-        "price": "299",
         "tagline": "For creators looking for consistent weekly posts.",
         "whatsappMessage": "Hi Zenith! I want to start a project with the Starter package (30 reels / $299).",
+        "name": "STARTER",
+        "id": "starter",
+        "popular": false,
         "ctaText": "Start with 30",
-        "popular": false
+        "volume": "30 REELS / MO",
+        "cadence": "/ month",
+        "price": "9000"
       },
       {
-        "name": "GROWTH",
-        "price": "499",
-        "cadence": "/ month",
-        "whatsappMessage": "Hi Zenith! I want to start a project with the Growth package (60 reels / $499).",
-        "id": "growth",
-        "ctaText": "Scale with 60",
         "popular": true,
-        "volume": "60 REELS / MO",
+        "ctaText": "Scale with 60",
+        "name": "GROWTH",
         "features": [
           "60 High-retention vertical reels",
           "Custom motion graphics & animations",
@@ -67,16 +62,18 @@
           "Cinematic color grading",
           "Fast 24-48h turnaround & priority edits"
         ],
-        "tagline": "For active creators wanting maximum reach and speed."
+        "price": "18000",
+        "tagline": "For active creators wanting maximum reach and speed.",
+        "volume": "60 REELS / MO",
+        "id": "growth",
+        "cadence": "/ month",
+        "whatsappMessage": "Hi Zenith! I want to start a project with the Growth package (60 reels / $499)."
       },
       {
-        "tagline": "For brands and channels needing a dedicated editing team.",
-        "volume": "CUSTOM VOLUME",
-        "whatsappMessage": "Hi Zenith! I want to discuss a custom VIP Retainer for my channel/brand.",
+        "id": "vip",
         "popular": false,
         "ctaText": "Inquire VIP Retainer",
-        "cadence": "",
-        "price": "CUSTOM",
+        "name": "VIP RETAINER",
         "features": [
           "Short-form reels & YouTube long videos",
           "Dedicated lead video editor",
@@ -84,8 +81,11 @@
           "Fastest same-day turnaround",
           "Direct chat on WhatsApp & Slack"
         ],
-        "name": "VIP RETAINER",
-        "id": "vip"
+        "price": "CUSTOM",
+        "tagline": "For brands and channels needing a dedicated editing team.",
+        "volume": "CUSTOM VOLUME",
+        "cadence": "",
+        "whatsappMessage": "Hi Zenith! I want to discuss a custom VIP Retainer for my channel/brand."
       }
     ]
   }

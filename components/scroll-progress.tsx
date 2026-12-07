@@ -36,9 +36,9 @@ export function ScrollProgressBar() {
     <>
       {/* 1px Champagne Gold Scrubber at very top */}
       <div className="fixed top-0 left-0 right-0 z-[60] pointer-events-none select-none">
-        <div className="w-full h-[1px] bg-[#242424] relative">
+        <div className="w-full h-[1px] bg-[#1F2A25] relative">
           <motion.div
-            className="absolute top-0 left-0 bottom-0 bg-[#C49A5A] origin-left"
+            className="absolute top-0 left-0 bottom-0 bg-[#00E5A0] origin-left"
             style={{ scaleX: shouldReduceMotion ? scrollYProgress : scaleX, right: 0 }}
           />
         </div>
@@ -46,12 +46,12 @@ export function ScrollProgressBar() {
 
       {/* Minimal NLE Transport Readout (Desktop Bottom Right) */}
       <div className="fixed bottom-6 right-6 z-40 pointer-events-none select-none hidden lg:flex items-center">
-        <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[5px] bg-[#111111]/95 backdrop-blur-md border border-[#303030] text-[10px] font-mono tracking-wider">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C49A5A]" />
-          <span className="text-[#888078]">TC</span>
-          <span className="text-[#F5F0E8] tabular-nums">{timecode}</span>
-          <span className="text-[#303030]">|</span>
-          <span className="text-[#C49A5A] tabular-nums">{percent}%</span>
+        <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[5px] bg-[#151C19]/95 backdrop-blur-md border border-[#2A3832] text-[10px] font-mono tracking-wider">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0]" />
+          <span className="text-[#9BAAA2]">TC</span>
+          <span className="text-[#F5F7F6] tabular-nums">{timecode}</span>
+          <span className="text-[#2A3832]">|</span>
+          <span className="text-[#00E5A0] tabular-nums">{percent}%</span>
         </div>
       </div>
     </>

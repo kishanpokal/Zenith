@@ -53,7 +53,7 @@ export function FaqSection() {
 
   return (
     <section
-      className="section-editorial bg-[#090909] border-b border-[#242424]"
+      className="section-editorial bg-[#090D0B] border-b border-[#1F2A25]"
       id="faq"
       aria-labelledby="faq-title"
     >
@@ -61,26 +61,26 @@ export function FaqSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Editorial Header */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#111111] border border-[#242424] mb-4 type-timecode text-[#C1BBB2]">
-              <span className="text-[#C49A5A] font-bold">08</span>
-              <span className="text-[#303030]">/</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#151C19] border border-[#1F2A25] mb-4 type-timecode text-[#CBD6D0]">
+              <span className="text-[#00E5A0] font-bold">08</span>
+              <span className="text-[#2A3832]">/</span>
               <span>FREQUENT QUESTIONS</span>
             </div>
 
-            <h2 className="type-section-title text-[#F5F0E8]" id="faq-title">
+            <h2 className="type-section-title text-[#F5F7F6]" id="faq-title">
               QUESTIONS &amp; <br />
-              <span className="font-editorial text-[#C49A5A] lowercase">
+              <span className="font-editorial text-[#00E5A0] lowercase">
                 answers.
               </span>
             </h2>
 
-            <p className="mt-5 type-body text-[#C1BBB2] max-w-md">
+            <p className="mt-5 type-body text-[#CBD6D0] max-w-md">
               Quick, honest answers about turnaround time, revisions, file transfer, and pricing.
             </p>
           </div>
 
           {/* Right Accordion Stack */}
-          <div className="lg:col-span-7 divide-y divide-[#242424] border-y border-[#303030]">
+          <div className="lg:col-span-7 divide-y divide-[#1F2A25] border-y border-[#2A3832]">
             {faqs.map((faq, idx) => {
               const isOpen = openIndex === idx;
               const triggerId = `faq-trigger-${faq.num}`;
@@ -94,13 +94,13 @@ export function FaqSection() {
                     onClick={() => toggle(idx)}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className="w-full py-5 sm:py-6 flex items-center justify-between text-left group gap-4 min-h-[56px] focus:outline-none focus-visible:text-[#C49A5A]"
+                    className="w-full py-5 sm:py-6 flex items-center justify-between text-left group gap-4 min-h-[56px] focus:outline-none focus-visible:text-[#00E5A0]"
                   >
                     <div className="flex items-baseline gap-4 sm:gap-5">
                       <span
                         className={cn(
                           "font-mono text-xs shrink-0 transition-colors duration-200",
-                          isOpen ? "text-[#C49A5A] font-bold" : "text-[#888078] group-hover:text-[#C49A5A]"
+                          isOpen ? "text-[#00E5A0] font-bold" : "text-[#9BAAA2] group-hover:text-[#00E5A0]"
                         )}
                       >
                         {faq.num}
@@ -109,8 +109,8 @@ export function FaqSection() {
                         className={cn(
                           "text-base sm:text-lg font-sans font-medium transition-colors duration-200 leading-snug",
                           isOpen
-                            ? "text-[#C49A5A]"
-                            : "text-[#F5F0E8] group-hover:text-[#C49A5A]"
+                            ? "text-[#00E5A0]"
+                            : "text-[#F5F7F6] group-hover:text-[#00E5A0]"
                         )}
                       >
                         {faq.question}
@@ -121,8 +121,8 @@ export function FaqSection() {
                       className={cn(
                         "w-8 h-8 rounded-[5px] border flex items-center justify-center shrink-0 transition-colors duration-200",
                         isOpen
-                          ? "bg-[#181818] border-[#C49A5A] text-[#C49A5A]"
-                          : "bg-[#111111] border-[#303030] text-[#888078] group-hover:border-[#665238] group-hover:text-[#C49A5A]"
+                          ? "bg-[#1B2420] border-[#00E5A0] text-[#00E5A0]"
+                          : "bg-[#151C19] border-[#2A3832] text-[#9BAAA2] group-hover:border-[#1B5E47] group-hover:text-[#00E5A0]"
                       )}
                     >
                       {isOpen ? (
@@ -145,7 +145,7 @@ export function FaqSection() {
                         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="pb-6 pl-8 sm:pl-10 pr-6 text-sm sm:text-[15px] text-[#C1BBB2] leading-relaxed font-sans max-w-2xl">
+                        <div className="pb-6 pl-8 sm:pl-10 pr-6 text-sm sm:text-[15px] text-[#CBD6D0] leading-relaxed font-sans max-w-2xl">
                           <p>{faq.answer}</p>
                         </div>
                       </motion.div>

@@ -65,7 +65,7 @@ export function SectionScrollTransfer({
           scaleX: flareScaleX,
           opacity: flareOpacity,
         }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent blur-sm pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-[#00E5A0] to-transparent blur-sm pointer-events-none"
       />
 
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
@@ -76,14 +76,14 @@ export function SectionScrollTransfer({
             <span className="text-white/60">{fromChapter}</span>
           </div>
 
-          <div className="flex items-center gap-2 font-bold text-[#D4AF37]">
+          <div className="flex items-center gap-2 font-bold text-[#00E5A0]">
             <Film className="w-3.5 h-3.5 opacity-70" />
             <span>PLAYHEAD · {activeFrame}</span>
           </div>
 
           <div className="flex items-center gap-2">
             <span className="text-white/60">{toChapter}</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] shadow-[0_0_8px_rgba(212,175,55,0.6)]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0] shadow-[0_0_8px_rgba(0, 229, 160,0.6)]" />
           </div>
         </div>
 
@@ -92,7 +92,7 @@ export function SectionScrollTransfer({
           {/* Active progress fill */}
           <motion.div
             style={{ width: playheadPercent }}
-            className="absolute top-0 bottom-0 left-0 bg-gradient-to-r from-white/10 via-[#D4AF37]/50 to-[#D4AF37]"
+            className="absolute top-0 bottom-0 left-0 bg-gradient-to-r from-white/10 via-[#00E5A0]/50 to-[#00E5A0]"
           />
 
           {/* Scrub Needle */}
@@ -100,11 +100,11 @@ export function SectionScrollTransfer({
             style={{ left: playheadPercent }}
             className="absolute -top-2.5 -translate-x-1/2 w-5 h-5 flex items-center justify-center pointer-events-none"
           >
-            <div className="w-3 h-3 rotate-45 rounded-sm bg-[#D4AF37] shadow-[0_0_10px_rgba(212,175,55,0.6)] border border-white/80 flex items-center justify-center">
-              <div className="w-1 h-1 rounded-full bg-[#09090B]" />
+            <div className="w-3 h-3 rotate-45 rounded-sm bg-[#00E5A0] shadow-[0_0_10px_rgba(0, 229, 160,0.6)] border border-white/80 flex items-center justify-center">
+              <div className="w-1 h-1 rounded-full bg-[#090D0B]" />
             </div>
             {/* Vertical laser seam beam */}
-            <div className="absolute top-3 w-[1px] h-5 bg-[#D4AF37]/60" />
+            <div className="absolute top-3 w-[1px] h-5 bg-[#00E5A0]/60" />
           </motion.div>
         </div>
 
@@ -112,7 +112,7 @@ export function SectionScrollTransfer({
         <div className="flex justify-between items-center text-[9px] font-mono text-white/20 mt-2 px-0.5">
           <span>00:00</span>
           <span className="hidden sm:inline">24 FPS LOCK</span>
-          <span className="flex items-center gap-1 text-[#D4AF37]/60">
+          <span className="flex items-center gap-1 text-[#00E5A0]/60">
             <Scissors className="w-2.5 h-2.5" />
             <span>SEAM CUT</span>
           </span>

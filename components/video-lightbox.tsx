@@ -41,7 +41,7 @@ export function VideoLightbox({ project, onClose, onNext, onPrev }: VideoLightbo
       role="dialog"
       aria-modal="true"
       aria-label={`Project playback: ${project.title}`}
-      className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6 bg-[#090909]/95 select-none overflow-y-auto"
+      className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6 bg-[#090D0B]/95 select-none overflow-y-auto"
       onClick={onClose}
     >
       {/* Controls */}
@@ -53,7 +53,7 @@ export function VideoLightbox({ project, onClose, onNext, onPrev }: VideoLightbo
               e.stopPropagation();
               onPrev();
             }}
-            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[5px] bg-[#181818] hover:bg-[#222222] border border-[#303030] hover:border-[#665238] text-[#F5F0E8] flex items-center justify-center transition-colors"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[5px] bg-[#1B2420] hover:bg-[#222D28] border border-[#2A3832] hover:border-[#1B5E47] text-[#F5F7F6] flex items-center justify-center transition-colors"
             title="Previous project (←)"
             aria-label="Previous project"
           >
@@ -68,7 +68,7 @@ export function VideoLightbox({ project, onClose, onNext, onPrev }: VideoLightbo
               e.stopPropagation();
               onNext();
             }}
-            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[5px] bg-[#181818] hover:bg-[#222222] border border-[#303030] hover:border-[#665238] text-[#F5F0E8] flex items-center justify-center transition-colors"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[5px] bg-[#1B2420] hover:bg-[#222D28] border border-[#2A3832] hover:border-[#1B5E47] text-[#F5F7F6] flex items-center justify-center transition-colors"
             title="Next project (→)"
             aria-label="Next project"
           >
@@ -79,7 +79,7 @@ export function VideoLightbox({ project, onClose, onNext, onPrev }: VideoLightbo
         <button
           type="button"
           onClick={onClose}
-          className="h-11 min-w-[44px] min-h-[44px] px-4 rounded-[5px] bg-[#181818] hover:bg-[#C49A5A] border border-[#665238] hover:border-[#C49A5A] text-[#C49A5A] hover:text-[#090909] font-mono text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          className="h-11 min-w-[44px] min-h-[44px] px-4 rounded-[5px] bg-[#1B2420] hover:bg-[#00E5A0] border border-[#1B5E47] hover:border-[#00E5A0] text-[#00E5A0] hover:text-[#090D0B] font-mono text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           title="Close viewer (ESC)"
           aria-label="Close video player"
         >
@@ -97,7 +97,7 @@ export function VideoLightbox({ project, onClose, onNext, onPrev }: VideoLightbo
             : "max-w-5xl px-2 sm:px-6"
         )}
       >
-        <div className="bg-[#111111] border border-[#303030] rounded-[10px] overflow-hidden p-3 sm:p-4">
+        <div className="bg-[#151C19] border border-[#2A3832] rounded-[10px] overflow-hidden p-3 sm:p-4">
           <CustomVideoStage
             youtubeId={project.youtubeId}
             videoSrc={project.videoSrc}

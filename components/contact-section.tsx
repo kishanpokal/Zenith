@@ -124,7 +124,7 @@ export function ContactSection({
 
   return (
     <section
-      className="section-editorial bg-[#111111] relative overflow-hidden select-none border-b border-[#242424]"
+      className="section-editorial bg-[#151C19] relative overflow-hidden select-none border-b border-[#1F2A25]"
       id="contact"
       aria-labelledby="contact-title"
     >
@@ -132,20 +132,20 @@ export function ContactSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* LEFT COLUMN: EDITORIAL CONVERSION HEADLINE & DIRECT CHANNELS */}
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#181818] border border-[#303030] mb-5 type-timecode text-[#C1BBB2]">
-              <span className="text-[#C49A5A] font-bold">09</span>
-              <span className="text-[#303030]">/</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#1B2420] border border-[#2A3832] mb-5 type-timecode text-[#CBD6D0]">
+              <span className="text-[#00E5A0] font-bold">09</span>
+              <span className="text-[#2A3832]">/</span>
               <span>GET IN TOUCH</span>
             </div>
 
-            <h2 id="contact-title" className="type-section-title text-[#F5F0E8] mb-5">
+            <h2 id="contact-title" className="type-section-title text-[#F5F7F6] mb-5">
               LET&apos;S MAKE YOUR <br />
-              <span className="font-editorial text-[#C49A5A] lowercase">
+              <span className="font-editorial text-[#00E5A0] lowercase">
                 next great video.
               </span>
             </h2>
 
-            <p className="type-body text-[#C1BBB2] max-w-md mb-8">
+            <p className="type-body text-[#CBD6D0] max-w-md mb-8">
               Ready to upgrade your videos? Message us directly on WhatsApp or submit your project brief below.
             </p>
 
@@ -155,7 +155,7 @@ export function ContactSection({
                 href={siteConfig.contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-[5px] bg-[#C49A5A] hover:bg-[#D6B477] active:bg-[#A98245] text-[#090909] font-sans font-semibold text-xs uppercase tracking-[0.08em] transition-colors duration-200 flex items-center justify-center sm:justify-between gap-3 group min-h-[48px]"
+                className="px-6 py-3.5 rounded-[5px] bg-[#00E5A0] hover:bg-[#63F5C2] active:bg-[#00B880] text-[#090D0B] font-sans font-semibold text-xs uppercase tracking-[0.08em] transition-colors duration-200 flex items-center justify-center sm:justify-between gap-3 group min-h-[48px]"
               >
                 <span className="flex items-center gap-2.5">
                   <MessageSquare className="w-4 h-4" />
@@ -166,35 +166,35 @@ export function ContactSection({
 
               <a
                 href={siteConfig.contact.phoneUrl || `tel:${siteConfig.contact.whatsappNumber}`}
-                className="px-6 py-3.5 rounded-[5px] bg-[#181818] hover:bg-[#222222] text-[#F5F0E8] border border-[#303030] hover:border-[#665238] font-sans font-medium text-xs uppercase tracking-[0.08em] transition-colors duration-200 flex items-center justify-center sm:justify-between gap-3 min-h-[48px]"
+                className="px-6 py-3.5 rounded-[5px] bg-[#1B2420] hover:bg-[#222D28] text-[#F5F7F6] border border-[#2A3832] hover:border-[#1B5E47] font-sans font-medium text-xs uppercase tracking-[0.08em] transition-colors duration-200 flex items-center justify-center sm:justify-between gap-3 min-h-[48px]"
               >
                 <span className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-[#C49A5A]" />
+                  <Phone className="w-4 h-4 text-[#00E5A0]" />
                   <span>Call: {siteConfig.contact.whatsappDisplay}</span>
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-[#888078]" />
+                <ArrowUpRight className="w-4 h-4 text-[#9BAAA2]" />
               </a>
             </div>
 
-            <div className="pt-6 border-t border-[#242424] space-y-2">
-              <div className="type-timecode text-[#888078]">DIRECT STUDIO DESK</div>
+            <div className="pt-6 border-t border-[#1F2A25] space-y-2">
+              <div className="type-timecode text-[#9BAAA2]">DIRECT STUDIO DESK</div>
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="text-sm font-mono text-[#C49A5A] hover:text-[#D6B477] transition-colors inline-block"
+                className="text-sm font-mono text-[#00E5A0] hover:text-[#63F5C2] transition-colors inline-block"
               >
                 {siteConfig.contact.email}
               </a>
-              <p className="text-xs font-sans text-[#888078] pt-1">
+              <p className="text-xs font-sans text-[#9BAAA2] pt-1">
                 {siteConfig.contact.turnaroundNotice}
               </p>
             </div>
           </div>
 
           {/* RIGHT COLUMN: PROJECT BRIEF FORM */}
-          <div className="lg:col-span-7 bg-[#181818] border border-[#303030] rounded-[10px] p-6 sm:p-8 lg:p-10">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-[#242424] type-timecode text-[#888078]">
-              <span className="text-[#F5F0E8]">SUBMIT PROJECT BRIEF</span>
-              <span className="text-[#C49A5A]">REPLIES WITHIN 24 HOURS</span>
+          <div className="lg:col-span-7 bg-[#1B2420] border border-[#2A3832] rounded-[10px] p-6 sm:p-8 lg:p-10">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-[#1F2A25] type-timecode text-[#9BAAA2]">
+              <span className="text-[#F5F7F6]">SUBMIT PROJECT BRIEF</span>
+              <span className="text-[#00E5A0]">REPLIES WITHIN 24 HOURS</span>
             </div>
 
             {status === "success" ? (
@@ -203,15 +203,15 @@ export function ContactSection({
                 aria-live="polite"
                 className="text-center py-10 px-4 space-y-5"
               >
-                <div className="w-14 h-14 rounded-[8px] bg-[#111111] border border-[#779879]/60 flex items-center justify-center mx-auto text-[#779879]">
+                <div className="w-14 h-14 rounded-[8px] bg-[#151C19] border border-[#00E5A0]/60 flex items-center justify-center mx-auto text-[#00E5A0]">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
-                <h3 className="type-card-title text-[#F5F0E8]">
+                <h3 className="type-card-title text-[#F5F7F6]">
                   Project Brief Delivered
                 </h3>
-                <p className="text-sm font-sans text-[#C1BBB2] max-w-md mx-auto leading-relaxed">
-                  Thank you, <span className="text-[#F5F0E8] font-medium">{formData.name}</span>. Your brief has been sent directly to our lead editor. We&apos;ll review your requirements and reply to{" "}
-                  <span className="text-[#C49A5A] font-medium">{formData.email}</span> within 24 hours.
+                <p className="text-sm font-sans text-[#CBD6D0] max-w-md mx-auto leading-relaxed">
+                  Thank you, <span className="text-[#F5F7F6] font-medium">{formData.name}</span>. Your brief has been sent directly to our lead editor. We&apos;ll review your requirements and reply to{" "}
+                  <span className="text-[#00E5A0] font-medium">{formData.email}</span> within 24 hours.
                 </p>
                 <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <button
@@ -227,7 +227,7 @@ export function ContactSection({
                         website_honeypot: "",
                       });
                     }}
-                    className="px-6 py-3 rounded-[5px] bg-[#111111] hover:bg-[#222222] border border-[#303030] text-xs font-sans font-medium uppercase tracking-wider text-[#F5F0E8] transition-colors"
+                    className="px-6 py-3 rounded-[5px] bg-[#151C19] hover:bg-[#222D28] border border-[#2A3832] text-xs font-sans font-medium uppercase tracking-wider text-[#F5F7F6] transition-colors"
                   >
                     Send Another Brief
                   </button>
@@ -235,7 +235,7 @@ export function ContactSection({
                     href={siteConfig.contact.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-6 py-3 rounded-[5px] bg-[#C49A5A] hover:bg-[#D6B477] text-[#090909] text-xs font-sans font-semibold uppercase tracking-wider transition-colors flex items-center gap-2"
+                    className="px-6 py-3 rounded-[5px] bg-[#00E5A0] hover:bg-[#63F5C2] text-[#090D0B] text-xs font-sans font-semibold uppercase tracking-wider transition-colors flex items-center gap-2"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>Chat on WhatsApp</span>
@@ -273,7 +273,7 @@ export function ContactSection({
                   <div
                     role="alert"
                     aria-live="assertive"
-                    className="p-4 rounded-[6px] bg-[#090909] border border-[#C96860]/60 text-xs font-sans text-[#C96860] space-y-2"
+                    className="p-4 rounded-[6px] bg-[#090D0B] border border-[#C96860]/60 text-xs font-sans text-[#C96860] space-y-2"
                   >
                     <div className="flex items-start gap-2.5">
                       <AlertCircle className="w-4 h-4 text-[#C96860] shrink-0 mt-0.5" />
@@ -283,7 +283,7 @@ export function ContactSection({
                       <button
                         type="button"
                         onClick={handleMailtoFallback}
-                        className="text-xs font-mono text-[#C49A5A] underline hover:text-[#D6B477]"
+                        className="text-xs font-mono text-[#00E5A0] underline hover:text-[#63F5C2]"
                       >
                         Send directly via your Mail app ↗
                       </button>
@@ -295,9 +295,9 @@ export function ContactSection({
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs font-sans font-medium text-[#C1BBB2] mb-2"
+                      className="block text-xs font-sans font-medium text-[#CBD6D0] mb-2"
                     >
-                      Full Name <span className="text-[#C49A5A]">*</span>
+                      Full Name <span className="text-[#00E5A0]">*</span>
                     </label>
                     <input
                       id="contact-name"
@@ -307,16 +307,16 @@ export function ContactSection({
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Alex Rivers"
                       disabled={status === "loading"}
-                      className="w-full px-4 rounded-[6px] bg-[#090909] border border-[#303030] text-[#F5F0E8] text-sm font-sans placeholder-[#888078] focus:outline-none focus:border-[#C49A5A] transition-colors min-h-[48px] disabled:opacity-50"
+                      className="w-full px-4 rounded-[6px] bg-[#090D0B] border border-[#2A3832] text-[#F5F7F6] text-sm font-sans placeholder-[#9BAAA2] focus:outline-none focus:border-[#00E5A0] transition-colors min-h-[48px] disabled:opacity-50"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-sans font-medium text-[#C1BBB2] mb-2"
+                      className="block text-xs font-sans font-medium text-[#CBD6D0] mb-2"
                     >
-                      Work Email Address <span className="text-[#C49A5A]">*</span>
+                      Work Email Address <span className="text-[#00E5A0]">*</span>
                     </label>
                     <input
                       id="contact-email"
@@ -326,7 +326,7 @@ export function ContactSection({
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="alex@brand.com"
                       disabled={status === "loading"}
-                      className="w-full px-4 rounded-[6px] bg-[#090909] border border-[#303030] text-[#F5F0E8] text-sm font-sans placeholder-[#888078] focus:outline-none focus:border-[#C49A5A] transition-colors min-h-[48px] disabled:opacity-50"
+                      className="w-full px-4 rounded-[6px] bg-[#090D0B] border border-[#2A3832] text-[#F5F7F6] text-sm font-sans placeholder-[#9BAAA2] focus:outline-none focus:border-[#00E5A0] transition-colors min-h-[48px] disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -335,7 +335,7 @@ export function ContactSection({
                   <div>
                     <label
                       htmlFor="contact-scope"
-                      className="block text-xs font-sans font-medium text-[#C1BBB2] mb-2"
+                      className="block text-xs font-sans font-medium text-[#CBD6D0] mb-2"
                     >
                       Scope / Retainer Level
                     </label>
@@ -344,32 +344,32 @@ export function ContactSection({
                       value={formData.projectType}
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                       disabled={status === "loading"}
-                      className="w-full px-4 rounded-[6px] bg-[#090909] border border-[#303030] text-[#F5F0E8] text-sm font-sans focus:outline-none focus:border-[#C49A5A] transition-colors cursor-pointer min-h-[48px] disabled:opacity-50"
+                      className="w-full px-4 rounded-[6px] bg-[#090D0B] border border-[#2A3832] text-[#F5F7F6] text-sm font-sans focus:outline-none focus:border-[#00E5A0] transition-colors cursor-pointer min-h-[48px] disabled:opacity-50"
                     >
                       {plans && plans.length > 0 ? (
                         plans.map((p) => {
                           const label = getPlanOptionLabel(p, activeCurrency);
                           return (
-                            <option key={p.id} value={label} className="bg-[#181818] text-[#F5F0E8]">
+                            <option key={p.id} value={label} className="bg-[#1B2420] text-[#F5F7F6]">
                               {label}
                             </option>
                           );
                         })
                       ) : (
                         <>
-                          <option value="Starter (30 Reels)" className="bg-[#181818] text-[#F5F0E8]">
+                          <option value="Starter (30 Reels)" className="bg-[#1B2420] text-[#F5F7F6]">
                             Starter — 30 Reels / mo ($299)
                           </option>
-                          <option value="Growth (60 Reels)" className="bg-[#181818] text-[#F5F0E8]">
+                          <option value="Growth (60 Reels)" className="bg-[#1B2420] text-[#F5F7F6]">
                             Growth — 60 Reels / mo ($499)
                           </option>
-                          <option value="VIP Retainer (Custom)" className="bg-[#181818] text-[#F5F0E8]">
+                          <option value="VIP Retainer (Custom)" className="bg-[#1B2420] text-[#F5F7F6]">
                             VIP Retainer — Custom Volume (CUSTOM)
                           </option>
-                          <option value="Commercial / Single Master Cut" className="bg-[#181818] text-[#F5F0E8]">
+                          <option value="Commercial / Single Master Cut" className="bg-[#1B2420] text-[#F5F7F6]">
                             Commercial / Single Master Cut
                           </option>
-                          <option value="YouTube Longform Retainer" className="bg-[#181818] text-[#F5F0E8]">
+                          <option value="YouTube Longform Retainer" className="bg-[#1B2420] text-[#F5F7F6]">
                             YouTube Longform Retainer
                           </option>
                         </>
@@ -380,7 +380,7 @@ export function ContactSection({
                   <div>
                     <label
                       htmlFor="contact-budget"
-                      className="block text-xs font-sans font-medium text-[#C1BBB2] mb-2"
+                      className="block text-xs font-sans font-medium text-[#CBD6D0] mb-2"
                     >
                       Estimated Budget
                     </label>
@@ -389,13 +389,13 @@ export function ContactSection({
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       disabled={status === "loading"}
-                      className="w-full px-4 rounded-[6px] bg-[#090909] border border-[#303030] text-[#F5F0E8] text-sm font-sans focus:outline-none focus:border-[#C49A5A] transition-colors cursor-pointer min-h-[48px] disabled:opacity-50"
+                      className="w-full px-4 rounded-[6px] bg-[#090D0B] border border-[#2A3832] text-[#F5F7F6] text-sm font-sans focus:outline-none focus:border-[#00E5A0] transition-colors cursor-pointer min-h-[48px] disabled:opacity-50"
                     >
                       {budgetOptions.map((opt) => (
                         <option
                           key={opt.value}
                           value={opt.value}
-                          className="bg-[#181818] text-[#F5F0E8]"
+                          className="bg-[#1B2420] text-[#F5F7F6]"
                         >
                           {opt.label}
                         </option>
@@ -407,7 +407,7 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-sans font-medium text-[#C1BBB2] mb-2"
+                    className="block text-xs font-sans font-medium text-[#CBD6D0] mb-2"
                   >
                     Project Overview &amp; References
                   </label>
@@ -418,14 +418,14 @@ export function ContactSection({
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     disabled={status === "loading"}
                     placeholder="Describe your content format, reference channels, or current volume..."
-                    className="w-full px-4 py-3 rounded-[6px] bg-[#090909] border border-[#303030] text-[#F5F0E8] text-sm font-sans placeholder-[#888078] focus:outline-none focus:border-[#C49A5A] transition-colors resize-none min-h-[104px] disabled:opacity-50"
+                    className="w-full px-4 py-3 rounded-[6px] bg-[#090D0B] border border-[#2A3832] text-[#F5F7F6] text-sm font-sans placeholder-[#9BAAA2] focus:outline-none focus:border-[#00E5A0] transition-colors resize-none min-h-[104px] disabled:opacity-50"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="w-full py-4 px-6 rounded-[5px] bg-[#C49A5A] hover:bg-[#D6B477] active:bg-[#A98245] disabled:opacity-50 text-[#090909] font-sans font-semibold text-xs uppercase tracking-[0.08em] transition-colors duration-200 flex items-center justify-center gap-2 min-h-[48px] cursor-pointer disabled:cursor-not-allowed"
+                  className="w-full py-4 px-6 rounded-[5px] bg-[#00E5A0] hover:bg-[#63F5C2] active:bg-[#00B880] disabled:opacity-50 text-[#090D0B] font-sans font-semibold text-xs uppercase tracking-[0.08em] transition-colors duration-200 flex items-center justify-center gap-2 min-h-[48px] cursor-pointer disabled:cursor-not-allowed"
                 >
                   {status === "loading" ? (
                     <>

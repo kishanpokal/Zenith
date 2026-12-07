@@ -49,7 +49,7 @@ export function HeroSection({
   return (
     <section
       ref={containerRef}
-      className="relative flex flex-col justify-center overflow-hidden bg-[#090909] pt-24 lg:pt-28 pb-14 sm:pb-20 min-h-[calc(100dvh-2rem)] border-b border-[#242424]"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#090D0B] pt-24 lg:pt-28 pb-14 sm:pb-20 min-h-[calc(100dvh-2rem)] border-b border-[#1F2A25]"
       id="top"
       aria-label="Zenith Video Editing Studio Hero"
     >
@@ -66,34 +66,34 @@ export function HeroSection({
             )}
           >
             {/* Studio Eyebrow & Subtle REC Indicator */}
-            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[5px] bg-[#111111] border border-[#242424] mb-5 sm:mb-6 self-start">
+            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[5px] bg-[#151C19] border border-[#1F2A25] mb-5 sm:mb-6 self-start">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#C96860] animate-pulse-record" />
                 <span className="font-mono text-[10px] tracking-[0.16em] text-[#C96860] font-bold">
                   REC
                 </span>
               </span>
-              <span className="text-[#303030]">|</span>
-              <span className="type-timecode text-[#C1BBB2] text-[10px] sm:text-[11px]">
+              <span className="text-[#2A3832]">|</span>
+              <span className="type-timecode text-[#CBD6D0] text-[10px] sm:text-[11px]">
                 ZENITH VIDEO EDITING STUDIO
               </span>
-              <span className="hidden sm:inline text-[#303030]">·</span>
-              <span className="hidden sm:inline font-mono text-[10px] tracking-[0.12em] text-[#888078]">
+              <span className="hidden sm:inline text-[#2A3832]">·</span>
+              <span className="hidden sm:inline font-mono text-[10px] tracking-[0.12em] text-[#9BAAA2]">
                 24 FPS
               </span>
             </div>
 
             {/* Oversized Editorial Serif Headline */}
             <h1
-              className="type-hero text-[#F5F0E8] select-none break-words"
+              className="type-hero text-[#F5F7F6] select-none break-words"
               aria-label={`Zenith Video Editing — ${headline} ${headlineHighlight}`}
             >
               <span className="sr-only">Zenith Video Editing — </span>
               <SplitTextReveal
                 lines={[headline, headlineHighlight]}
                 lineClassNames={[
-                  "text-[#F5F0E8] font-display font-medium tracking-[-0.025em]",
-                  "text-[#C49A5A] font-display italic font-medium tracking-[-0.02em]",
+                  "text-[#F5F7F6] font-display font-medium tracking-[-0.025em]",
+                  "text-[#00E5A0] font-display italic font-medium tracking-[-0.02em]",
                 ]}
                 delay={0.05}
                 stagger={0.08}
@@ -101,7 +101,7 @@ export function HeroSection({
               />
             </h1>
 
-            <p className="mt-4 sm:mt-6 type-body text-[#C1BBB2] max-w-lg">
+            <p className="mt-4 sm:mt-6 type-body text-[#CBD6D0] max-w-lg">
               {subheadline}
             </p>
 
@@ -110,7 +110,7 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onOpenShowreelModal}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-[5px] bg-[#C49A5A] hover:bg-[#D6B477] active:bg-[#A98245] text-[#090909] font-sans font-semibold text-xs sm:text-[13px] tracking-[0.08em] uppercase transition-colors duration-200 min-h-[46px]"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-[5px] bg-[#00E5A0] hover:bg-[#63F5C2] active:bg-[#00B880] text-[#090D0B] font-sans font-semibold text-xs sm:text-[13px] tracking-[0.08em] uppercase transition-colors duration-200 min-h-[46px]"
                 data-cursor="play"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
@@ -120,31 +120,31 @@ export function HeroSection({
               <a
                 href="#work"
                 onClick={scrollToWork}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-[5px] border border-[#303030] hover:border-[#665238] bg-[#181818] hover:bg-[#222222] text-[#F5F0E8] font-sans font-medium text-xs sm:text-[13px] tracking-[0.08em] uppercase transition-colors duration-200 min-h-[46px]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-[5px] border border-[#2A3832] hover:border-[#1B5E47] bg-[#1B2420] hover:bg-[#222D28] text-[#F5F7F6] font-sans font-medium text-xs sm:text-[13px] tracking-[0.08em] uppercase transition-colors duration-200 min-h-[46px]"
               >
                 <span>Selected Work</span>
-                <ArrowDown className="w-3.5 h-3.5 text-[#C49A5A]" />
+                <ArrowDown className="w-3.5 h-3.5 text-[#00E5A0]" />
               </a>
             </div>
 
             {/* Technical Studio Specifications Row */}
-            <div className="mt-7 sm:mt-10 pt-5 border-t border-[#242424] flex flex-wrap items-center gap-x-4 gap-y-2 type-timecode text-[#888078]">
-              <span className="flex items-center gap-2 text-[#C1BBB2]">
-                <span className="w-1 h-1 rounded-full bg-[#C49A5A]" />
+            <div className="mt-7 sm:mt-10 pt-5 border-t border-[#1F2A25] flex flex-wrap items-center gap-x-4 gap-y-2 type-timecode text-[#9BAAA2]">
+              <span className="flex items-center gap-2 text-[#CBD6D0]">
+                <span className="w-1 h-1 rounded-full bg-[#00E5A0]" />
                 <span>FAST PACING</span>
               </span>
-              <span className="text-[#303030]">/</span>
-              <span className="flex items-center gap-2 text-[#C1BBB2]">
-                <span className="w-1 h-1 rounded-full bg-[#C49A5A]" />
+              <span className="text-[#2A3832]">/</span>
+              <span className="flex items-center gap-2 text-[#CBD6D0]">
+                <span className="w-1 h-1 rounded-full bg-[#00E5A0]" />
                 <span>PRO SOUND</span>
               </span>
-              <span className="text-[#303030]">/</span>
-              <span className="flex items-center gap-2 text-[#C1BBB2]">
-                <span className="w-1 h-1 rounded-full bg-[#C49A5A]" />
+              <span className="text-[#2A3832]">/</span>
+              <span className="flex items-center gap-2 text-[#CBD6D0]">
+                <span className="w-1 h-1 rounded-full bg-[#00E5A0]" />
                 <span>CLEAN COLOR</span>
               </span>
-              <span className="text-[#303030]">/</span>
-              <span className="text-[#C49A5A]">
+              <span className="text-[#2A3832]">/</span>
+              <span className="text-[#00E5A0]">
                 <span>4K QUALITY</span>
               </span>
             </div>

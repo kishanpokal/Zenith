@@ -73,35 +73,35 @@ export function VerticalReelsSection({
 
   return (
     <section
-      className="section-editorial bg-[#090909] border-b border-[#242424] relative select-none"
+      className="section-editorial bg-[#090D0B] border-b border-[#1F2A25] relative select-none"
       id="vertical-reels"
       aria-label="9:16 Vertical Reels & Shorts Showcase"
     >
       <div className="container-editorial relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12 pb-6 border-b border-[#242424]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12 pb-6 border-b border-[#1F2A25]">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#111111] border border-[#242424] mb-4 type-timecode text-[#C1BBB2]">
-              <span className="text-[#C49A5A] font-bold">02</span>
-              <span className="text-[#303030]">/</span>
-              <Smartphone className="w-3.5 h-3.5 text-[#C49A5A]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#151C19] border border-[#1F2A25] mb-4 type-timecode text-[#CBD6D0]">
+              <span className="text-[#00E5A0] font-bold">02</span>
+              <span className="text-[#2A3832]">/</span>
+              <Smartphone className="w-3.5 h-3.5 text-[#00E5A0]" />
               <span>SHORTS &amp; REELS</span>
             </div>
 
-            <h2 className="type-section-title text-[#F5F0E8]">
+            <h2 className="type-section-title text-[#F5F7F6]">
               HIGH-RETENTION <br />
-              <span className="font-editorial text-[#C49A5A] lowercase">
+              <span className="font-editorial text-[#00E5A0] lowercase">
                 shorts &amp; reels.
               </span>
             </h2>
           </div>
 
           <div className="max-w-md md:text-right">
-            <p className="type-body text-[#C1BBB2] mb-3">
+            <p className="type-body text-[#CBD6D0] mb-3">
               Short videos made for Instagram, TikTok, and YouTube Shorts. Strong hooks, animated captions, and sound effects that keep viewers engaged.
             </p>
-            <div className="inline-flex items-center gap-2 type-timecode text-[#C49A5A]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C49A5A]" />
+            <div className="inline-flex items-center gap-2 type-timecode text-[#00E5A0]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0]" />
               <span>{displayReels.length} FEATURED REELS</span>
             </div>
           </div>
@@ -113,10 +113,10 @@ export function VerticalReelsSection({
         <div className="mt-10 text-center">
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 text-xs font-sans font-semibold tracking-[0.08em] uppercase text-[#F5F0E8] hover:text-[#090909] bg-[#181818] hover:bg-[#C49A5A] border border-[#665238] hover:border-[#C49A5A] transition-colors duration-200 py-3 px-6 rounded-[5px] min-h-[44px]"
+            className="inline-flex items-center gap-2 text-xs font-sans font-semibold tracking-[0.08em] uppercase text-[#F5F7F6] hover:text-[#090D0B] bg-[#1B2420] hover:bg-[#00E5A0] border border-[#1B5E47] hover:border-[#00E5A0] transition-colors duration-200 py-3 px-6 rounded-[5px] min-h-[44px]"
           >
             <span>View All Archived Work</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#C49A5A] group-hover:text-[#090909]" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#00E5A0] group-hover:text-[#090D0B]" />
           </Link>
         </div>
       </div>

@@ -4,36 +4,36 @@
 
 :root {
   /* ==========================================================================
-     HOLLYWOOD NOIR — CINEMATIC EDITORIAL LUXURY DESIGN TOKENS
+     EMERALD × GRAPHITE — PREMIUM & MINIMAL DESIGN TOKENS
      ========================================================================== */
 
   /* Primary Background & Surface Hierarchy */
-  --color-background: #090909;
-  --color-background-secondary: #111111;
-  --color-surface: #181818;
-  --color-surface-elevated: #222222;
-  --color-surface-hover: #292929;
+  --color-background: #090D0B;
+  --color-background-secondary: #151C19;
+  --color-surface: #1B2420;
+  --color-surface-elevated: #222D28;
+  --color-surface-hover: #2A3731;
 
-  /* Brand Accent Colours (Champagne Gold — Used Sparingly) */
-  --color-primary: #C49A5A;
-  --color-primary-hover: #D6B477;
-  --color-primary-active: #A98245;
-  --color-accent-secondary: #A88C67;
+  /* Brand Accent Colours (Emerald × Mint) */
+  --color-primary: #00E5A0;
+  --color-primary-hover: #63F5C2;
+  --color-primary-active: #00B880;
+  --color-accent-secondary: #63F5C2;
 
   /* Typography Colours */
-  --color-text-primary: #F5F0E8;
-  --color-text-secondary: #C1BBB2;
-  --color-text-muted: #888078;
-  --color-text-inverse: #090909;
+  --color-text-primary: #F5F7F6;
+  --color-text-secondary: #CBD6D0;
+  --color-text-muted: #9BAAA2;
+  --color-text-inverse: #090D0B;
 
   /* Border Colours */
-  --color-border: #303030;
-  --color-border-subtle: #242424;
-  --color-border-highlight: #665238;
+  --color-border: #2A3832;
+  --color-border-subtle: #1F2A25;
+  --color-border-highlight: #1B5E47;
 
   /* Functional Colours */
-  --color-success: #779879;
-  --color-warning: #C49A5A;
+  --color-success: #00E5A0;
+  --color-warning: #63F5C2;
   --color-error: #C96860;
 
   /* Typography Families */
@@ -269,8 +269,8 @@
 .bg-editorial-grid {
   background-size: 72px 72px;
   background-image:
-    linear-gradient(to right, rgba(245, 240, 232, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 240, 232, 0.022) 1px, transparent 1px);
+    linear-gradient(to right, rgba(245, 247, 246, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 247, 246, 0.024) 1px, transparent 1px);
 }
 
 /* Zero-flash preloader protection */
@@ -290,7 +290,7 @@ html.zenith-skip-preloader #zenith-preloader {
   }
 }
 
-/* Pure champagne-gold dot cursor: suppress native OS cursor whenever active */
+/* Pure emerald dot cursor: suppress native OS cursor whenever active */
 @media (hover: hover) and (pointer: fine) {
   html.has-custom-cursor,
   html.has-custom-cursor *,

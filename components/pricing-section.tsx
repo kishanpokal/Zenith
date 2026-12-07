@@ -28,29 +28,29 @@ export function PricingSection({
 
   return (
     <section
-      className="section-editorial bg-[#090909] relative overflow-hidden select-none border-b border-[#242424]"
+      className="section-editorial bg-[#090D0B] relative overflow-hidden select-none border-b border-[#1F2A25]"
       id="pricing"
       aria-label="Zenith Post-Production Investment"
     >
       <div className="container-editorial relative z-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 pb-6 border-b border-[#242424]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 pb-6 border-b border-[#1F2A25]">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#111111] border border-[#242424] mb-4 type-timecode text-[#C1BBB2]">
-              <span className="text-[#C49A5A] font-bold">06</span>
-              <span className="text-[#303030]">/</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#151C19] border border-[#1F2A25] mb-4 type-timecode text-[#CBD6D0]">
+              <span className="text-[#00E5A0] font-bold">06</span>
+              <span className="text-[#2A3832]">/</span>
               <span>PACKAGES &amp; PRICING</span>
             </div>
 
-            <h2 className="type-section-title text-[#F5F0E8]">
+            <h2 className="type-section-title text-[#F5F7F6]">
               {config.headline || "SIMPLE PRICING."} <br />
-              <span className="font-editorial text-[#C49A5A] lowercase">
+              <span className="font-editorial text-[#00E5A0] lowercase">
                 {config.headlineHighlight || "zero guesswork."}
               </span>
             </h2>
           </div>
 
-          <p className="type-body text-[#C1BBB2] max-w-md md:text-right">
+          <p className="type-body text-[#CBD6D0] max-w-md md:text-right">
             {config.subheadline ||
               "Choose a package that fits your publishing schedule. No surprise fees."}
           </p>
@@ -97,14 +97,14 @@ export function PricingSection({
                 className={cn(
                   "p-7 xl:p-9 rounded-[10px] border transition-colors duration-300 relative flex flex-col justify-between h-full",
                   isPop
-                    ? "bg-[#181818] border-[#665238] border-t-2 border-t-[#C49A5A]"
+                    ? "bg-[#1B2420] border-[#1B5E47] border-t-2 border-t-[#00E5A0]"
                     : isCustom
-                    ? "bg-[#111111] border-[#303030] hover:border-[#665238]"
-                    : "bg-[#111111] border-[#303030] hover:border-[#665238]"
+                    ? "bg-[#151C19] border-[#2A3832] hover:border-[#1B5E47]"
+                    : "bg-[#151C19] border-[#2A3832] hover:border-[#1B5E47]"
                 )}
               >
                 {isPop && (
-                  <div className="absolute -top-3 left-7 px-3 py-1 rounded-[4px] bg-[#C49A5A] text-[#090909] font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
+                  <div className="absolute -top-3 left-7 px-3 py-1 rounded-[4px] bg-[#00E5A0] text-[#090D0B] font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
                     RECOMMENDED CHOICE
                   </div>
                 )}
@@ -112,7 +112,7 @@ export function PricingSection({
                 <div className="flex-1 flex flex-col">
                   {/* Top Bar */}
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="font-sans font-semibold text-sm text-[#F5F0E8] tracking-[0.14em] uppercase">
+                    <span className="font-sans font-semibold text-sm text-[#F5F7F6] tracking-[0.14em] uppercase">
                       {plan.name}
                     </span>
                     {plan.volume && (
@@ -120,8 +120,8 @@ export function PricingSection({
                         className={cn(
                           "text-[10px] font-mono uppercase tracking-[0.12em] px-2.5 py-1 rounded-[4px] border",
                           isPop
-                            ? "bg-[#222222] border-[#665238] text-[#C49A5A]"
-                            : "bg-[#181818] border-[#242424] text-[#C1BBB2]"
+                            ? "bg-[#222D28] border-[#1B5E47] text-[#00E5A0]"
+                            : "bg-[#1B2420] border-[#1F2A25] text-[#CBD6D0]"
                         )}
                       >
                         {plan.volume}
@@ -131,11 +131,11 @@ export function PricingSection({
 
                   {/* Price */}
                   <div className="flex items-baseline gap-2 my-3">
-                    <span className="font-display text-4xl sm:text-5xl font-medium text-[#F5F0E8] tracking-tight">
+                    <span className="font-display text-4xl sm:text-5xl font-medium text-[#F5F7F6] tracking-tight">
                       {displayPrice}
                     </span>
                     {cadence && (
-                      <span className="text-xs font-mono text-[#888078]">
+                      <span className="text-xs font-mono text-[#9BAAA2]">
                         {cadence}
                       </span>
                     )}
@@ -143,19 +143,19 @@ export function PricingSection({
 
                   {/* Tagline */}
                   {plan.tagline && (
-                    <p className="text-sm text-[#C1BBB2] font-sans leading-relaxed mb-7">
+                    <p className="text-sm text-[#CBD6D0] font-sans leading-relaxed mb-7">
                       {plan.tagline}
                     </p>
                   )}
 
                   {/* Features List */}
-                  <div className="space-y-3 pt-6 border-t border-[#242424] mb-8 flex-1">
+                  <div className="space-y-3 pt-6 border-t border-[#1F2A25] mb-8 flex-1">
                     {plan.features.map((feat, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-2.5 text-sm text-[#C1BBB2]"
+                        className="flex items-start gap-2.5 text-sm text-[#CBD6D0]"
                       >
-                        <Check className="w-4 h-4 text-[#C49A5A] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#00E5A0] shrink-0 mt-0.5" />
                         <span className="font-sans leading-snug">{feat}</span>
                       </div>
                     ))}
@@ -171,10 +171,10 @@ export function PricingSection({
                   className={cn(
                     "w-full py-3.5 px-5 rounded-[5px] text-xs font-sans font-semibold uppercase tracking-[0.08em] flex items-center justify-center gap-2 transition-colors duration-200 min-h-[46px]",
                     isPop
-                      ? "bg-[#C49A5A] text-[#090909] hover:bg-[#D6B477] active:bg-[#A98245]"
+                      ? "bg-[#00E5A0] text-[#090D0B] hover:bg-[#63F5C2] active:bg-[#00B880]"
                       : isCustom
-                      ? "bg-transparent text-[#C49A5A] hover:bg-[#C49A5A] hover:text-[#090909] border border-[#C49A5A]"
-                      : "bg-[#181818] text-[#F5F0E8] hover:bg-[#C49A5A] hover:text-[#090909] border border-[#665238] hover:border-[#C49A5A]"
+                      ? "bg-transparent text-[#00E5A0] hover:bg-[#00E5A0] hover:text-[#090D0B] border border-[#00E5A0]"
+                      : "bg-[#1B2420] text-[#F5F7F6] hover:bg-[#00E5A0] hover:text-[#090D0B] border border-[#1B5E47] hover:border-[#00E5A0]"
                   )}
                 >
                   <span>{plan.ctaText || "Discuss your project"}</span>
@@ -186,11 +186,11 @@ export function PricingSection({
         </div>
 
         {/* Reassurance Strip */}
-        <div className="mt-12 text-center type-timecode text-[#888078] flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        <div className="mt-12 text-center type-timecode text-[#9BAAA2] flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           <span>NO HIDDEN FEES</span>
-          <span className="text-[#303030]">·</span>
+          <span className="text-[#2A3832]">·</span>
           <span>CANCEL OR PAUSE ANYTIME</span>
-          <span className="text-[#303030]">·</span>
+          <span className="text-[#2A3832]">·</span>
           <span>100% SATISFACTION GUARANTEED</span>
         </div>
       </div>

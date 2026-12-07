@@ -127,7 +127,7 @@ export function SelectedWork({
   return (
     <>
       <section
-        className="work section-editorial relative overflow-hidden bg-[#111111] border-b border-[#242424]"
+        className="work section-editorial relative overflow-hidden bg-[#151C19] border-b border-[#1F2A25]"
         id="work"
         aria-labelledby="work-title"
       >
@@ -165,23 +165,23 @@ export function SelectedWork({
           )}
 
           {/* SEE ALL WORK ARCHIVE CALLOUT (Always shown below showcase) */}
-          <div className="mt-12 sm:mt-14 p-6 sm:p-8 rounded-[10px] bg-[#181818] border border-[#303030] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="mt-12 sm:mt-14 p-6 sm:p-8 rounded-[10px] bg-[#1B2420] border border-[#2A3832] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <div className="flex items-center gap-2 type-timecode text-[#C49A5A] mb-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C49A5A]" />
+              <div className="flex items-center gap-2 type-timecode text-[#00E5A0] mb-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0]" />
                 <span>FULL CATEGORY FOLDERS · {allCount} TOTAL CUTS</span>
               </div>
-              <h4 className="type-card-title text-[#F5F0E8]">
+              <h4 className="type-card-title text-[#F5F7F6]">
                 Want to explore every edit by category?
               </h4>
-              <p className="text-sm text-[#C1BBB2] font-sans mt-1.5 max-w-xl">
+              <p className="text-sm text-[#CBD6D0] font-sans mt-1.5 max-w-xl">
                 Open our organized studio folders to browse every Reels, Talking Head, and Motion Graphics project in full.
               </p>
             </div>
 
             <Link
               href="/work"
-              className="px-6 py-3.5 rounded-[5px] bg-[#C49A5A] hover:bg-[#D6B477] active:bg-[#A98245] text-[#090909] font-sans font-semibold text-xs uppercase tracking-[0.08em] transition-colors duration-200 flex items-center gap-2 whitespace-nowrap group shrink-0 min-h-[44px]"
+              className="px-6 py-3.5 rounded-[5px] bg-[#00E5A0] hover:bg-[#63F5C2] active:bg-[#00B880] text-[#090D0B] font-sans font-semibold text-xs uppercase tracking-[0.08em] transition-colors duration-200 flex items-center gap-2 whitespace-nowrap group shrink-0 min-h-[44px]"
             >
               <span>See All Work</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />

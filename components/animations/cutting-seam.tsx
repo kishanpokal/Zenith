@@ -18,13 +18,13 @@ export function CuttingSeam({ label, timecode, className = "" }: CuttingSeamProp
         </div>
 
         {/* Center Editorial Metadata Badge */}
-        <div className="flex items-center gap-2.5 px-3 py-1 rounded-sm bg-[#121216] border border-white/[0.07] font-mono text-[10px] tracking-[0.2em] uppercase text-white/50 shadow-sm">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+        <div className="flex items-center gap-2.5 px-3 py-1 rounded-sm bg-[#151C19] border border-white/[0.07] font-mono text-[10px] tracking-[0.2em] uppercase text-white/50 shadow-sm">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0] animate-pulse" />
           <span>{label}</span>
           {timecode && (
             <>
               <span className="text-white/20">|</span>
-              <span className="text-[#D4AF37] font-semibold">{timecode}</span>
+              <span className="text-[#00E5A0] font-semibold">{timecode}</span>
             </>
           )}
         </div>

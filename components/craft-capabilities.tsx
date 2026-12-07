@@ -63,12 +63,12 @@ export function CraftCapabilities() {
 
   return (
     <section
-      className="section-editorial bg-[#09090B] relative overflow-hidden select-none border-b border-white/[0.07]"
+      className="section-editorial bg-[#090D0B] relative overflow-hidden select-none border-b border-white/[0.07]"
       id="capabilities"
       aria-label="Zenith Post-Production Craft"
     >
       {/* Background Ambience */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.04)_0%,transparent_70%)] pointer-events-none blur-3xl" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(0, 229, 160,0.04)_0%,transparent_70%)] pointer-events-none blur-3xl" />
       <div className="absolute inset-0 bg-editorial-grid pointer-events-none opacity-40" />
 
       <div className="container-editorial relative z-10">
@@ -76,14 +76,14 @@ export function CraftCapabilities() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14 pb-6 border-b border-white/[0.07]">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#121216] border border-white/[0.07] mb-3 text-[10px] font-mono text-white/70">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#151C19] border border-white/[0.07] mb-3 text-[10px] font-mono text-white/70">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0] animate-pulse" />
               <span>EDITING CRAFT & CAPABILITIES</span>
             </div>
 
-            <h2 className="type-section-title text-[#F4F4F6]">
+            <h2 className="type-section-title text-[#F5F7F6]">
               SURGICAL <br />
-              <span className="font-editorial text-[#D4AF37] lowercase">
+              <span className="font-editorial text-[#00E5A0] lowercase">
                 craftsmanship.
               </span>
             </h2>
@@ -126,28 +126,28 @@ export function CraftCapabilities() {
             return (
               <div
                 key={item.num}
-                className="bg-[#09090B] p-5 sm:p-6 lg:p-8 flex flex-col justify-between h-full group hover:bg-[#0E0E12] transition-colors"
+                className="bg-[#090D0B] p-5 sm:p-6 lg:p-8 flex flex-col justify-between h-full group hover:bg-[#0E1411] transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs text-[#D4AF37] font-semibold">
+                    <span className="font-mono text-xs text-[#00E5A0] font-semibold">
                       {item.num} {"//"} SPEC
                     </span>
-                    <span className="px-2 py-0.5 rounded-sm bg-[#121216] border border-white/[0.07] text-[9px] font-mono text-white/50">
+                    <span className="px-2 py-0.5 rounded-sm bg-[#151C19] border border-white/[0.07] text-[9px] font-mono text-white/50">
                       {item.badge}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-9 h-9 rounded-sm bg-[#121216] border border-white/[0.08] text-[#D4AF37] flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div className="w-9 h-9 rounded-sm bg-[#151C19] border border-white/[0.08] text-[#00E5A0] flex items-center justify-center group-hover:scale-105 transition-transform">
                       <ItemIcon className="w-4 h-4" />
                     </div>
-                    <h3 className="type-card-title text-[#F4F4F6] uppercase">
+                    <h3 className="type-card-title text-[#F5F7F6] uppercase">
                       {item.title}
                     </h3>
                   </div>
 
-                  <div className="text-[10px] font-mono text-[#D4AF37] mb-2 font-medium">
+                  <div className="text-[10px] font-mono text-[#00E5A0] mb-2 font-medium">
                     {item.subtitle}
                   </div>
 
@@ -158,7 +158,7 @@ export function CraftCapabilities() {
 
                 <div className="mt-6 pt-3.5 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-white/40">
                   <span>DISCIPLINE 0{idx + 1}</span>
-                  <span className="text-[#D4AF37]">STUDIO GRADE</span>
+                  <span className="text-[#00E5A0]">STUDIO GRADE</span>
                 </div>
               </div>
             );

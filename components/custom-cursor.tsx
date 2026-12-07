@@ -171,14 +171,14 @@ export function CustomCursor() {
           height: baseSize,
           opacity: isNative ? 0 : 1,
           scale,
-          backgroundColor: isInteractive ? "#D6B477" : "#C49A5A",
+          backgroundColor: isInteractive ? "#63F5C2" : "#00E5A0",
         }}
         transition={{
           type: "spring",
           stiffness: 520,
           damping: 32,
         }}
-        className="block rounded-full shadow-[0_0_10px_rgba(196,154,90,0.28)]"
+        className="block rounded-full shadow-[0_0_10px_rgba(0, 229, 160,0.28)]"
       />
     </motion.div>
   );

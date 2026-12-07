@@ -89,7 +89,7 @@ export function CinematicPreloader() {
     <div
       id="zenith-preloader"
       onClick={handleComplete}
-      className="fixed inset-0 z-[99999] select-none overflow-hidden bg-[#090909] cursor-pointer"
+      className="fixed inset-0 z-[99999] select-none overflow-hidden bg-[#090D0B] cursor-pointer"
       title="Click to skip"
     >
       {/* TOP LETTERBOX HALF */}
@@ -97,18 +97,18 @@ export function CinematicPreloader() {
         initial={{ y: 0 }}
         animate={{ y: isSplitting ? "-100%" : 0 }}
         transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-        className="absolute top-0 inset-x-0 h-1/2 bg-[#090909] border-b border-[#242424] flex flex-col justify-between p-6 sm:p-10 pointer-events-auto"
+        className="absolute top-0 inset-x-0 h-1/2 bg-[#090D0B] border-b border-[#1F2A25] flex flex-col justify-between p-6 sm:p-10 pointer-events-auto"
       >
         <div className="flex items-center justify-between text-[11px] font-mono tracking-widest">
           <div className="flex items-center gap-3">
-            <span className="text-[#C49A5A] text-sm select-none">┌</span>
-            <div className="flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#111111] border border-[#303030]">
+            <span className="text-[#00E5A0] text-sm select-none">┌</span>
+            <div className="flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#151C19] border border-[#2A3832]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C96860] animate-pulse-record" />
-              <span className="text-[#F5F0E8] font-bold uppercase tracking-widest text-[10px]">
+              <span className="text-[#F5F7F6] font-bold uppercase tracking-widest text-[10px]">
                 REC
               </span>
             </div>
-            <span className="text-[#888078] hidden sm:inline">24.00 FPS</span>
+            <span className="text-[#9BAAA2] hidden sm:inline">24.00 FPS</span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -118,24 +118,24 @@ export function CinematicPreloader() {
                 e.stopPropagation();
                 handleComplete();
               }}
-              className="text-[#C1BBB2] hover:text-[#C49A5A] transition-colors text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-[4px] bg-[#181818] border border-[#303030]"
+              className="text-[#CBD6D0] hover:text-[#00E5A0] transition-colors text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-[4px] bg-[#1B2420] border border-[#2A3832]"
             >
               SKIP
             </button>
-            <span className="text-[#888078] text-[10px] hidden sm:inline">
+            <span className="text-[#9BAAA2] text-[10px] hidden sm:inline">
               4K MASTER
             </span>
-            <span className="text-[#C49A5A] text-sm select-none">┐</span>
+            <span className="text-[#00E5A0] text-sm select-none">┐</span>
           </div>
         </div>
 
         <div className="text-center pb-2">
-          <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#C49A5A] uppercase tracking-[0.28em] mb-1.5">
-            <span className="w-1 h-1 rounded-full bg-[#C49A5A]" />
+          <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#00E5A0] uppercase tracking-[0.28em] mb-1.5">
+            <span className="w-1 h-1 rounded-full bg-[#00E5A0]" />
             <span>POST-PRODUCTION HOUSE</span>
           </div>
-          <h1 className="font-display font-medium text-3xl sm:text-5xl text-[#F5F0E8] tracking-tight">
-            ZENITH <span className="italic text-[#C49A5A]">editorial.</span>
+          <h1 className="font-display font-medium text-3xl sm:text-5xl text-[#F5F7F6] tracking-tight">
+            ZENITH <span className="italic text-[#00E5A0]">editorial.</span>
           </h1>
         </div>
       </motion.div>
@@ -145,22 +145,22 @@ export function CinematicPreloader() {
         initial={{ y: 0 }}
         animate={{ y: isSplitting ? "100%" : 0 }}
         transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-        className="absolute bottom-0 inset-x-0 h-1/2 bg-[#090909] border-t border-[#242424] flex flex-col justify-between p-6 sm:p-10 pointer-events-auto"
+        className="absolute bottom-0 inset-x-0 h-1/2 bg-[#090D0B] border-t border-[#1F2A25] flex flex-col justify-between p-6 sm:p-10 pointer-events-auto"
       >
         <div className="text-center pt-3">
-          <div className="font-mono text-2xl sm:text-4xl font-bold tracking-wider text-[#F5F0E8] tabular-nums mb-1">
+          <div className="font-mono text-2xl sm:text-4xl font-bold tracking-wider text-[#F5F7F6] tabular-nums mb-1">
             {smpte}
           </div>
-          <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#888078] flex items-center justify-center gap-2">
-            <span className="text-[#C49A5A]">TIMELINE HEAD</span>
-            <span className="text-[#303030]">|</span>
+          <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#9BAAA2] flex items-center justify-center gap-2">
+            <span className="text-[#00E5A0]">TIMELINE HEAD</span>
+            <span className="text-[#2A3832]">|</span>
             <span>{progress}%</span>
           </div>
         </div>
 
         <div className="space-y-4">
-          <div className="flex items-center justify-between text-[10px] font-mono text-[#888078]">
-            <span className="text-[#C49A5A] tracking-wider">
+          <div className="flex items-center justify-between text-[10px] font-mono text-[#9BAAA2]">
+            <span className="text-[#00E5A0] tracking-wider">
               {statusText}
             </span>
             <span className="hidden sm:inline">
@@ -168,27 +168,27 @@ export function CinematicPreloader() {
             </span>
           </div>
 
-          <div className="relative p-2 rounded-[5px] bg-[#111111] border border-[#242424]">
+          <div className="relative p-2 rounded-[5px] bg-[#151C19] border border-[#1F2A25]">
             <div className="flex justify-between items-center px-1 mb-1.5 opacity-40">
               {Array.from({ length: 25 }).map((_, i) => (
                 <span
                   key={i}
-                  className={`w-[1px] ${i % 6 === 0 ? "h-2.5 bg-[#C49A5A]" : "h-1 bg-[#888078]"}`}
+                  className={`w-[1px] ${i % 6 === 0 ? "h-2.5 bg-[#00E5A0]" : "h-1 bg-[#9BAAA2]"}`}
                 />
               ))}
             </div>
 
-            <div className="relative h-[2px] bg-[#242424] overflow-hidden">
+            <div className="relative h-[2px] bg-[#1F2A25] overflow-hidden">
               <div
-                className="absolute top-0 left-0 bottom-0 bg-[#C49A5A] transition-[width] duration-75"
+                className="absolute top-0 left-0 bottom-0 bg-[#00E5A0] transition-[width] duration-75"
                 style={{ width: `${progress}%` }}
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-sm text-[#C49A5A] select-none pt-1">
+          <div className="flex items-center justify-between text-sm text-[#00E5A0] select-none pt-1">
             <span>└</span>
-            <span className="text-[9px] font-mono text-[#888078] uppercase tracking-[0.25em]">
+            <span className="text-[9px] font-mono text-[#9BAAA2] uppercase tracking-[0.25em]">
               ACTION SAFE · 90%
             </span>
             <span>┘</span>
@@ -203,7 +203,7 @@ export function CinematicPreloader() {
             animate={{ scaleX: 1, opacity: [1, 0.7, 0] }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="absolute top-1/2 left-0 right-0 h-[1px] bg-[#C49A5A] z-50 origin-center"
+            className="absolute top-1/2 left-0 right-0 h-[1px] bg-[#00E5A0] z-50 origin-center"
           />
         )}
       </AnimatePresence>

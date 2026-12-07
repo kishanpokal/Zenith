@@ -99,7 +99,7 @@ export function HomeClientView({
       {/* Razor-thin Top Scroll Progress Bar */}
       <ScrollProgressBar />
 
-      <main className="min-h-screen bg-[#090909] text-[#F5F0E8] selection:bg-[#C49A5A] selection:text-[#090909]">
+      <main className="min-h-screen bg-[#090D0B] text-[#F5F7F6] selection:bg-[#00E5A0] selection:text-[#090D0B]">
         {/* Navigation & Floating Mobile Bar */}
         <Navigation
           isLightboxOpen={!!selectedShowreel}

@@ -33,8 +33,8 @@ export function BentoGrid({
 
   if (projects.length === 0) {
     return (
-      <div className="py-24 text-center rounded-[10px] border border-[#303030] bg-[#181818]">
-        <p className="text-[#888078] font-mono text-xs tracking-wider uppercase">
+      <div className="py-24 text-center rounded-[10px] border border-[#2A3832] bg-[#1B2420]">
+        <p className="text-[#9BAAA2] font-mono text-xs tracking-wider uppercase">
           No projects registered in this category.
         </p>
       </div>
@@ -125,13 +125,13 @@ export function BentoGrid({
             key={featuredProject.id}
             onMouseEnter={handleSpotlightMouseEnter}
             onMouseLeave={handleSpotlightMouseLeave}
-            className="md:col-span-2 lg:col-span-12 bg-[#181818] border border-[#303030] hover:border-[#665238] rounded-[10px] overflow-hidden cursor-pointer transition-colors duration-300 group relative"
+            className="md:col-span-2 lg:col-span-12 bg-[#1B2420] border border-[#2A3832] hover:border-[#1B5E47] rounded-[10px] overflow-hidden cursor-pointer transition-colors duration-300 group relative"
             onClick={() => onSelectProject(featuredProject)}
             data-cursor="play"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch h-full">
               {/* Visual Media Container */}
-              <div className="lg:col-span-7 relative w-full aspect-[16/9] overflow-hidden bg-[#090909] flex items-center">
+              <div className="lg:col-span-7 relative w-full aspect-[16/9] overflow-hidden bg-[#090D0B] flex items-center">
                 {featuredProject.thumbnail ? (
                   <img
                     src={
@@ -167,7 +167,7 @@ export function BentoGrid({
                     )}
                   />
                 ) : (
-                  <div className="w-full h-full bg-[#181818]" />
+                  <div className="w-full h-full bg-[#1B2420]" />
                 )}
 
                 {featuredProject.videoSrc && featuredProject.videoSrc.endsWith(".mp4") && (
@@ -202,11 +202,11 @@ export function BentoGrid({
                 )}
 
                 {/* Subtle Edge Scrim Only — Preserves Authentic Video Colors */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090909]/80 via-transparent to-[#090909]/55 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090D0B]/80 via-transparent to-[#090D0B]/55 pointer-events-none" />
 
                 {/* Top Badges Bar */}
                 <div className="absolute top-4 inset-x-4 flex items-center justify-between text-xs font-mono z-20">
-                  <span className="px-2.5 py-1 rounded-[4px] bg-[#090909]/90 border border-[#665238] text-[#C49A5A] uppercase tracking-[0.14em] text-[10px] font-bold">
+                  <span className="px-2.5 py-1 rounded-[4px] bg-[#090D0B]/90 border border-[#1B5E47] text-[#00E5A0] uppercase tracking-[0.14em] text-[10px] font-bold">
                     FEATURED CUT
                   </span>
 
@@ -214,17 +214,17 @@ export function BentoGrid({
                     <button
                       type="button"
                       onClick={toggleGradeMode}
-                      className="flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#090909]/90 text-[10px] font-mono border border-[#303030] hover:border-[#665238] transition-colors"
+                      className="flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#090D0B]/90 text-[10px] font-mono border border-[#2A3832] hover:border-[#1B5E47] transition-colors"
                       title="Toggle Color Grade"
                     >
-                      <Sliders className="w-3 h-3 text-[#C49A5A]" />
-                      <span className="text-[#888078] hidden sm:inline">LUT:</span>
-                      <span className={colorGradeMode === "graded" ? "text-[#C49A5A]" : "text-[#F5F0E8]"}>
+                      <Sliders className="w-3 h-3 text-[#00E5A0]" />
+                      <span className="text-[#9BAAA2] hidden sm:inline">LUT:</span>
+                      <span className={colorGradeMode === "graded" ? "text-[#00E5A0]" : "text-[#F5F7F6]"}>
                         {colorGradeMode === "graded" ? "GRADED" : "RAW"}
                       </span>
                     </button>
 
-                    <span className="px-2.5 py-1 rounded-[4px] bg-[#090909]/90 text-[#F5F0E8] border border-[#303030] text-[10px]">
+                    <span className="px-2.5 py-1 rounded-[4px] bg-[#090D0B]/90 text-[#F5F7F6] border border-[#2A3832] text-[10px]">
                       {featuredProject.aspectRatio} · {featuredProject.duration}
                     </span>
                   </div>
@@ -232,15 +232,15 @@ export function BentoGrid({
 
                 {/* Center Play Control */}
                 <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
-                  <div className="w-14 h-14 rounded-full bg-[#090909]/80 border border-[#C49A5A] text-[#C49A5A] group-hover:bg-[#C49A5A] group-hover:text-[#090909] flex items-center justify-center transition-all duration-300 group-hover:scale-105">
+                  <div className="w-14 h-14 rounded-full bg-[#090D0B]/80 border border-[#00E5A0] text-[#00E5A0] group-hover:bg-[#00E5A0] group-hover:text-[#090D0B] flex items-center justify-center transition-all duration-300 group-hover:scale-105">
                     <Play className="w-5 h-5 fill-current ml-0.5" />
                   </div>
                 </div>
 
                 {isSpotlightHovered && (
-                  <div className="absolute bottom-0 inset-x-0 h-[2px] bg-[#242424] z-20 pointer-events-none">
+                  <div className="absolute bottom-0 inset-x-0 h-[2px] bg-[#1F2A25] z-20 pointer-events-none">
                     <div
-                      className="h-full bg-[#C49A5A] transition-all duration-100"
+                      className="h-full bg-[#00E5A0] transition-all duration-100"
                       style={{ width: `${spotlightProgress || 25}%` }}
                     />
                   </div>
@@ -248,51 +248,51 @@ export function BentoGrid({
               </div>
 
               {/* Spotlight Editorial Details */}
-              <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#303030] bg-[#181818]">
+              <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#2A3832] bg-[#1B2420]">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="type-timecode text-[#C49A5A]">
+                    <span className="type-timecode text-[#00E5A0]">
                       {featuredProject.category || featuredProject.clientContext}
                     </span>
 
-                    <span className="flex items-center gap-1.5 text-[10px] font-mono text-[#888078]">
-                      <Music className="w-3 h-3 text-[#C49A5A]" />
+                    <span className="flex items-center gap-1.5 text-[10px] font-mono text-[#9BAAA2]">
+                      <Music className="w-3 h-3 text-[#00E5A0]" />
                       <span>FULL SOUND DESIGN</span>
                     </span>
                   </div>
 
-                  <h3 className="type-card-title text-[#F5F0E8] group-hover:text-[#C49A5A] transition-colors duration-200">
+                  <h3 className="type-card-title text-[#F5F7F6] group-hover:text-[#00E5A0] transition-colors duration-200">
                     {featuredProject.title}
                   </h3>
 
-                  <p className="mt-3 text-sm text-[#C1BBB2] leading-relaxed font-sans">
+                  <p className="mt-3 text-sm text-[#CBD6D0] leading-relaxed font-sans">
                     {featuredProject.description}
                   </p>
 
                   <div className="mt-5 flex flex-wrap gap-1.5">
-                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-[4px] bg-[#111111] border border-[#665238] text-[#C49A5A]">
+                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-[4px] bg-[#151C19] border border-[#1B5E47] text-[#00E5A0]">
                       FAST PACING
                     </span>
-                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-[4px] bg-[#111111] border border-[#242424] text-[#C1BBB2]">
+                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-[4px] bg-[#151C19] border border-[#1F2A25] text-[#CBD6D0]">
                       SOUND EFFECTS
                     </span>
-                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-[4px] bg-[#111111] border border-[#242424] text-[#C1BBB2]">
+                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-[4px] bg-[#151C19] border border-[#1F2A25] text-[#CBD6D0]">
                       ANIMATED CAPTIONS
                     </span>
-                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-[4px] bg-[#111111] border border-[#242424] text-[#C1BBB2]">
+                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-[4px] bg-[#151C19] border border-[#1F2A25] text-[#CBD6D0]">
                       COLOR GRADED
                     </span>
                   </div>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-[#242424] flex items-center justify-between text-xs font-mono text-[#888078]">
-                  <span className="flex items-center gap-2 text-[#C1BBB2]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C49A5A]" />
+                <div className="mt-8 pt-4 border-t border-[#1F2A25] flex items-center justify-between text-xs font-mono text-[#9BAAA2]">
+                  <span className="flex items-center gap-2 text-[#CBD6D0]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0]" />
                     <span>{featuredProject.clientContext}</span>
                   </span>
-                  <span className="text-[#F5F0E8] group-hover:text-[#C49A5A] font-bold flex items-center gap-1.5 transition-colors duration-200 tracking-wider">
+                  <span className="text-[#F5F7F6] group-hover:text-[#00E5A0] font-bold flex items-center gap-1.5 transition-colors duration-200 tracking-wider">
                     <span>SCREEN CUT</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#C49A5A]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#00E5A0]" />
                   </span>
                 </div>
               </div>
@@ -346,23 +346,23 @@ export function BentoGrid({
 
       {/* VIEW ALL WORK ARCHIVE CALLOUT */}
       {showViewAllCta && (
-        <div className="mt-12 sm:mt-16 p-6 sm:p-8 rounded-[10px] bg-[#181818] border border-[#303030] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="mt-12 sm:mt-16 p-6 sm:p-8 rounded-[10px] bg-[#1B2420] border border-[#2A3832] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <div className="flex items-center gap-2 type-timecode text-[#C49A5A] mb-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C49A5A]" />
+            <div className="flex items-center gap-2 type-timecode text-[#00E5A0] mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0]" />
               <span>FULL ARCHIVE</span>
             </div>
-            <h4 className="type-card-title text-[#F5F0E8]">
+            <h4 className="type-card-title text-[#F5F7F6]">
               Looking for more cuts?
             </h4>
-            <p className="text-sm text-[#C1BBB2] font-sans mt-1.5 max-w-xl">
+            <p className="text-sm text-[#CBD6D0] font-sans mt-1.5 max-w-xl">
               Browse all of our work including Reels, Commercials, YouTube videos, and Motion Graphics.
             </p>
           </div>
 
           <Link
             href="/work"
-            className="px-6 py-3.5 rounded-[5px] bg-[#C49A5A] hover:bg-[#D6B477] active:bg-[#A98245] text-[#090909] font-sans font-semibold text-xs uppercase tracking-[0.08em] transition-colors duration-200 flex items-center gap-2 whitespace-nowrap group shrink-0 min-h-[44px]"
+            className="px-6 py-3.5 rounded-[5px] bg-[#00E5A0] hover:bg-[#63F5C2] active:bg-[#00B880] text-[#090D0B] font-sans font-semibold text-xs uppercase tracking-[0.08em] transition-colors duration-200 flex items-center gap-2 whitespace-nowrap group shrink-0 min-h-[44px]"
           >
             <span>View All Work</span>
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />

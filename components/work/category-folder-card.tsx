@@ -37,7 +37,7 @@ function FolderSheetThumbnail({
   return (
     <div
       className={cn(
-        "rounded-[7px] overflow-hidden bg-[#181818] border border-[#303030] group-hover:border-[#665238] shadow-[0_12px_28px_rgba(0,0,0,0.65)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "rounded-[7px] overflow-hidden bg-[#1B2420] border border-[#2A3832] group-hover:border-[#1B5E47] shadow-[0_12px_28px_rgba(0,0,0,0.65)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
         className
       )}
     >
@@ -55,9 +55,9 @@ function FolderSheetThumbnail({
           className="w-full h-full object-cover"
         />
       ) : (
-        <div className="w-full h-full bg-[#1C1C1C]" />
+        <div className="w-full h-full bg-[#1B2420]" />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#090909]/65 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#090D0B]/65 via-transparent to-transparent pointer-events-none" />
     </div>
   );
 }
@@ -81,22 +81,22 @@ export function CategoryFolderCard({
     <button
       type="button"
       onClick={() => onOpen(categoryName)}
-      className="group relative w-full max-w-[350px] aspect-square sm:w-[350px] sm:h-[350px] text-left select-none focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C49A5A] cursor-pointer"
+      className="group relative w-full max-w-[350px] aspect-square sm:w-[350px] sm:h-[350px] text-left select-none focus:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5A0] cursor-pointer"
       aria-label={`Open ${categoryName} folder (${count} videos)`}
       data-cursor="hover"
     >
       {/* TOP-LEFT FOLDER TAB */}
-      <div className="relative z-10 w-[48%] h-9 rounded-t-[10px] bg-[#141414] border border-b-0 border-[#303030] group-hover:border-[#665238] px-4 flex items-center gap-2 transition-colors duration-300">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#C49A5A] shrink-0" />
-        <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#C49A5A] uppercase truncate">
+      <div className="relative z-10 w-[48%] h-9 rounded-t-[10px] bg-[#151C19] border border-b-0 border-[#2A3832] group-hover:border-[#1B5E47] px-4 flex items-center gap-2 transition-colors duration-300">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0] shrink-0" />
+        <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#00E5A0] uppercase truncate">
           {folderNum} / VAULT
         </span>
       </div>
 
       {/* BACK FOLDER BODY + TOP-RIGHT SPLIT / FANNED THUMBNAILS */}
-      <div className="relative w-full h-[calc(100%-36px)] rounded-b-[14px] rounded-tr-[14px] bg-[#111111] border border-[#303030] group-hover:border-[#665238] transition-colors duration-300 overflow-visible">
+      <div className="relative w-full h-[calc(100%-36px)] rounded-b-[14px] rounded-tr-[14px] bg-[#151C19] border border-[#2A3832] group-hover:border-[#1B5E47] transition-colors duration-300 overflow-visible">
         {/* Subtle Inner Lining Detail */}
-        <div className="absolute inset-x-3 top-2.5 h-px bg-[#242424] pointer-events-none" />
+        <div className="absolute inset-x-3 top-2.5 h-px bg-[#1F2A25] pointer-events-none" />
 
         {/* SPLIT / FANNED THUMBNAIL SHEETS EMERGING TOP-RIGHT */}
         <div className="absolute -top-6 right-3 sm:right-4 w-[66%] h-[60%] pointer-events-none z-10">
@@ -126,27 +126,27 @@ export function CategoryFolderCard({
         </div>
 
         {/* FRONT POCKET FLAP OVERLAY */}
-        <div className="absolute inset-x-0 bottom-0 h-[57%] z-20 rounded-b-[14px] rounded-tr-[10px] rounded-tl-[4px] bg-gradient-to-b from-[#1A1A1A] via-[#141414] to-[#0D0D0D] border-t border-[#3A3A3A] group-hover:border-t-[#C49A5A] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300 shadow-[0_-10px_30px_rgba(0,0,0,0.65)]">
+        <div className="absolute inset-x-0 bottom-0 h-[57%] z-20 rounded-b-[14px] rounded-tr-[10px] rounded-tl-[4px] bg-gradient-to-b from-[#1B2420] via-[#151C19] to-[#0E1411] border-t border-[#2F3F38] group-hover:border-t-[#00E5A0] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300 shadow-[0_-10px_30px_rgba(0,0,0,0.65)]">
           {/* Brass Pocket Seam Bar */}
           <div>
-            <span className="block w-8 h-[2px] bg-[#C49A5A]/75 group-hover:w-14 group-hover:bg-[#C49A5A] transition-all duration-300 mb-3" />
+            <span className="block w-8 h-[2px] bg-[#00E5A0]/75 group-hover:w-14 group-hover:bg-[#00E5A0] transition-all duration-300 mb-3" />
 
-            <div className="font-mono text-[10px] tracking-[0.14em] text-[#888078] uppercase mb-1">
+            <div className="font-mono text-[10px] tracking-[0.14em] text-[#9BAAA2] uppercase mb-1">
               CATEGORY FOLDER
             </div>
 
-            <h3 className="font-display text-2xl sm:text-[30px] font-medium text-[#F5F0E8] group-hover:text-[#C49A5A] transition-colors duration-200 leading-[1.08] tracking-[-0.015em] line-clamp-2">
+            <h3 className="font-display text-2xl sm:text-[30px] font-medium text-[#F5F7F6] group-hover:text-[#00E5A0] transition-colors duration-200 leading-[1.08] tracking-[-0.015em] line-clamp-2">
               {categoryName}
             </h3>
           </div>
 
-          <div className="pt-3.5 border-t border-[#242424] flex items-center justify-between font-mono text-[11px]">
-            <span className="text-[#C1BBB2] tabular-nums">
-              <strong className="text-[#F5F0E8] font-bold">{count}</strong>{" "}
+          <div className="pt-3.5 border-t border-[#1F2A25] flex items-center justify-between font-mono text-[11px]">
+            <span className="text-[#CBD6D0] tabular-nums">
+              <strong className="text-[#F5F7F6] font-bold">{count}</strong>{" "}
               {count === 1 ? "VIDEO" : "VIDEOS"}
             </span>
 
-            <span className="inline-flex items-center gap-1.5 text-[#C49A5A] font-bold uppercase tracking-[0.1em]">
+            <span className="inline-flex items-center gap-1.5 text-[#00E5A0] font-bold uppercase tracking-[0.1em]">
               <span>OPEN FOLDER</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
             </span>

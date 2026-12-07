@@ -246,7 +246,7 @@ export function BeforeAfterPanel({
                 alt="After edit preview"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/85 border border-[#C49A5A]/50 text-[10px] font-mono text-[#C49A5A] font-semibold">
+              <div className="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/85 border border-[#00E5A0]/50 text-[10px] font-mono text-[#00E5A0] font-semibold">
                 {form.afterLabel}
               </div>
             </div>
@@ -276,10 +276,10 @@ export function BeforeAfterPanel({
 
             {/* Divider Handle */}
             <div
-              className="absolute top-0 bottom-0 w-[2px] bg-[#C49A5A] pointer-events-none z-10"
+              className="absolute top-0 bottom-0 w-[2px] bg-[#00E5A0] pointer-events-none z-10"
               style={{ left: `${previewSplit}%` }}
             >
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-lg bg-[#181818] border border-[#C49A5A] text-[#C49A5A] flex items-center justify-center shadow-lg">
+              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-lg bg-[#1B2420] border border-[#00E5A0] text-[#00E5A0] flex items-center justify-center shadow-lg">
                 <MoveHorizontal className="w-4 h-4" />
               </div>
             </div>

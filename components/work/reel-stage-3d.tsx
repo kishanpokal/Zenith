@@ -190,8 +190,8 @@ export function ReelStage3D({
                 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 className={cn(
-                  "absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer select-none border border-white/10 bg-[#0a0a0a] shadow-2xl transition-shadow duration-500 group",
-                  isActive && "border-white/30 ring-1 ring-[#D4AF37]/50 shadow-[0_25px_80px_rgba(0,0,0,0.95)]"
+                  "absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer select-none border border-white/10 bg-[#090D0B] shadow-2xl transition-shadow duration-500 group",
+                  isActive && "border-white/30 ring-1 ring-[#00E5A0]/50 shadow-[0_25px_80px_rgba(0,0,0,0.95)]"
                 )}
                 onClick={() => {
                   if (isActive) {
@@ -219,7 +219,7 @@ export function ReelStage3D({
                   {/* Top Bar Info */}
                   <div className="relative z-10 flex items-center justify-between text-xs font-mono">
                     <span className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md text-white font-medium border border-white/10 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0] animate-pulse" />
                       <span>EDIT {String(idx + 1).padStart(2, "0")}</span>
                     </span>
                     <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-white font-mono text-[11px] uppercase font-bold">
@@ -229,7 +229,7 @@ export function ReelStage3D({
 
                   {/* Center Play Button */}
                   <div className="relative z-10 flex items-center justify-center">
-                    <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#D4AF37] text-[#09090B] flex items-center justify-center shadow-[0_0_30px_rgba(212,175,55,0.4)] group-hover:scale-110 transition-transform">
+                    <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#00E5A0] text-[#090D0B] flex items-center justify-center shadow-[0_0_30px_rgba(0, 229, 160,0.4)] group-hover:scale-110 transition-transform">
                       <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-current ml-0.5" />
                     </div>
                   </div>
@@ -245,7 +245,7 @@ export function ReelStage3D({
                           {project.clientContext}
                         </p>
                       </div>
-                      <span className="text-[10px] font-mono text-[#D4AF37] font-bold uppercase tracking-wider shrink-0 bg-black/70 px-2.5 py-1 rounded-lg border border-white/10">
+                      <span className="text-[10px] font-mono text-[#00E5A0] font-bold uppercase tracking-wider shrink-0 bg-black/70 px-2.5 py-1 rounded-lg border border-white/10">
                         PLAY →
                       </span>
                     </div>
@@ -260,7 +260,7 @@ export function ReelStage3D({
       {/* Carousel HUD Controls & Progress */}
       <div className="flex items-center justify-between max-w-lg mx-auto mt-6 pt-4 border-t border-white/10 px-4">
         <button
-          className="w-11 h-11 rounded-full bg-white/5 hover:bg-[#D4AF37] hover:text-[#09090B] border border-white/10 text-white flex items-center justify-center transition-all duration-300 hover:scale-105"
+          className="w-11 h-11 rounded-full bg-white/5 hover:bg-[#00E5A0] hover:text-[#090D0B] border border-white/10 text-white flex items-center justify-center transition-all duration-300 hover:scale-105"
           onClick={handlePrev}
           aria-label="Previous edit"
         >
@@ -268,13 +268,13 @@ export function ReelStage3D({
         </button>
 
         <div className="text-xs font-mono font-medium text-white/70">
-          <span className="text-[#D4AF37] font-bold text-sm">{String(safeIndex + 1).padStart(2, "0")}</span>
+          <span className="text-[#00E5A0] font-bold text-sm">{String(safeIndex + 1).padStart(2, "0")}</span>
           <span className="text-white/40"> / {String(projects.length).padStart(2, "0")}</span>
         </div>
 
         <div className="flex-1 max-w-[160px] mx-4 h-1.5 bg-white/10 rounded-full overflow-hidden">
           <div
-            className="h-full bg-[#D4AF37] shadow-[0_0_8px_#D4AF37] transition-all duration-300"
+            className="h-full bg-[#00E5A0] shadow-[0_0_8px_#00E5A0] transition-all duration-300"
             style={{
               width: `${((safeIndex + 1) / projects.length) * 100}%`,
             }}
@@ -282,7 +282,7 @@ export function ReelStage3D({
         </div>
 
         <button
-          className="w-11 h-11 rounded-full bg-white/5 hover:bg-[#D4AF37] hover:text-[#09090B] border border-white/10 text-white flex items-center justify-center transition-all duration-300 hover:scale-105"
+          className="w-11 h-11 rounded-full bg-white/5 hover:bg-[#00E5A0] hover:text-[#090D0B] border border-white/10 text-white flex items-center justify-center transition-all duration-300 hover:scale-105"
           onClick={handleNext}
           aria-label="Next edit"
         >
@@ -302,7 +302,7 @@ export function ReelStage3D({
               className={cn(
                 "relative w-14 h-10 rounded-lg overflow-hidden border transition-all duration-300 shrink-0 group",
                 isSelected
-                  ? "border-[#D4AF37] ring-2 ring-[#D4AF37]/40 scale-110"
+                  ? "border-[#00E5A0] ring-2 ring-[#00E5A0]/40 scale-110"
                   : "border-white/15 opacity-50 hover:opacity-100 hover:border-white/40"
               )}
             >
