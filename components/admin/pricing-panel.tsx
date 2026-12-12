@@ -22,13 +22,15 @@ import {
   Eye,
 } from "lucide-react";
 import { CURRENCY_PRESETS } from "./types";
-import { StickySaveBar } from "./admin-ui";
+import { StickySaveBar, ToggleSwitch } from "./admin-ui";
 
 interface PricingPanelProps {
   form: PricingSettings;
+  showPricingSection: boolean;
   dirty: boolean;
   saving: boolean;
   onChange: (next: PricingSettings) => void;
+  onChangeShowPricingSection: (show: boolean) => void;
   onSave: () => void;
   onDiscard: () => void;
   onRequestResetDefaults: () => void;
@@ -38,9 +40,11 @@ interface PricingPanelProps {
 
 export function PricingPanel({
   form,
+  showPricingSection,
   dirty,
   saving,
   onChange,
+  onChangeShowPricingSection,
   onSave,
   onDiscard,
   onRequestResetDefaults,
@@ -156,6 +160,47 @@ export function PricingPanel({
         }}
         className="space-y-6"
       >
+        {/* 0. MAIN PAGE PRICE VISIBILITY TOGGLES */}
+        <section className="adm-card p-5 sm:p-6 space-y-4">
+          <div className="pb-3 border-b border-[var(--adm-border)]">
+            <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--adm-accent)]">
+              MAIN PAGE VISIBILITY
+            </div>
+            <h2 className="font-display text-2xl font-semibold text-[var(--adm-text)] mt-0.5">
+              Show or Hide Pricing on Main Page
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="adm-card-nested p-4">
+              <ToggleSwitch
+                checked={showPricingSection}
+                onChange={onChangeShowPricingSection}
+                label="Show Pricing Section on Main Page"
+                description="Hide or reveal the entire #pricing section and nav anchor on your homepage."
+                showStateBadge
+                onText="SHOWN"
+                offText="HIDDEN"
+              />
+            </div>
+
+            <div className="adm-card-nested p-4">
+              <ToggleSwitch
+                checked={form.showPricesOnMainPage !== false}
+                onChange={(checked) =>
+                  onChange({ ...form, showPricesOnMainPage: checked })
+                }
+                disabled={!showPricingSection}
+                label="Show Exact Price Numbers ($ / ₹)"
+                description="Turn off to hide currency figures and display CUSTOM QUOTE instead."
+                showStateBadge
+                onText="PRICES ON"
+                offText="QUOTE ONLY"
+              />
+            </div>
+          </div>
+        </section>
+
         {/* 1. CURRENCY & SECTION HEADING */}
         <section className="adm-card p-5 sm:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--adm-border)]">
@@ -650,17 +695,18 @@ export function PricingPanel({
               >
                 {form.plans.map((plan) => {
                   const isPop = !!plan.popular;
-                  const displayPrice = formatPlanPrice(
-                    plan.price,
-                    form.currencySymbol
-                  );
+                  const showAmounts = form.showPricesOnMainPage !== false;
+                  const displayPrice = showAmounts
+                    ? formatPlanPrice(plan.price, form.currencySymbol)
+                    : "CUSTOM QUOTE";
                   const isCustom = /^custom$/i.test((plan.price || "").trim());
-                  const cadence =
-                    plan.cadence !== undefined && plan.cadence !== null
-                      ? plan.cadence
-                      : isCustom
-                      ? ""
-                      : "/ month";
+                  const cadence = !showAmounts
+                    ? "Tailored to scope"
+                    : plan.cadence !== undefined && plan.cadence !== null
+                    ? plan.cadence
+                    : isCustom
+                    ? ""
+                    : "/ month";
 
                   return (
                     <div

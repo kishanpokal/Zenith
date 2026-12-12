@@ -4,8 +4,22 @@ import React from "react";
 import Link from "next/link";
 import { siteConfig } from "@/data/site-config";
 
-export function Footer() {
+import type { SectionVisibilitySettings } from "@/lib/settings-service";
+
+interface FooterProps {
+  sectionVisibility?: Partial<SectionVisibilitySettings>;
+}
+
+export function Footer({ sectionVisibility }: FooterProps = {}) {
   const currentYear = new Date().getFullYear();
+
+  const footerNav = [
+    { label: "Work", href: "/#work", visKey: "selectedWork" as const },
+    { label: "Services", href: "/#services", visKey: "services" as const },
+    { label: "How It Works", href: "/#process", visKey: "process" as const },
+    { label: "Pricing", href: "/#pricing", visKey: "pricing" as const },
+    { label: "FAQ", href: "/#faq", visKey: "faq" as const },
+  ].filter((item) => !sectionVisibility || sectionVisibility[item.visKey] !== false);
 
   return (
     <footer
@@ -48,34 +62,16 @@ export function Footer() {
               NAVIGATION
             </div>
             <ul className="space-y-2.5 text-xs font-mono text-[#9BAAA2]">
-              <li>
-                <a href="/#work" className="hover:text-[#00E5A0] transition-colors">
-                  01 / Work
-                </a>
-              </li>
-              <li>
-                <a href="/#services" className="hover:text-[#00E5A0] transition-colors">
-                  02 / Services
-                </a>
-              </li>
-              <li>
-                <a href="/#process" className="hover:text-[#00E5A0] transition-colors">
-                  03 / How It Works
-                </a>
-              </li>
-              <li>
-                <a href="/#pricing" className="hover:text-[#00E5A0] transition-colors">
-                  04 / Pricing
-                </a>
-              </li>
-              <li>
-                <a href="/#faq" className="hover:text-[#00E5A0] transition-colors">
-                  05 / FAQ
-                </a>
-              </li>
+              {footerNav.map((item, idx) => (
+                <li key={item.href}>
+                  <a href={item.href} className="hover:text-[#00E5A0] transition-colors">
+                    {String(idx + 1).padStart(2, "0")} / {item.label}
+                  </a>
+                </li>
+              ))}
               <li>
                 <Link href="/work" className="hover:text-[#00E5A0] transition-colors">
-                  06 / Archive
+                  {String(footerNav.length + 1).padStart(2, "0")} / Archive
                 </Link>
               </li>
             </ul>

@@ -2,6 +2,10 @@
 
 import React, { useMemo, useState } from "react";
 import { Project } from "@/data/projects";
+import type {
+  CustomCategoryItem,
+  WorkFolderItem,
+} from "@/lib/settings-service";
 import {
   Youtube,
   Sparkles,
@@ -26,6 +30,7 @@ import {
   ChevronDown,
   Film,
   Plus,
+  FolderOpen,
 } from "lucide-react";
 import {
   EDITORIAL_CATEGORIES,
@@ -38,6 +43,8 @@ interface ProjectsManagerProps {
   projects: Project[];
   loading: boolean;
   retentionReelIds: string[];
+  customCategories?: CustomCategoryItem[];
+  customFolders?: WorkFolderItem[];
   youtubeUrl: string;
   onChangeYoutubeUrl: (url: string) => void;
   fetchingMeta: boolean;
@@ -65,6 +72,8 @@ export function ProjectsManager({
   projects,
   loading,
   retentionReelIds,
+  customCategories = [],
+  customFolders = [],
   youtubeUrl,
   onChangeYoutubeUrl,
   fetchingMeta,
@@ -100,13 +109,24 @@ export function ProjectsManager({
   }, [projects]);
 
   const availableCategories = useMemo(() => {
-    const set = new Set<string>(EDITORIAL_CATEGORIES);
+    const list: string[] = [...EDITORIAL_CATEGORIES];
+    customCategories.forEach((c) => {
+      const clean = c.name.trim();
+      if (clean && !list.some((x) => x.toLowerCase() === clean.toLowerCase())) {
+        list.push(clean);
+      }
+    });
     projects.forEach((p) => {
       const normalized = normalizeCategoryValue(p.category);
-      if (normalized) set.add(normalized);
+      if (
+        normalized &&
+        !list.some((x) => x.toLowerCase() === normalized.toLowerCase())
+      ) {
+        list.push(normalized);
+      }
     });
-    return Array.from(set);
-  }, [projects]);
+    return list;
+  }, [projects, customCategories]);
 
   const isFiltered =
     searchQuery.trim().length > 0 ||
@@ -267,7 +287,7 @@ export function ProjectsManager({
                 Add New Video from YouTube
               </h2>
               <p className="text-xs text-[var(--adm-muted)] truncate">
-                Paste any Public or Unlisted YouTube / Shorts link — title, thumbnail, and ratio load automatically
+                Paste any Public or Unlisted YouTube / Shorts link: title, thumbnail, and ratio load automatically
               </p>
             </div>
           </div>
@@ -416,8 +436,9 @@ export function ProjectsManager({
                         </span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
-                        {EDITORIAL_CATEGORIES.map((cat) => {
-                          const isSelected = newProject.category === cat;
+                        {availableCategories.map((cat) => {
+                          const isSelected =
+                            newProject.category.toLowerCase() === cat.toLowerCase();
                           return (
                             <button
                               key={cat}
@@ -425,7 +446,7 @@ export function ProjectsManager({
                               onClick={() =>
                                 onChangeNewProject({ ...newProject, category: cat })
                               }
-                              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all border cursor-pointer ${
+                              className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors border cursor-pointer ${
                                 isSelected
                                   ? "bg-[var(--adm-accent)] text-[var(--adm-accent-fg)] border-[var(--adm-accent)]"
                                   : "bg-[var(--adm-surface-2)] text-[var(--adm-text-2)] border-[var(--adm-border)] hover:border-[var(--adm-border-strong)] hover:text-[var(--adm-text)]"
@@ -437,6 +458,57 @@ export function ProjectsManager({
                         })}
                       </div>
                     </div>
+
+                    {customFolders.length > 0 && (
+                      <div>
+                        <div className="flex items-center justify-between mb-1.5">
+                          <label className="adm-label mb-0 inline-flex items-center gap-1.5">
+                            <FolderOpen className="w-3.5 h-3.5 text-[var(--adm-amber)]" />
+                            <span>Assign to Custom Work Folders</span>
+                          </label>
+                          <span className="text-xs font-mono text-[var(--adm-muted)]">
+                            {(newProject.folderIds || []).length} selected
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {customFolders.map((folder) => {
+                            const selectedIds = newProject.folderIds || [];
+                            const checked = selectedIds.includes(folder.id);
+                            return (
+                              <button
+                                key={folder.id}
+                                type="button"
+                                onClick={() => {
+                                  const next = checked
+                                    ? selectedIds.filter((id) => id !== folder.id)
+                                    : [...selectedIds, folder.id];
+                                  onChangeNewProject({ ...newProject, folderIds: next });
+                                }}
+                                className="px-3 py-1.5 rounded-[4px] text-xs font-medium border inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                                style={{
+                                  backgroundColor: checked
+                                    ? "var(--adm-amber-soft)"
+                                    : "var(--adm-surface-2)",
+                                  borderColor: checked
+                                    ? "var(--adm-amber-border)"
+                                    : "var(--adm-border)",
+                                  color: checked
+                                    ? "var(--adm-amber)"
+                                    : "var(--adm-text-2)",
+                                }}
+                              >
+                                <Check
+                                  className={`w-3 h-3 transition-opacity duration-150 ${
+                                    checked ? "opacity-100" : "opacity-0 hidden"
+                                  }`}
+                                />
+                                <span>{folder.name}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
 
                     {/* Visual Format Toggle */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -853,7 +925,7 @@ export function ProjectsManager({
                             }
                             className="appearance-none bg-[var(--adm-surface-2)] hover:bg-[var(--adm-hover)] border border-[var(--adm-border)] hover:border-[var(--adm-accent-border)] text-[11px] font-medium text-[var(--adm-accent)] pl-2 pr-6 py-0.5 rounded-md cursor-pointer focus:outline-none focus:ring-1 focus:ring-[var(--adm-accent)]"
                           >
-                            {EDITORIAL_CATEGORIES.map((cat) => (
+                            {availableCategories.map((cat) => (
                               <option key={cat} value={cat}>
                                 {cat}
                               </option>
@@ -994,11 +1066,11 @@ export function ProjectsManager({
                       {/* Status Top Badges */}
                       <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
                         <span
-                          className="px-2 py-0.5 rounded-md text-[10px] font-semibold backdrop-blur-sm"
+                          className="px-2 py-0.5 rounded-[4px] text-[10px] font-mono font-bold uppercase"
                           style={{
                             backgroundColor: isPublished
-                              ? "rgba(4, 120, 87, 0.85)"
-                              : "rgba(180, 83, 9, 0.85)",
+                              ? "rgba(4, 120, 87, 0.92)"
+                              : "rgba(180, 83, 9, 0.92)",
                             color: "#FFFFFF",
                           }}
                         >

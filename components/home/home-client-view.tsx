@@ -19,17 +19,22 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { ScrollProgressBar } from "@/components/scroll-progress";
 import { CinematicPreloader } from "@/components/preloader";
 import { Project } from "@/data/projects";
+import {
+  DEFAULT_SECTION_VISIBILITY,
+  DEFAULT_MAIN_PAGE_CONTROLS,
+  type ShowcaseSettings,
+} from "@/data/showcase-types";
 
 interface HomeClientViewProps {
   initialProjects: Project[];
-  initialSettings: any;
+  initialSettings: ShowcaseSettings;
 }
 
 export function HomeClientView({
   initialProjects,
   initialSettings,
 }: HomeClientViewProps) {
-  const [settings, setSettings] = useState(initialSettings);
+  const [settings, setSettings] = useState<ShowcaseSettings>(initialSettings);
   const [selectedShowreel, setSelectedShowreel] = useState<Project | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [inquiryPackage, setInquiryPackage] = useState<string | undefined>(undefined);
@@ -53,9 +58,20 @@ export function HomeClientView({
     };
   }, []);
 
+  const vis = {
+    ...DEFAULT_SECTION_VISIBILITY,
+    ...(settings?.sectionVisibility || {}),
+  };
+
+  const controls = {
+    ...DEFAULT_MAIN_PAGE_CONTROLS,
+    ...(settings?.mainPageControls || {}),
+  };
+
+  const showPrices = settings?.pricing?.showPricesOnMainPage !== false;
+
   const heroProject: Project =
-    initialProjects.find((p) => p.featured) ||
-    initialProjects[0];
+    initialProjects.find((p) => p.featured) || initialProjects[0];
 
   const openHeroShowreel = () => {
     if (settings?.hero?.youtubeId) {
@@ -93,92 +109,111 @@ export function HomeClientView({
   return (
     <MotionConfig reducedMotion="user">
       <SmoothScroll>
-      {/* Studio Ident Preloader */}
-      <CinematicPreloader />
+        {/* Studio Ident Preloader */}
+        <CinematicPreloader />
 
-      {/* Razor-thin Top Scroll Progress Bar */}
-      <ScrollProgressBar />
+        {/* Razor-thin Top Scroll Progress Bar */}
+        <ScrollProgressBar />
 
-      <main className="min-h-screen bg-[#090D0B] text-[#F5F7F6] selection:bg-[#00E5A0] selection:text-[#090D0B]">
-        {/* Navigation & Floating Mobile Bar */}
-        <Navigation
-          isLightboxOpen={!!selectedShowreel}
-          onMobileMenuChange={setIsMobileMenuOpen}
-        />
-
-        {/* SECTION 1: Above-the-fold Hero + Instant Showreel Stage */}
-        <HeroSection
-          onOpenShowreelModal={openHeroShowreel}
-          featuredThumbnail={settings?.hero?.thumbnail || heroProject?.thumbnail}
-          featuredTitle={settings?.hero?.title || heroProject?.title}
-          videoUrl={
-            settings?.hero?.youtubeUrl ||
-            (heroProject?.youtubeId
-              ? `https://www.youtube.com/watch?v=${heroProject.youtubeId}`
-              : undefined)
-          }
-          headline={settings?.hero?.headline}
-          headlineHighlight={settings?.hero?.headlineHighlight}
-          subheadline={settings?.hero?.subheadline}
-          aspectRatio={heroAspectRatio}
-          isOverlayOpen={!!selectedShowreel || isMobileMenuOpen}
-        />
-
-        {/* SECTION 2: Curated Work Showcase (16:9 Long-Form & Commercials) */}
-        <SelectedWork
-          initialProjects={initialProjects}
-          onSelectProject={(p) => setSelectedShowreel(p)}
-        />
-
-        {/* SECTION 3: Dedicated 9:16 Vertical Reels & Shorts Strip */}
-        <VerticalReelsSection
-          projects={initialProjects}
-          onSelectProject={(p) => setSelectedShowreel(p)}
-          retentionReelIds={settings?.retentionReels?.reelIds}
-        />
-
-        {/* SECTION 4: Inside the Timeline: The Editing Craft & Interactive Before/After */}
-        <BeforeAfter
-          headline={settings?.beforeAfter?.headline}
-          headlineHighlight={settings?.beforeAfter?.headlineHighlight}
-          subheadline={settings?.beforeAfter?.subheadline}
-          beforeImage={settings?.beforeAfter?.beforeImage}
-          afterImage={settings?.beforeAfter?.afterImage}
-          beforeLabel={settings?.beforeAfter?.beforeLabel}
-          afterLabel={settings?.beforeAfter?.afterLabel}
-          beforeNotice={settings?.beforeAfter?.beforeNotice}
-          footerNote={settings?.beforeAfter?.footerNote}
-        />
-
-        {/* SECTION 5: Streamlined Services, 4-Step Process & Transparent Packages */}
-        <ServicesSection />
-        <ProcessSection />
-        <PricingSection
-          onSelectPackage={handleSelectPackage}
-          pricingSettings={settings?.pricing}
-        />
-
-        {/* SECTION 6: Client Proof, FAQ & Direct Booking CTA */}
-        <TestimonialsSection />
-        <FAQSection />
-        <ContactSection
-          initialPackage={inquiryPackage}
-          plans={settings?.pricing?.plans}
-          currencySymbol={settings?.pricing?.currencySymbol}
-        />
-
-        {/* Footer */}
-        <Footer />
-
-        {/* Fullscreen Cinema Video Lightbox */}
-        {selectedShowreel && (
-          <VideoLightbox
-            project={selectedShowreel}
-            onClose={() => setSelectedShowreel(null)}
+        <main className="min-h-screen bg-[#090D0B] text-[#F5F7F6] selection:bg-[#00E5A0] selection:text-[#090D0B]">
+          {/* Navigation & Floating Mobile Bar */}
+          <Navigation
+            isLightboxOpen={!!selectedShowreel}
+            onMobileMenuChange={setIsMobileMenuOpen}
+            sectionVisibility={vis}
+            showAvailabilityBadge={controls.showAvailabilityBadge}
+            availabilityText={controls.availabilityText}
           />
-        )}
-      </main>
-    </SmoothScroll>
+
+          {/* SECTION 1: Above-the-fold Hero + Instant Showreel Stage */}
+          {vis.hero && (
+            <HeroSection
+              onOpenShowreelModal={openHeroShowreel}
+              featuredThumbnail={settings?.hero?.thumbnail || heroProject?.thumbnail}
+              featuredTitle={settings?.hero?.title || heroProject?.title}
+              videoUrl={
+                settings?.hero?.youtubeUrl ||
+                (heroProject?.youtubeId
+                  ? `https://www.youtube.com/watch?v=${heroProject.youtubeId}`
+                  : undefined)
+              }
+              headline={settings?.hero?.headline}
+              headlineHighlight={settings?.hero?.headlineHighlight}
+              subheadline={settings?.hero?.subheadline}
+              aspectRatio={heroAspectRatio}
+              isOverlayOpen={!!selectedShowreel || isMobileMenuOpen}
+            />
+          )}
+
+          {/* SECTION 2: Curated Work Showcase & Custom Work Folders */}
+          {vis.selectedWork && (
+            <SelectedWork
+              initialProjects={initialProjects}
+              onSelectProject={(p) => setSelectedShowreel(p)}
+              customCategories={settings?.customCategories}
+              customFolders={settings?.customFolders}
+              mainPageControls={controls}
+            />
+          )}
+
+          {/* SECTION 3: Dedicated 9:16 Vertical Reels & Shorts Strip */}
+          {vis.verticalReels && (
+            <VerticalReelsSection
+              projects={initialProjects}
+              onSelectProject={(p) => setSelectedShowreel(p)}
+              retentionReelIds={settings?.retentionReels?.reelIds}
+            />
+          )}
+
+          {/* SECTION 4: Inside the Timeline: Interactive Before/After */}
+          {vis.beforeAfter && (
+            <BeforeAfter
+              headline={settings?.beforeAfter?.headline}
+              headlineHighlight={settings?.beforeAfter?.headlineHighlight}
+              subheadline={settings?.beforeAfter?.subheadline}
+              beforeImage={settings?.beforeAfter?.beforeImage}
+              afterImage={settings?.beforeAfter?.afterImage}
+              beforeLabel={settings?.beforeAfter?.beforeLabel}
+              afterLabel={settings?.beforeAfter?.afterLabel}
+              beforeNotice={settings?.beforeAfter?.beforeNotice}
+              footerNote={settings?.beforeAfter?.footerNote}
+            />
+          )}
+
+          {/* SECTION 5: Services, 4-Step Process & Pricing */}
+          {vis.services && <ServicesSection />}
+          {vis.process && <ProcessSection />}
+          {vis.pricing && (
+            <PricingSection
+              onSelectPackage={handleSelectPackage}
+              pricingSettings={settings?.pricing}
+            />
+          )}
+
+          {/* SECTION 6: Client Proof, FAQ & Direct Booking CTA */}
+          {vis.testimonials && <TestimonialsSection />}
+          {vis.faq && <FAQSection />}
+          {vis.contact && (
+            <ContactSection
+              initialPackage={inquiryPackage}
+              plans={settings?.pricing?.plans}
+              currencySymbol={settings?.pricing?.currencySymbol}
+              showPrices={showPrices}
+            />
+          )}
+
+          {/* Footer */}
+          <Footer sectionVisibility={vis} />
+
+          {/* Fullscreen Cinema Video Lightbox */}
+          {selectedShowreel && (
+            <VideoLightbox
+              project={selectedShowreel}
+              onClose={() => setSelectedShowreel(null)}
+            />
+          )}
+        </main>
+      </SmoothScroll>
     </MotionConfig>
   );
 }

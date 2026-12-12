@@ -1,5 +1,5 @@
 /* ============================================================================
-   ZENITH STUDIO ADMIN — DUAL THEME DESIGN SYSTEM (LIGHT & DARK)
+   ZENITH STUDIO ADMIN — 35MM ARCHIVAL FILM VAULT & CUTTING DESK (MASTER.md)
    Strictly scoped under `.zenith-admin` so public portfolio remains untouched.
    ============================================================================ */
 
@@ -8,95 +8,112 @@
   --adm-font-display: var(--font-display, Georgia), Georgia, serif;
   --adm-font-mono: var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+  --adm-radius-xs: 4px;
+  --adm-radius-sm: 6px;
+  --adm-radius-md: 8px;
+  --adm-radius-lg: 10px;
+
+  --adm-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --adm-dur-fast: 140ms;
+  --adm-dur-mid: 260ms;
+  --adm-dur-panel: 360ms;
+
   font-family: var(--adm-font-sans);
-  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 220ms var(--adm-ease), color 220ms var(--adm-ease);
 }
 
-/* DARK THEME — Emerald × Graphite */
+/* DARK THEME (DEFAULT) — Light-Table Charcoal */
 .zenith-admin[data-theme="dark"] {
-  --adm-bg: #090D0B;
-  --adm-bg-subtle: #111714;
-  --adm-surface: #151C19;
-  --adm-surface-2: #1B2420;
-  --adm-hover: #222D28;
-  --adm-border: rgba(245, 247, 246, 0.09);
-  --adm-border-strong: rgba(245, 247, 246, 0.18);
+  --adm-bg: #0B0E0D;
+  --adm-bg-subtle: #0F1311;
+  --adm-surface: #121715;
+  --adm-surface-2: #19201D;
+  --adm-hover: #212A26;
+  --adm-border: #26322D;
+  --adm-border-strong: #394A43;
 
-  --adm-text: #F5F7F6;
-  --adm-text-2: #CBD6D0;
-  --adm-muted: #9BAAA2;
+  --adm-text: #E8EFEA;
+  --adm-text-2: #C5D1CA;
+  --adm-muted: #94A69D;
 
   --adm-accent: #00E5A0;
-  --adm-accent-hover: #63F5C2;
+  --adm-accent-hover: #4BF0BC;
   --adm-accent-active: #00B880;
   --adm-accent-soft: rgba(0, 229, 160, 0.14);
-  --adm-accent-border: rgba(0, 229, 160, 0.35);
-  --adm-accent-fg: #090D0B;
+  --adm-accent-border: rgba(0, 229, 160, 0.42);
+  --adm-accent-fg: #07120E;
 
-  --adm-success: #34d399;
-  --adm-success-soft: rgba(52, 211, 153, 0.12);
-  --adm-success-border: rgba(52, 211, 153, 0.32);
+  --adm-amber: #F5A524;
+  --adm-amber-soft: rgba(245, 165, 36, 0.14);
+  --adm-amber-border: rgba(245, 165, 36, 0.42);
 
-  --adm-warning: #fbbf24;
-  --adm-warning-soft: rgba(251, 191, 36, 0.12);
-  --adm-warning-border: rgba(251, 191, 36, 0.32);
+  --adm-success: #00E5A0;
+  --adm-success-soft: rgba(0, 229, 160, 0.12);
+  --adm-success-border: rgba(0, 229, 160, 0.36);
 
-  --adm-danger: #f87171;
+  --adm-warning: #F5A524;
+  --adm-warning-soft: rgba(245, 165, 36, 0.13);
+  --adm-warning-border: rgba(245, 165, 36, 0.38);
+
+  --adm-danger: #F87171;
   --adm-danger-soft: rgba(248, 113, 113, 0.12);
-  --adm-danger-border: rgba(248, 113, 113, 0.32);
+  --adm-danger-border: rgba(248, 113, 113, 0.36);
 
-  --adm-info: #60a5fa;
+  --adm-info: #60A5FA;
   --adm-info-soft: rgba(96, 165, 250, 0.12);
-  --adm-info-border: rgba(96, 165, 250, 0.32);
+  --adm-info-border: rgba(96, 165, 250, 0.36);
 
-  --adm-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --adm-shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.6);
-  --adm-shadow-lg: 0 20px 50px -12px rgba(0, 0, 0, 0.75);
-  --adm-backdrop: rgba(5, 5, 7, 0.8);
+  --adm-shadow-sm: none;
+  --adm-shadow-md: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+  --adm-shadow-lg: 0 20px 44px -12px rgba(0, 0, 0, 0.72);
+  --adm-backdrop: rgba(5, 7, 6, 0.86);
 }
 
-/* LIGHT THEME — Warm Studio Daylight */
+/* LIGHT THEME — Daylight Loupe */
 .zenith-admin[data-theme="light"] {
-  --adm-bg: #f6f5f1;
-  --adm-bg-subtle: #ffffff;
-  --adm-surface: #ffffff;
-  --adm-surface-2: #f1efe9;
-  --adm-hover: #e7e4dc;
-  --adm-border: #e2dfd6;
-  --adm-border-strong: #cbc6b9;
+  --adm-bg: #F4F2EC;
+  --adm-bg-subtle: #FAF9F5;
+  --adm-surface: #FFFFFF;
+  --adm-surface-2: #EAE6DC;
+  --adm-hover: #E0DBD0;
+  --adm-border: #D4CFC3;
+  --adm-border-strong: #B5AEA0;
 
-  --adm-text: #171614;
-  --adm-text-2: #4e4b44;
-  --adm-muted: #78736a;
+  --adm-text: #141716;
+  --adm-text-2: #3A423E;
+  --adm-muted: #56615B;
 
-  --adm-accent: #059669;
-  --adm-accent-hover: #047857;
-  --adm-accent-active: #065f46;
-  --adm-accent-soft: rgba(5, 150, 105, 0.11);
-  --adm-accent-border: rgba(5, 150, 105, 0.32);
-  --adm-accent-fg: #ffffff;
+  --adm-accent: #047857;
+  --adm-accent-hover: #065F46;
+  --adm-accent-active: #064E3B;
+  --adm-accent-soft: rgba(4, 120, 87, 0.11);
+  --adm-accent-border: rgba(4, 120, 87, 0.34);
+  --adm-accent-fg: #FFFFFF;
+
+  --adm-amber: #9A5B00;
+  --adm-amber-soft: rgba(154, 91, 0, 0.11);
+  --adm-amber-border: rgba(154, 91, 0, 0.34);
 
   --adm-success: #047857;
-  --adm-success-soft: rgba(4, 120, 87, 0.09);
-  --adm-success-border: rgba(4, 120, 87, 0.28);
+  --adm-success-soft: rgba(4, 120, 87, 0.1);
+  --adm-success-border: rgba(4, 120, 87, 0.32);
 
-  --adm-warning: #b45309;
-  --adm-warning-soft: rgba(180, 83, 9, 0.1);
-  --adm-warning-border: rgba(180, 83, 9, 0.28);
+  --adm-warning: #9A5B00;
+  --adm-warning-soft: rgba(154, 91, 0, 0.1);
+  --adm-warning-border: rgba(154, 91, 0, 0.32);
 
-  --adm-danger: #dc2626;
-  --adm-danger-soft: rgba(220, 38, 38, 0.09);
-  --adm-danger-border: rgba(220, 38, 38, 0.28);
+  --adm-danger: #C81E1E;
+  --adm-danger-soft: rgba(200, 30, 30, 0.09);
+  --adm-danger-border: rgba(200, 30, 30, 0.3);
 
-  --adm-info: #2563eb;
-  --adm-info-soft: rgba(37, 99, 235, 0.09);
-  --adm-info-border: rgba(37, 99, 235, 0.28);
+  --adm-info: #1D4ED8;
+  --adm-info-soft: rgba(29, 78, 216, 0.09);
+  --adm-info-border: rgba(29, 78, 216, 0.3);
 
-  --adm-shadow-sm: 0 1px 2px rgba(23, 22, 20, 0.05);
-  --adm-shadow-md: 0 8px 24px -6px rgba(23, 22, 20, 0.08);
-  --adm-shadow-lg: 0 20px 50px -12px rgba(23, 22, 20, 0.16);
-  --adm-backdrop: rgba(23, 22, 20, 0.45);
+  --adm-shadow-sm: none;
+  --adm-shadow-md: 0 8px 20px -8px rgba(20, 23, 22, 0.1);
+  --adm-shadow-lg: 0 20px 44px -12px rgba(20, 23, 22, 0.18);
+  --adm-backdrop: rgba(20, 23, 22, 0.56);
 }
 
 /* Disable film-grain overlay while inside Admin Console */
@@ -105,38 +122,71 @@ body[data-admin-theme] .bg-film-grain {
 }
 
 body[data-admin-theme="light"] {
-  background-color: #f6f5f1 !important;
-  color: #171614 !important;
+  background-color: #F4F2EC !important;
+  color: #141716 !important;
 }
 
 body[data-admin-theme="dark"] {
-  background-color: #090D0B !important;
-  color: #F5F7F6 !important;
+  background-color: #0B0E0D !important;
+  color: #E8EFEA !important;
 }
 
 /* Theme-aware native dropdown options */
 .zenith-admin[data-theme="dark"] select option {
-  background-color: #151C19;
-  color: #F5F7F6;
+  background-color: #121715;
+  color: #E8EFEA;
 }
 
 .zenith-admin[data-theme="light"] select option {
-  background-color: #ffffff;
-  color: #171614;
+  background-color: #FFFFFF;
+  color: #141716;
 }
 
-/* Shared Admin Component Primitives */
+/* Shared Architectural Vault Primitives */
 .adm-card {
   background-color: var(--adm-surface);
   border: 1px solid var(--adm-border);
-  border-radius: 14px;
+  border-radius: var(--adm-radius-md);
   box-shadow: var(--adm-shadow-sm);
 }
 
 .adm-card-nested {
   background-color: var(--adm-surface-2);
   border: 1px solid var(--adm-border);
-  border-radius: 10px;
+  border-radius: var(--adm-radius-sm);
+}
+
+.adm-vault-interactive {
+  position: relative;
+  transition: transform var(--adm-dur-fast) var(--adm-ease),
+    border-color var(--adm-dur-fast) var(--adm-ease),
+    background-color var(--adm-dur-fast) var(--adm-ease);
+}
+
+.adm-vault-tally-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background-color: var(--adm-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--adm-dur-mid) var(--adm-ease);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .adm-vault-interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--adm-border-strong);
+    transition: transform var(--adm-dur-fast) var(--adm-ease), border-color var(--adm-dur-fast) var(--adm-ease);
+  }
+
+  .adm-vault-interactive:hover .adm-vault-tally-bar {
+    transform: scaleX(1);
+    transition: transform var(--adm-dur-mid) var(--adm-ease);
+  }
 }
 
 .adm-label {
@@ -151,6 +201,7 @@ body[data-admin-theme="dark"] {
   font-size: 12px;
   color: var(--adm-muted);
   line-height: 1.5;
+  max-width: 60ch;
 }
 
 .adm-input,
@@ -159,11 +210,13 @@ body[data-admin-theme="dark"] {
   width: 100%;
   background-color: var(--adm-surface-2);
   border: 1px solid var(--adm-border);
-  border-radius: 8px;
+  border-radius: var(--adm-radius-sm);
   color: var(--adm-text);
   font-size: 13px;
   line-height: 1.45;
-  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  transition: border-color var(--adm-dur-fast) var(--adm-ease),
+    box-shadow var(--adm-dur-fast) var(--adm-ease),
+    background-color var(--adm-dur-fast) var(--adm-ease);
 }
 
 .adm-input,
@@ -181,18 +234,30 @@ body[data-admin-theme="dark"] {
   color: var(--adm-muted);
 }
 
-.adm-input:hover,
-.adm-select:hover,
-.adm-textarea:hover {
+.adm-input:hover:not(:disabled),
+.adm-select:hover:not(:disabled),
+.adm-textarea:hover:not(:disabled) {
   border-color: var(--adm-border-strong);
+  transition: border-color var(--adm-dur-fast) var(--adm-ease);
 }
 
+.adm-input:focus-visible,
+.adm-select:focus-visible,
+.adm-textarea:focus-visible,
 .adm-input:focus,
 .adm-select:focus,
 .adm-textarea:focus {
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   border-color: var(--adm-accent);
   box-shadow: 0 0 0 3px var(--adm-accent-soft);
+}
+
+.adm-input:disabled,
+.adm-select:disabled,
+.adm-textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .adm-btn-primary {
@@ -201,26 +266,37 @@ body[data-admin-theme="dark"] {
   justify-content: center;
   gap: 8px;
   min-height: 40px;
-  padding: 8px 18px;
-  border-radius: 8px;
+  padding: 8px 16px;
+  border-radius: var(--adm-radius-sm);
+  border: 1px solid var(--adm-accent);
   background-color: var(--adm-accent);
   color: var(--adm-accent-fg);
   font-size: 13px;
   font-weight: 600;
-  transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+  transition: background-color var(--adm-dur-fast) var(--adm-ease),
+    transform var(--adm-dur-fast) var(--adm-ease),
+    opacity var(--adm-dur-fast) var(--adm-ease);
   cursor: pointer;
 }
 
 .adm-btn-primary:hover:not(:disabled) {
   background-color: var(--adm-accent-hover);
+  transform: translateY(-1px);
+  transition: background-color var(--adm-dur-fast) var(--adm-ease), transform var(--adm-dur-fast) var(--adm-ease);
+}
+
+.adm-btn-primary:focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
 }
 
 .adm-btn-primary:active:not(:disabled) {
+  background-color: var(--adm-accent-active);
   transform: scale(0.985);
 }
 
 .adm-btn-primary:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -231,24 +307,42 @@ body[data-admin-theme="dark"] {
   gap: 8px;
   min-height: 40px;
   padding: 8px 14px;
-  border-radius: 8px;
+  border-radius: var(--adm-radius-sm);
   background-color: var(--adm-surface-2);
   border: 1px solid var(--adm-border);
   color: var(--adm-text);
   font-size: 13px;
   font-weight: 500;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color var(--adm-dur-fast) var(--adm-ease),
+    border-color var(--adm-dur-fast) var(--adm-ease),
+    transform var(--adm-dur-fast) var(--adm-ease);
   cursor: pointer;
 }
 
 .adm-btn-secondary:hover:not(:disabled) {
   background-color: var(--adm-hover);
   border-color: var(--adm-border-strong);
+  transition: background-color var(--adm-dur-fast) var(--adm-ease), border-color var(--adm-dur-fast) var(--adm-ease);
+}
+
+.adm-btn-secondary:focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
+}
+
+.adm-btn-secondary:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .adm-btn-secondary:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.zenith-admin button:focus-visible,
+.zenith-admin a:focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
 }
 
 /* Custom crisp scrollbar inside admin scroll areas */
@@ -264,4 +358,15 @@ body[data-admin-theme="dark"] {
 .zenith-admin ::-webkit-scrollbar-thumb {
   background: var(--adm-border-strong);
   border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zenith-admin,
+  .zenith-admin *,
+  .zenith-admin *::before,
+  .zenith-admin *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

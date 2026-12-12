@@ -27,6 +27,7 @@ export interface Project {
   published: boolean;
   timecode: string;
   order: number;
+  folderIds?: string[];
   updatedAt?: string;
 }
 

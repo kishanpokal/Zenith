@@ -1,5 +1,7 @@
 export type AdminTab =
+  | "gatekeeper"
   | "projects"
+  | "folders"
   | "hero"
   | "retention"
   | "beforeAfter"
@@ -19,6 +21,7 @@ export interface StagedProject {
   pacingStyle: string;
   featured: boolean;
   published: boolean;
+  folderIds?: string[];
 }
 
 export interface HeroFormState {
@@ -78,6 +81,98 @@ export const EDITORIAL_CATEGORIES = [
   "Business & Education",
   "Promotional",
 ] as const;
+
+export const MAIN_PAGE_SECTIONS_META: Array<{
+  key:
+    | "hero"
+    | "selectedWork"
+    | "verticalReels"
+    | "beforeAfter"
+    | "services"
+    | "process"
+    | "pricing"
+    | "testimonials"
+    | "faq"
+    | "contact";
+  title: string;
+  anchor: string;
+  description: string;
+  editorTab?: AdminTab;
+  editorLabel?: string;
+}> = [
+  {
+    key: "hero",
+    title: "Hero Showreel & Headline",
+    anchor: "#top",
+    description: "Opening headline, intro copy, and flagship showreel player.",
+    editorTab: "hero",
+    editorLabel: "Edit Hero",
+  },
+  {
+    key: "selectedWork",
+    title: "Selected Work & Custom Folders",
+    anchor: "#work",
+    description: "Filterable portfolio grid, custom work folders, and archive link.",
+    editorTab: "projects",
+    editorLabel: "Manage Videos",
+  },
+  {
+    key: "verticalReels",
+    title: "Featured 3 Reels Strip",
+    anchor: "#vertical-reels",
+    description: "Three pinned 9:16 vertical retention reels on the main page.",
+    editorTab: "retention",
+    editorLabel: "Pick 3 Reels",
+  },
+  {
+    key: "beforeAfter",
+    title: "Before & After Comparison",
+    anchor: "#before-after",
+    description: "Interactive raw-vs-finished split comparison frame.",
+    editorTab: "beforeAfter",
+    editorLabel: "Edit Frames",
+  },
+  {
+    key: "services",
+    title: "Editing Services & Craft",
+    anchor: "#services",
+    description: "Studio capabilities across pacing, sound design, and color.",
+  },
+  {
+    key: "process",
+    title: "Production Workflow",
+    anchor: "#process",
+    description: "End-to-end delivery timeline from raw footage to final cut.",
+  },
+  {
+    key: "pricing",
+    title: "Pricing & Packages",
+    anchor: "#pricing",
+    description: "Show or hide the full pricing section on your main page.",
+    editorTab: "pricing",
+    editorLabel: "Edit Pricing",
+  },
+  {
+    key: "testimonials",
+    title: "Client Testimonials",
+    anchor: "#testimonials",
+    description: "Creator and brand feedback cards.",
+  },
+  {
+    key: "faq",
+    title: "Frequently Asked Questions",
+    anchor: "#faq",
+    description: "Turnaround, revisions, and workflow answers.",
+  },
+  {
+    key: "contact",
+    title: "Contact & Inquiry Form",
+    anchor: "#contact",
+    description: "Project brief submission form and direct WhatsApp links.",
+    editorTab: "leads",
+    editorLabel: "View Inquiries",
+  },
+];
 
 export const CURRENCY_PRESETS = [
   { symbol: "$", code: "USD", name: "US Dollar" },

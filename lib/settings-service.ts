@@ -1,74 +1,36 @@
 import fs from "fs";
 import path from "path";
 import { unstable_cache, revalidateTag, revalidatePath } from "next/cache";
-import { PricingSettings, DEFAULT_PRICING_SETTINGS } from "@/data/pricing";
+import { PricingSettings } from "@/data/pricing";
 import {
   getShowcaseSettingsFromDb,
   saveShowcaseSettingsToDb,
 } from "@/lib/firebase";
+import {
+  type SectionVisibilitySettings,
+  type MainPageControlsSettings,
+  type CustomCategoryItem,
+  type WorkFolderItem,
+  type ShowcaseSettings,
+  DEFAULT_SECTION_VISIBILITY,
+  DEFAULT_MAIN_PAGE_CONTROLS,
+  DEFAULT_SHOWCASE_SETTINGS,
+} from "@/data/showcase-types";
+
+export type {
+  SectionVisibilitySettings,
+  MainPageControlsSettings,
+  CustomCategoryItem,
+  WorkFolderItem,
+  ShowcaseSettings,
+};
+export {
+  DEFAULT_SECTION_VISIBILITY,
+  DEFAULT_MAIN_PAGE_CONTROLS,
+  DEFAULT_SHOWCASE_SETTINGS,
+};
 
 const SETTINGS_PATH = path.join(process.cwd(), "data", "showcase-settings.json");
-
-export interface ShowcaseSettings {
-  hero: {
-    youtubeUrl: string;
-    youtubeId: string;
-    title: string;
-    headline: string;
-    headlineHighlight: string;
-    subheadline: string;
-    thumbnail: string;
-    aspectRatio?: "9:16" | "16:9";
-  };
-  retentionReels: {
-    reelIds: string[];
-  };
-  beforeAfter: {
-    headline: string;
-    headlineHighlight: string;
-    subheadline: string;
-    beforeImage: string;
-    afterImage: string;
-    beforeLabel: string;
-    afterLabel: string;
-    beforeNotice: string;
-    footerNote: string;
-  };
-  pricing: PricingSettings;
-}
-
-export const DEFAULT_SHOWCASE_SETTINGS: ShowcaseSettings = {
-  hero: {
-    youtubeUrl: "https://youtube.com/shorts/ASX9EFdHez0?feature=share",
-    youtubeId: "ASX9EFdHez0",
-    title: "Motion-1",
-    headline: "WE EDIT FOR",
-    headlineHighlight: "RETENTION.",
-    subheadline:
-      "Zenith Video Editing crafts high-impact post-production for creators and brands. Fast cuts, clean sound, and motion graphics that keep viewers watching.",
-    thumbnail: "https://i.ytimg.com/vi/ASX9EFdHez0/maxresdefault.jpg",
-  },
-  retentionReels: {
-    reelIds: [
-      "proj-1793179416247-16uu5",
-      "proj-1793243601981-angsz",
-      "proj-1793243623115-h32uv",
-    ],
-  },
-  beforeAfter: {
-    headline: "SAME FOOTAGE.",
-    headlineHighlight: "different impact.",
-    subheadline:
-      "Drag the slider to see how raw camera footage transforms into a polished, high-performing video.",
-    beforeImage: "/images/Raw Podcast Setup Before Color Grading.png",
-    afterImage: "/images/Save Time, Work Smart.png",
-    beforeLabel: "RAW FOOTAGE",
-    afterLabel: "FINISHED EDIT",
-    beforeNotice: "RAW CAMERA TAKE",
-    footerNote: "Great editing keeps what matters and cuts the rest.",
-  },
-  pricing: DEFAULT_PRICING_SETTINGS,
-};
 
 export function extractYouTubeId(url: string): string | null {
   if (!url) return null;
@@ -95,6 +57,47 @@ function normalizeCurrencySymbol(symbol: unknown, fallback = "$"): string {
   if (typeof symbol !== "string") return fallback;
   const trimmed = symbol.trim();
   return trimmed.length > 0 ? trimmed : fallback;
+}
+
+function normalizeCustomCategories(
+  raw: unknown,
+  fallback: CustomCategoryItem[]
+): CustomCategoryItem[] {
+  if (!Array.isArray(raw)) return fallback;
+  return raw
+    .filter((item): item is Record<string, any> => Boolean(item && typeof item === "object"))
+    .map((item, idx) => ({
+      id: typeof item.id === "string" && item.id.trim() ? item.id.trim() : `cat-${idx + 1}`,
+      name: typeof item.name === "string" ? item.name.trim() : "",
+      description: typeof item.description === "string" ? item.description.trim() : "",
+      showOnMainPage: item.showOnMainPage !== false,
+      showInArchive: item.showInArchive !== false,
+      order: typeof item.order === "number" ? item.order : idx + 1,
+    }))
+    .filter((item) => item.name.length > 0)
+    .sort((a, b) => a.order - b.order);
+}
+
+function normalizeWorkFolders(
+  raw: unknown,
+  fallback: WorkFolderItem[]
+): WorkFolderItem[] {
+  if (!Array.isArray(raw)) return fallback;
+  return raw
+    .filter((item): item is Record<string, any> => Boolean(item && typeof item === "object"))
+    .map((item, idx) => ({
+      id: typeof item.id === "string" && item.id.trim() ? item.id.trim() : `folder-${idx + 1}`,
+      name: typeof item.name === "string" ? item.name.trim() : "",
+      description: typeof item.description === "string" ? item.description.trim() : "",
+      projectIds: Array.isArray(item.projectIds)
+        ? item.projectIds.filter((pid): pid is string => typeof pid === "string" && pid.trim().length > 0)
+        : [],
+      showOnMainPage: item.showOnMainPage !== false,
+      showInArchive: item.showInArchive !== false,
+      order: typeof item.order === "number" ? item.order : idx + 1,
+    }))
+    .filter((item) => item.name.length > 0)
+    .sort((a, b) => a.order - b.order);
 }
 
 export function mergeShowcaseSettings(
@@ -133,6 +136,10 @@ export function mergeShowcaseSettings(
   const pricing: PricingSettings = {
     ...base.pricing,
     ...rawPricing,
+    showPricesOnMainPage:
+      typeof rawPricing.showPricesOnMainPage === "boolean"
+        ? rawPricing.showPricesOnMainPage
+        : base.pricing.showPricesOnMainPage !== false,
     currencySymbol: normalizeCurrencySymbol(
       rawPricing.currencySymbol,
       base.pricing.currencySymbol || "$"
@@ -143,11 +150,58 @@ export function mergeShowcaseSettings(
         : base.pricing.plans,
   };
 
+  const sectionVisibility: SectionVisibilitySettings = {
+    ...base.sectionVisibility,
+    ...(override.sectionVisibility && typeof override.sectionVisibility === "object"
+      ? override.sectionVisibility
+      : {}),
+  };
+
+  const rawControls =
+    override.mainPageControls && typeof override.mainPageControls === "object"
+      ? override.mainPageControls
+      : {};
+
+  const mainPageControls: MainPageControlsSettings = {
+    ...base.mainPageControls,
+    ...rawControls,
+    availabilityText:
+      typeof rawControls.availabilityText === "string" &&
+      rawControls.availabilityText.trim().length > 0
+        ? rawControls.availabilityText.trim()
+        : base.mainPageControls.availabilityText,
+    selectedWorkLimit:
+      typeof rawControls.selectedWorkLimit === "number" &&
+      rawControls.selectedWorkLimit >= 2 &&
+      rawControls.selectedWorkLimit <= 12
+        ? rawControls.selectedWorkLimit
+        : base.mainPageControls.selectedWorkLimit,
+    hiddenHomeCategories: Array.isArray(rawControls.hiddenHomeCategories)
+      ? rawControls.hiddenHomeCategories.filter(
+          (c: unknown): c is string => typeof c === "string" && c.trim().length > 0
+        )
+      : base.mainPageControls.hiddenHomeCategories,
+  };
+
+  const customCategories = normalizeCustomCategories(
+    override.customCategories,
+    base.customCategories
+  );
+
+  const customFolders = normalizeWorkFolders(
+    override.customFolders,
+    base.customFolders
+  );
+
   return {
     hero,
     retentionReels,
     beforeAfter,
     pricing,
+    sectionVisibility,
+    mainPageControls,
+    customCategories,
+    customFolders,
   };
 }
 
@@ -212,6 +266,7 @@ export function revalidateSettingsCache(): void {
   try {
     revalidateTag("settings");
     revalidatePath("/");
+    revalidatePath("/work");
   } catch (err) {
     console.warn("[settings-service] revalidate error:", err);
   }
@@ -225,76 +280,35 @@ export async function updateShowcaseSettings(
   body: Record<string, any>
 ): Promise<{ settings: ShowcaseSettings; savedToDisk: boolean; savedToFirestore: boolean }> {
   const current = await fetchShowcaseSettingsRaw();
-
-  const updatedHero = {
-    ...current.hero,
-    ...(body.hero && typeof body.hero === "object" ? body.hero : {}),
-  };
+  const merged = mergeShowcaseSettings(current, body);
 
   if (body.hero?.youtubeUrl) {
     const extractedId = extractYouTubeId(body.hero.youtubeUrl);
     if (extractedId) {
-      updatedHero.youtubeId = extractedId;
+      merged.hero.youtubeId = extractedId;
       if (!body.hero.thumbnail) {
-        updatedHero.thumbnail = `https://i.ytimg.com/vi/${extractedId}/maxresdefault.jpg`;
+        merged.hero.thumbnail = `https://i.ytimg.com/vi/${extractedId}/maxresdefault.jpg`;
       }
     }
   }
 
-  const updatedBeforeAfter = {
-    ...current.beforeAfter,
-    ...(body.beforeAfter && typeof body.beforeAfter === "object"
-      ? body.beforeAfter
-      : {}),
-  };
-
-  if (updatedBeforeAfter.beforeImage) {
-    updatedBeforeAfter.beforeImage = sanitizeImagePath(updatedBeforeAfter.beforeImage);
+  if (merged.beforeAfter.beforeImage) {
+    merged.beforeAfter.beforeImage = sanitizeImagePath(merged.beforeAfter.beforeImage);
   }
-  if (updatedBeforeAfter.afterImage) {
-    updatedBeforeAfter.afterImage = sanitizeImagePath(updatedBeforeAfter.afterImage);
+  if (merged.beforeAfter.afterImage) {
+    merged.beforeAfter.afterImage = sanitizeImagePath(merged.beforeAfter.afterImage);
   }
 
-  const updatedPricing: PricingSettings =
-    body.pricing && typeof body.pricing === "object"
-      ? {
-          ...current.pricing,
-          ...body.pricing,
-          currencySymbol: normalizeCurrencySymbol(
-            body.pricing.currencySymbol,
-            current.pricing.currencySymbol || "$"
-          ),
-          plans:
-            Array.isArray(body.pricing.plans) && body.pricing.plans.length > 0
-              ? body.pricing.plans
-              : current.pricing.plans,
-        }
-      : current.pricing;
-
-  const updatedRetentionReels =
-    body.retentionReels && Array.isArray(body.retentionReels.reelIds)
-      ? { reelIds: body.retentionReels.reelIds.slice(0, 3) }
-      : current.retentionReels;
-
-  const newSettings: ShowcaseSettings = {
-    hero: updatedHero,
-    retentionReels: updatedRetentionReels,
-    beforeAfter: updatedBeforeAfter,
-    pricing: updatedPricing,
-  };
-
-  const savedToDisk = writeLocalSettings(newSettings);
+  const savedToDisk = writeLocalSettings(merged);
 
   let savedToFirestore = false;
   try {
-    savedToFirestore = await saveShowcaseSettingsToDb(newSettings);
+    savedToFirestore = await saveShowcaseSettingsToDb(merged);
   } catch (err) {
-    // Unauthenticated API routes cannot write if Firestore rules enforce request.auth != null;
-    // AdminDashboardClient writes directly via signed-in Firebase SDK as well.
     console.warn("[settings-service] Server Firestore write skipped:", err);
   }
 
   revalidateSettingsCache();
 
-  return { settings: newSettings, savedToDisk, savedToFirestore };
+  return { settings: merged, savedToDisk, savedToFirestore };
 }

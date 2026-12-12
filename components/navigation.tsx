@@ -7,24 +7,35 @@ import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight, Menu, X, Play } from "lucide-react";
 
+import type { SectionVisibilitySettings } from "@/lib/settings-service";
+
 interface NavigationProps {
   onOpenContact?: () => void;
   isLightboxOpen?: boolean;
   onMobileMenuChange?: (open: boolean) => void;
+  sectionVisibility?: Partial<SectionVisibilitySettings>;
+  showAvailabilityBadge?: boolean;
+  availabilityText?: string;
 }
 
 const NAV_LINKS = [
-  { label: "Work", href: "#work", id: "work" },
-  { label: "Services", href: "#services", id: "services" },
-  { label: "Process", href: "#process", id: "process" },
-  { label: "Investment", href: "#pricing", id: "pricing" },
-  { label: "FAQ", href: "#faq", id: "faq" },
+  { label: "Work", href: "#work", id: "work", visKey: "selectedWork" as const },
+  { label: "Services", href: "#services", id: "services", visKey: "services" as const },
+  { label: "Process", href: "#process", id: "process", visKey: "process" as const },
+  { label: "Investment", href: "#pricing", id: "pricing", visKey: "pricing" as const },
+  { label: "FAQ", href: "#faq", id: "faq", visKey: "faq" as const },
 ];
 
 export function Navigation({
   isLightboxOpen = false,
   onMobileMenuChange,
+  sectionVisibility,
+  showAvailabilityBadge = true,
+  availabilityText = "Available",
 }: NavigationProps) {
+  const visibleNavLinks = NAV_LINKS.filter(
+    (item) => !sectionVisibility || sectionVisibility[item.visKey] !== false
+  );
   const pathname = usePathname();
   const isHome = pathname === "/";
 
@@ -174,7 +185,7 @@ export function Navigation({
             aria-label="Primary Navigation"
             className="hidden md:flex items-center gap-7 lg:gap-9 font-sans text-[13px] font-medium tracking-wide"
           >
-            {NAV_LINKS.map((item) => {
+            {visibleNavLinks.map((item) => {
               const isActive = activeSection === item.id;
               const resolvedHref = isHome ? item.href : `/${item.href}`;
               return (
@@ -203,10 +214,12 @@ export function Navigation({
 
           {/* RIGHT: AVAILABILITY & CTA */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#151C19] border border-[#1F2A25] text-[10px] font-mono text-[#CBD6D0] tracking-[0.12em] uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0]" />
-              <span>Available</span>
-            </div>
+            {showAvailabilityBadge && (
+              <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-[5px] bg-[#151C19] border border-[#1F2A25] text-[10px] font-mono text-[#CBD6D0] tracking-[0.12em] uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0]" />
+                <span>{availabilityText || "Available"}</span>
+              </div>
+            )}
 
             <a
               href={siteConfig.contact.whatsappUrl}
@@ -272,21 +285,23 @@ export function Navigation({
 
             <div className="divide-y divide-[#1F2A25] border-y border-[#1F2A25]">
               {[
-                { num: "01", label: "Selected Work", href: "#work" },
-                { num: "02", label: "Vertical Reels", href: "#vertical-reels" },
-                { num: "03", label: "Before & After", href: "#before-after" },
-                { num: "04", label: "Services", href: "#services" },
-                { num: "05", label: "How It Works", href: "#process" },
-                { num: "06", label: "Investment", href: "#pricing" },
-                { num: "07", label: "FAQ", href: "#faq" },
-              ].map((link) => (
+                { num: "01", label: "Selected Work", href: "#work", visKey: "selectedWork" as const },
+                { num: "02", label: "Vertical Reels", href: "#vertical-reels", visKey: "verticalReels" as const },
+                { num: "03", label: "Before & After", href: "#before-after", visKey: "beforeAfter" as const },
+                { num: "04", label: "Services", href: "#services", visKey: "services" as const },
+                { num: "05", label: "How It Works", href: "#process", visKey: "process" as const },
+                { num: "06", label: "Investment", href: "#pricing", visKey: "pricing" as const },
+                { num: "07", label: "FAQ", href: "#faq", visKey: "faq" as const },
+              ]
+                .filter((l) => !sectionVisibility || sectionVisibility[l.visKey] !== false)
+                .map((link, i) => (
                 <a
                   key={link.href}
                   href={isHome ? link.href : `/${link.href}`}
                   onClick={(e) => handleLinkClick(e, link.href)}
                   className="py-3.5 flex items-baseline gap-4 group min-h-[48px]"
                 >
-                  <span className="font-mono text-xs text-[#00E5A0]">{link.num}</span>
+                  <span className="font-mono text-xs text-[#00E5A0]">{String(i + 1).padStart(2, "0")}</span>
                   <span className="text-2xl font-display font-medium text-[#F5F7F6] group-hover:text-[#00E5A0] transition-colors">
                     {link.label}
                   </span>

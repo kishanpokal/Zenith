@@ -14,6 +14,14 @@ import {
 import { auth, db, saveShowcaseSettingsToDb } from "@/lib/firebase";
 import { Project } from "@/data/projects";
 import { PricingSettings, DEFAULT_PRICING_SETTINGS } from "@/data/pricing";
+import {
+  DEFAULT_SECTION_VISIBILITY,
+  DEFAULT_MAIN_PAGE_CONTROLS,
+  type SectionVisibilitySettings,
+  type MainPageControlsSettings,
+  type CustomCategoryItem,
+  type WorkFolderItem,
+} from "@/data/showcase-types";
 import { AdminVideoPreviewModal } from "@/components/admin-video-preview-modal";
 import { AdminLogin } from "@/components/admin-login";
 import { AdminThemeProvider } from "@/components/admin/admin-theme-context";
@@ -22,6 +30,8 @@ import {
   ToastContainer,
   ConfirmModal,
 } from "@/components/admin/admin-ui";
+import { MainPageControlPanel } from "@/components/admin/main-page-control-panel";
+import { FoldersCategoriesPanel } from "@/components/admin/folders-categories-panel";
 import { ProjectsManager } from "@/components/admin/projects-manager";
 import { ProjectEditModal } from "@/components/admin/project-edit-modal";
 import { HeroSettingsPanel } from "@/components/admin/hero-settings-panel";
@@ -83,7 +93,7 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
   const activeAuthToken = sessionToken || token;
 
   // Navigation & Notifications
-  const [activeAdminTab, setActiveAdminTab] = useState<AdminTab>("projects");
+  const [activeAdminTab, setActiveAdminTab] = useState<AdminTab>("gatekeeper");
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogState | null>(null);
   const [confirmBusy, setConfirmBusy] = useState(false);
@@ -122,6 +132,24 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
   const [savedPricingForm, setSavedPricingForm] = useState<PricingSettings>(
     DEFAULT_PRICING_SETTINGS
   );
+
+  // Main Page Visibility, Custom Folders & Custom Categories
+  const [sectionVisibility, setSectionVisibility] =
+    useState<SectionVisibilitySettings>(DEFAULT_SECTION_VISIBILITY);
+  const [savedSectionVisibility, setSavedSectionVisibility] =
+    useState<SectionVisibilitySettings>(DEFAULT_SECTION_VISIBILITY);
+
+  const [mainPageControls, setMainPageControls] =
+    useState<MainPageControlsSettings>(DEFAULT_MAIN_PAGE_CONTROLS);
+  const [savedMainPageControls, setSavedMainPageControls] =
+    useState<MainPageControlsSettings>(DEFAULT_MAIN_PAGE_CONTROLS);
+
+  const [customCategories, setCustomCategories] = useState<CustomCategoryItem[]>([]);
+  const [savedCustomCategories, setSavedCustomCategories] = useState<CustomCategoryItem[]>([]);
+
+  const [customFolders, setCustomFolders] = useState<WorkFolderItem[]>([]);
+  const [savedCustomFolders, setSavedCustomFolders] = useState<WorkFolderItem[]>([]);
+
   const [savingSettings, setSavingSettings] = useState(false);
 
   // Client Leads State
@@ -168,8 +196,43 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
     [beforeAfterForm, savedBeforeAfterForm]
   );
   const isPricingDirty = useMemo(
-    () => JSON.stringify(pricingForm) !== JSON.stringify(savedPricingForm),
-    [pricingForm, savedPricingForm]
+    () =>
+      JSON.stringify(pricingForm) !== JSON.stringify(savedPricingForm) ||
+      sectionVisibility.pricing !== savedSectionVisibility.pricing,
+    [pricingForm, savedPricingForm, sectionVisibility.pricing, savedSectionVisibility.pricing]
+  );
+  const isGatekeeperDirty = useMemo(
+    () =>
+      JSON.stringify(sectionVisibility) !==
+        JSON.stringify(savedSectionVisibility) ||
+      JSON.stringify(mainPageControls) !==
+        JSON.stringify(savedMainPageControls) ||
+      (pricingForm.showPricesOnMainPage !== false) !==
+        (savedPricingForm.showPricesOnMainPage !== false),
+    [
+      sectionVisibility,
+      savedSectionVisibility,
+      mainPageControls,
+      savedMainPageControls,
+      pricingForm.showPricesOnMainPage,
+      savedPricingForm.showPricesOnMainPage,
+    ]
+  );
+  const isFoldersDirty = useMemo(
+    () =>
+      JSON.stringify(customFolders) !== JSON.stringify(savedCustomFolders) ||
+      JSON.stringify(customCategories) !==
+        JSON.stringify(savedCustomCategories) ||
+      JSON.stringify(mainPageControls.hiddenHomeCategories) !==
+        JSON.stringify(savedMainPageControls.hiddenHomeCategories),
+    [
+      customFolders,
+      savedCustomFolders,
+      customCategories,
+      savedCustomCategories,
+      mainPageControls.hiddenHomeCategories,
+      savedMainPageControls.hiddenHomeCategories,
+    ]
   );
 
   // Listen to Firebase Authentication state
@@ -292,6 +355,34 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
           };
           setPricingForm(pricingData);
           setSavedPricingForm(pricingData);
+        }
+
+        if (data.sectionVisibility) {
+          const visData: SectionVisibilitySettings = {
+            ...DEFAULT_SECTION_VISIBILITY,
+            ...data.sectionVisibility,
+          };
+          setSectionVisibility(visData);
+          setSavedSectionVisibility(visData);
+        }
+
+        if (data.mainPageControls) {
+          const ctrlData: MainPageControlsSettings = {
+            ...DEFAULT_MAIN_PAGE_CONTROLS,
+            ...data.mainPageControls,
+          };
+          setMainPageControls(ctrlData);
+          setSavedMainPageControls(ctrlData);
+        }
+
+        if (Array.isArray(data.customCategories)) {
+          setCustomCategories(data.customCategories);
+          setSavedCustomCategories(data.customCategories);
+        }
+
+        if (Array.isArray(data.customFolders)) {
+          setCustomFolders(data.customFolders);
+          setSavedCustomFolders(data.customFolders);
         }
       }
     } catch {
@@ -446,9 +537,45 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
       currencySymbol: pricingForm.currencySymbol.trim() || "$",
     };
     await persistSettingsSection(
-      { pricing: normalizedPricing },
-      "Pricing & plans updated on live site",
+      {
+        pricing: normalizedPricing,
+        sectionVisibility: {
+          ...sectionVisibility,
+        },
+      },
+      "Pricing & visibility updated on live site",
       "Failed to save pricing settings",
+      setSavingSettings
+    );
+  };
+
+  // Main Page Gatekeeper Save Handler
+  const handleSaveGatekeeper = async () => {
+    await persistSettingsSection(
+      {
+        sectionVisibility,
+        mainPageControls,
+        pricing: {
+          ...pricingForm,
+          currencySymbol: pricingForm.currencySymbol.trim() || "$",
+        },
+      },
+      "Main Page visibility & controls published",
+      "Failed to publish Main Page settings",
+      setSavingSettings
+    );
+  };
+
+  // Custom Folders & Categories Save Handler
+  const handleSaveFoldersAndCategories = async () => {
+    await persistSettingsSection(
+      {
+        customFolders,
+        customCategories,
+        mainPageControls,
+      },
+      "Custom folders & categories saved to live site",
+      "Failed to save folders & categories",
       setSavingSettings
     );
   };
@@ -547,6 +674,7 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
           : "1.2s avg cut rhythm",
         featured: false,
         published: true,
+        folderIds: [],
       });
 
       showToast("Video info fetched — review and publish below");
@@ -577,6 +705,7 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
         pacingStyle: newProject.pacingStyle,
         featured: newProject.featured,
         published: newProject.published,
+        folderIds: newProject.folderIds || [],
       };
 
       const res = await fetch("/api/projects", {
@@ -594,11 +723,34 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
         return;
       }
 
-      showToast(
-        newProject.published
-          ? `Published "${newProject.title}" to your live portfolio`
-          : `Saved "${newProject.title}" as a hidden draft`
-      );
+      const createdRes = await res.json();
+      const createdProject = createdRes?.project;
+      if (
+        createdProject?.id &&
+        Array.isArray(newProject.folderIds) &&
+        newProject.folderIds.length > 0
+      ) {
+        const syncedFolders = customFolders.map((f) => {
+          if (!newProject.folderIds?.includes(f.id)) return f;
+          if (f.projectIds.includes(createdProject.id)) return f;
+          return { ...f, projectIds: [...f.projectIds, createdProject.id] };
+        });
+        setCustomFolders(syncedFolders);
+        await persistSettingsSection(
+          { customFolders: syncedFolders },
+          newProject.published
+            ? `Published "${newProject.title}" to your live portfolio`
+            : `Saved "${newProject.title}" as a hidden draft`,
+          "Video saved, but folder sync failed",
+          setSavingSettings
+        );
+      } else {
+        showToast(
+          newProject.published
+            ? `Published "${newProject.title}" to your live portfolio`
+            : `Saved "${newProject.title}" as a hidden draft`
+        );
+      }
       setNewProject(null);
       setYoutubeUrl("");
       await loadProjects();
@@ -736,7 +888,40 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
       });
 
       if (res.ok) {
-        showToast(`Saved changes to "${updated.title}"`);
+        // Keep customFolders.projectIds synchronized with updated.folderIds
+        if (customFolders.length > 0 && Array.isArray(updated.folderIds)) {
+          const targetFolderSet = new Set(updated.folderIds);
+          let folderChanged = false;
+          const nextFolders = customFolders.map((f) => {
+            const hasNow = targetFolderSet.has(f.id);
+            const hadBefore = f.projectIds.includes(updated.id);
+            if (hasNow && !hadBefore) {
+              folderChanged = true;
+              return { ...f, projectIds: [...f.projectIds, updated.id] };
+            }
+            if (!hasNow && hadBefore) {
+              folderChanged = true;
+              return {
+                ...f,
+                projectIds: f.projectIds.filter((pid) => pid !== updated.id),
+              };
+            }
+            return f;
+          });
+          if (folderChanged) {
+            setCustomFolders(nextFolders);
+            await persistSettingsSection(
+              { customFolders: nextFolders },
+              `Saved changes to "${updated.title}"`,
+              "Saved edits, but failed to sync custom folders",
+              setSavingSettings
+            );
+          } else {
+            showToast(`Saved changes to "${updated.title}"`);
+          }
+        } else {
+          showToast(`Saved changes to "${updated.title}"`);
+        }
         setEditingProject(null);
         await loadProjects();
       } else {
@@ -836,6 +1021,8 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
   }
 
   const newLeadsCount = leads.filter((l) => (l.status || "new") === "new").length;
+  const liveProjectsCount = projects.filter((p) => p.published !== false).length;
+  const liveSectionsCount = Object.values(sectionVisibility).filter(Boolean).length;
 
   return (
     <>
@@ -843,10 +1030,15 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
         activeTab={activeAdminTab}
         onSelectTab={setActiveAdminTab}
         projectsCount={projects.length}
+        foldersCount={customFolders.length}
         plansCount={pricingForm.plans.length}
         leadsCount={leads.length}
         newLeadsCount={newLeadsCount}
+        liveSectionsCount={liveSectionsCount}
+        showPricingOnMain={sectionVisibility.pricing}
         dirtyTabs={{
+          gatekeeper: isGatekeeperDirty,
+          folders: isFoldersDirty,
           hero: isHeroDirty,
           retention: isRetentionDirty,
           beforeAfter: isBeforeAfterDirty,
@@ -855,11 +1047,45 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
         adminEmail={adminEmail}
         onLogout={handleLogout}
       >
+        {activeAdminTab === "gatekeeper" && (
+          <MainPageControlPanel
+            sectionVisibility={sectionVisibility}
+            mainPageControls={mainPageControls}
+            showPricesOnMainPage={pricingForm.showPricesOnMainPage !== false}
+            customCategories={customCategories}
+            customFolders={customFolders}
+            projectsCount={projects.length}
+            liveProjectsCount={liveProjectsCount}
+            newLeadsCount={newLeadsCount}
+            dirty={isGatekeeperDirty}
+            saving={savingSettings}
+            onChangeSectionVisibility={setSectionVisibility}
+            onChangeMainPageControls={setMainPageControls}
+            onChangeShowPrices={(show) =>
+              setPricingForm((prev) => ({ ...prev, showPricesOnMainPage: show }))
+            }
+            onSave={handleSaveGatekeeper}
+            onDiscard={() => {
+              setSectionVisibility(savedSectionVisibility);
+              setMainPageControls(savedMainPageControls);
+              setPricingForm((prev) => ({
+                ...prev,
+                showPricesOnMainPage:
+                  savedPricingForm.showPricesOnMainPage !== false,
+              }));
+              showInfo("Reverted unsaved Main Page changes");
+            }}
+            onNavigateTab={setActiveAdminTab}
+          />
+        )}
+
         {activeAdminTab === "projects" && (
           <ProjectsManager
             projects={projects}
             loading={loadingProjects}
             retentionReelIds={retentionReelIds}
+            customCategories={customCategories}
+            customFolders={customFolders}
             youtubeUrl={youtubeUrl}
             onChangeYoutubeUrl={(val) => {
               setYoutubeUrl(val);
@@ -880,6 +1106,37 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
             onEditProject={setEditingProject}
             onPreviewProject={setPreviewProject}
             onDeleteProject={handleRequestDeleteProject}
+            onNotifyInfo={showInfo}
+          />
+        )}
+
+        {activeAdminTab === "folders" && (
+          <FoldersCategoriesPanel
+            projects={projects}
+            customFolders={customFolders}
+            customCategories={customCategories}
+            hiddenHomeCategories={mainPageControls.hiddenHomeCategories}
+            dirty={isFoldersDirty}
+            saving={savingSettings}
+            onChangeFolders={setCustomFolders}
+            onChangeCategories={setCustomCategories}
+            onChangeHiddenHomeCategories={(next) =>
+              setMainPageControls((prev) => ({
+                ...prev,
+                hiddenHomeCategories: next,
+              }))
+            }
+            onSave={handleSaveFoldersAndCategories}
+            onDiscard={() => {
+              setCustomFolders(savedCustomFolders);
+              setCustomCategories(savedCustomCategories);
+              setMainPageControls((prev) => ({
+                ...prev,
+                hiddenHomeCategories:
+                  savedMainPageControls.hiddenHomeCategories,
+              }));
+              showInfo("Reverted unsaved Folders & Categories changes");
+            }}
             onNotifyInfo={showInfo}
           />
         )}
@@ -934,12 +1191,20 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
         {activeAdminTab === "pricing" && (
           <PricingPanel
             form={pricingForm}
+            showPricingSection={sectionVisibility.pricing}
             dirty={isPricingDirty}
             saving={savingSettings}
             onChange={setPricingForm}
+            onChangeShowPricingSection={(show) =>
+              setSectionVisibility((prev) => ({ ...prev, pricing: show }))
+            }
             onSave={handleSavePricing}
             onDiscard={() => {
               setPricingForm(savedPricingForm);
+              setSectionVisibility((prev) => ({
+                ...prev,
+                pricing: savedSectionVisibility.pricing,
+              }));
               showInfo("Reverted unsaved Pricing changes");
             }}
             onRequestResetDefaults={handleRequestResetPricingDefaults}
@@ -963,6 +1228,8 @@ function AdminDashboardInner({ token = "" }: AdminDashboardClientProps) {
       {/* Edit Project Modal */}
       <ProjectEditModal
         project={editingProject}
+        customCategories={customCategories}
+        customFolders={customFolders}
         saving={savingEdit}
         onClose={() => setEditingProject(null)}
         onSave={handleSaveProjectEdit}

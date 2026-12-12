@@ -12,6 +12,7 @@ export interface PricingPlan {
 }
 
 export interface PricingSettings {
+  showPricesOnMainPage?: boolean; // default: true
   currencySymbol: string; // default: "$"
   currencyCode?: string; // default: "USD"
   headline?: string;
@@ -21,6 +22,7 @@ export interface PricingSettings {
 }
 
 export const DEFAULT_PRICING_SETTINGS: PricingSettings = {
+  showPricesOnMainPage: true,
   currencySymbol: "$",
   currencyCode: "USD",
   headline: "SIMPLE PRICING.",

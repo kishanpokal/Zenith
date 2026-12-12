@@ -101,7 +101,7 @@ export function AdminThemeToggle({
         onClick={toggleTheme}
         aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
         title={`Switch to ${theme === "dark" ? "Light" : "Dark"} mode`}
-        className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--adm-surface-2)] hover:bg-[var(--adm-hover)] border border-[var(--adm-border)] hover:border-[var(--adm-border-strong)] text-xs font-medium text-[var(--adm-text)] transition-colors cursor-pointer ${className}`}
+        className={`inline-flex items-center gap-2 px-3 py-2 rounded-[6px] bg-[var(--adm-surface-2)] hover:bg-[var(--adm-hover)] border border-[var(--adm-border)] hover:border-[var(--adm-border-strong)] text-xs font-medium text-[var(--adm-text)] transition-colors cursor-pointer ${className}`}
       >
         {theme === "dark" ? (
           <>
@@ -122,16 +122,16 @@ export function AdminThemeToggle({
     <div
       role="group"
       aria-label="Color theme"
-      className={`inline-flex items-center p-1 rounded-xl bg-[var(--adm-surface-2)] border border-[var(--adm-border)] ${className}`}
+      className={`inline-flex items-center p-1 rounded-[6px] bg-[var(--adm-surface-2)] border border-[var(--adm-border)] ${className}`}
     >
       <button
         type="button"
         onClick={() => setTheme("light")}
         aria-pressed={theme === "light"}
         title="Switch to Light mode"
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer ${
           theme === "light"
-            ? "bg-[var(--adm-surface)] text-[var(--adm-text)] shadow-sm border border-[var(--adm-border)]"
+            ? "bg-[var(--adm-surface)] text-[var(--adm-text)] border border-[var(--adm-border-strong)]"
             : "text-[var(--adm-muted)] hover:text-[var(--adm-text)] border border-transparent"
         }`}
       >
@@ -143,9 +143,9 @@ export function AdminThemeToggle({
         onClick={() => setTheme("dark")}
         aria-pressed={theme === "dark"}
         title="Switch to Dark mode"
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer ${
           theme === "dark"
-            ? "bg-[var(--adm-surface)] text-[var(--adm-text)] shadow-sm border border-[var(--adm-border)]"
+            ? "bg-[var(--adm-surface)] text-[var(--adm-text)] border border-[var(--adm-border-strong)]"
             : "text-[var(--adm-muted)] hover:text-[var(--adm-text)] border border-transparent"
         }`}
       >

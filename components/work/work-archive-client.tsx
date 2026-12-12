@@ -14,7 +14,9 @@ import { Project } from "@/data/projects";
 import {
   matchesCategory,
   getActiveCategorySummaries,
+  getActiveFolderSummaries,
 } from "@/lib/work-categories";
+import type { ShowcaseSettings } from "@/lib/settings-service";
 import {
   Search,
   ArrowLeft,
@@ -27,11 +29,23 @@ import {
 
 interface WorkArchiveClientProps {
   initialProjects: Project[];
+  initialSettings?: ShowcaseSettings;
 }
 
-export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
+type FolderSelection =
+  | { type: "category"; name: string }
+  | { type: "customFolder"; id: string; name: string }
+  | null;
+
+export function WorkArchiveClient({
+  initialProjects,
+  initialSettings,
+}: WorkArchiveClientProps) {
   const [allProjects, setAllProjects] = useState<Project[]>(initialProjects);
-  const [selectedFolder, setSelectedFolder] = useState<string | null>(null);
+  const [settings, setSettings] = useState<ShowcaseSettings | undefined>(
+    initialSettings
+  );
+  const [selectedFolder, setSelectedFolder] = useState<FolderSelection>(null);
   const [viewAllFlat, setViewAllFlat] = useState(false);
   const [formatFilter, setFormatFilter] = useState<"all" | "9:16" | "16:9">("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -45,31 +59,91 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
     }
   }, [initialProjects]);
 
+  useEffect(() => {
+    setSettings(initialSettings);
+  }, [initialSettings]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/settings", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((fresh) => {
+        if (active && fresh) {
+          setSettings(fresh);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const publishedProjects = useMemo(
     () => allProjects.filter((p) => p.published !== false),
     [allProjects]
   );
 
-  const { categories: folderSummaries, allCount } = useMemo(
-    () => getActiveCategorySummaries(publishedProjects),
-    [publishedProjects]
+  const customFolders = useMemo(
+    () =>
+      getActiveFolderSummaries(
+        publishedProjects,
+        settings?.customFolders || [],
+        "archive"
+      ),
+    [publishedProjects, settings?.customFolders]
   );
 
-  // Determine whether we're browsing inside a folder, searching, or viewing all flat videos
+  const { categories: folderSummaries, allCount } = useMemo(
+    () =>
+      getActiveCategorySummaries(publishedProjects, {
+        customCategories: settings?.customCategories || [],
+        scope: "archive",
+      }),
+    [publishedProjects, settings?.customCategories]
+  );
+
+  // Respect ?folder= query param when linking directly from the homepage
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const folderParam = params.get("folder");
+    if (!folderParam) return;
+    const customHit = customFolders.find(
+      (f) => f.id === folderParam || f.name.toLowerCase() === folderParam.toLowerCase()
+    );
+    if (customHit) {
+      setSelectedFolder({ type: "customFolder", id: customHit.id, name: customHit.name });
+      return;
+    }
+    const catHit = folderSummaries.find(
+      (c) => c.name.toLowerCase() === folderParam.toLowerCase()
+    );
+    if (catHit) {
+      setSelectedFolder({ type: "category", name: catHit.name });
+    }
+  }, [customFolders, folderSummaries]);
+
+  const totalVaultFolders = customFolders.length + folderSummaries.length;
+
   const isShowingVideos = Boolean(
     selectedFolder || viewAllFlat || searchQuery.trim().length > 0
   );
 
-  const activeCategoryName = selectedFolder || "All Work";
+  const activeCustomFolderObj = useMemo(() => {
+    if (selectedFolder?.type !== "customFolder") return null;
+    return customFolders.find((f) => f.id === selectedFolder.id) || null;
+  }, [selectedFolder, customFolders]);
 
   const hasMixedFormatsInScope = useMemo(() => {
-    const scopeProjects = selectedFolder
-      ? publishedProjects.filter((p) => matchesCategory(p, selectedFolder))
+    const scopeProjects = activeCustomFolderObj
+      ? activeCustomFolderObj.projects
+      : selectedFolder?.type === "category"
+      ? publishedProjects.filter((p) => matchesCategory(p, selectedFolder.name))
       : publishedProjects;
     const hasVertical = scopeProjects.some((p) => p.aspectRatio === "9:16");
     const hasHorizontal = scopeProjects.some((p) => p.aspectRatio === "16:9");
     return hasVertical && hasHorizontal;
-  }, [publishedProjects, selectedFolder]);
+  }, [publishedProjects, selectedFolder, activeCustomFolderObj]);
 
   useEffect(() => {
     if (!hasMixedFormatsInScope && formatFilter !== "all") {
@@ -78,7 +152,11 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
   }, [hasMixedFormatsInScope, formatFilter]);
 
   const filteredProjects = useMemo(() => {
-    return publishedProjects
+    const baseProjects = activeCustomFolderObj
+      ? activeCustomFolderObj.projects
+      : publishedProjects;
+
+    return baseProjects
       .filter((p) => {
         if (searchQuery.trim()) {
           const q = searchQuery.toLowerCase();
@@ -86,8 +164,16 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
           const matchDesc = p.description.toLowerCase().includes(q);
           const matchClient = p.clientContext.toLowerCase().includes(q);
           const matchCategory = p.category.toLowerCase().includes(q);
-          const matchTags = p.editBreakdown?.some((tag) => tag.toLowerCase().includes(q));
-          if (!matchTitle && !matchDesc && !matchClient && !matchCategory && !matchTags) {
+          const matchTags = p.editBreakdown?.some((tag) =>
+            tag.toLowerCase().includes(q)
+          );
+          if (
+            !matchTitle &&
+            !matchDesc &&
+            !matchClient &&
+            !matchCategory &&
+            !matchTags
+          ) {
             return false;
           }
         }
@@ -95,7 +181,11 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
         if (formatFilter === "9:16" && p.aspectRatio !== "9:16") return false;
         if (formatFilter === "16:9" && p.aspectRatio !== "16:9") return false;
 
-        return matchesCategory(p, activeCategoryName);
+        if (selectedFolder?.type === "category") {
+          return matchesCategory(p, selectedFolder.name);
+        }
+
+        return true;
       })
       .sort((a, b) => {
         if (sortBy === "duration") {
@@ -106,10 +196,26 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
         }
         return (a.order || 0) - (b.order || 0);
       });
-  }, [publishedProjects, searchQuery, formatFilter, activeCategoryName, sortBy]);
+  }, [
+    activeCustomFolderObj,
+    publishedProjects,
+    searchQuery,
+    formatFilter,
+    selectedFolder,
+    sortBy,
+  ]);
 
-  const openFolder = (categoryName: string) => {
-    setSelectedFolder(categoryName);
+  const openCategoryFolder = (categoryName: string) => {
+    setSelectedFolder({ type: "category", name: categoryName });
+    setViewAllFlat(false);
+    setFormatFilter("all");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const openCustomFolder = (folderId: string, folderName: string) => {
+    setSelectedFolder({ type: "customFolder", id: folderId, name: folderName });
     setViewAllFlat(false);
     setFormatFilter("all");
     if (typeof window !== "undefined") {
@@ -130,7 +236,12 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
         <ScrollProgressBar />
 
         <main className="min-h-screen bg-[#090D0B] text-[#F5F7F6] selection:bg-[#00E5A0] selection:text-[#090D0B]">
-          <Navigation isLightboxOpen={!!selectedProject} />
+          <Navigation
+            isLightboxOpen={!!selectedProject}
+            sectionVisibility={settings?.sectionVisibility}
+            showAvailabilityBadge={settings?.mainPageControls?.showAvailabilityBadge}
+            availabilityText={settings?.mainPageControls?.availabilityText}
+          />
 
           {/* HERO ARCHIVE HEADER */}
           <section className="pt-28 lg:pt-32 pb-10 sm:pb-14 relative overflow-hidden border-b border-[#1F2A25]">
@@ -159,8 +270,8 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
                   <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0]" />
                   <span>
                     {selectedFolder
-                      ? `FOLDER: ${selectedFolder.toUpperCase()}`
-                      : `${folderSummaries.length} CATEGORY FOLDERS · ${allCount} CUTS`}
+                      ? `FOLDER: ${selectedFolder.name.toUpperCase()}`
+                      : `${totalVaultFolders} VAULT FOLDERS · ${allCount} CUTS`}
                   </span>
                 </div>
               </div>
@@ -170,13 +281,13 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
                   <span>ARCHIVE 01 / PRODUCTION VAULT</span>
                   <span className="text-[#2A3832]">|</span>
                   <span className="text-[#9BAAA2]">
-                    {selectedFolder ? selectedFolder.toUpperCase() : "CATEGORY FOLDERS"}
+                    {selectedFolder ? selectedFolder.name.toUpperCase() : "WORK FOLDERS"}
                   </span>
                 </div>
 
                 {selectedFolder ? (
                   <h1 className="type-hero text-[#F5F7F6]">
-                    {selectedFolder.toUpperCase()}{" "}
+                    {selectedFolder.name.toUpperCase()}{" "}
                     <span className="font-editorial text-[#00E5A0] lowercase block sm:inline">
                       collection.
                     </span>
@@ -191,9 +302,11 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
                 )}
 
                 <p className="mt-5 type-body text-[#CBD6D0] max-w-2xl">
-                  {selectedFolder
-                    ? `Showing all ${filteredProjects.length} finished cuts inside the ${selectedFolder} folder.`
-                    : "Select any category folder below to open all finished video projects in that discipline, or search directly across the entire vault."}
+                  {activeCustomFolderObj?.description
+                    ? activeCustomFolderObj.description
+                    : selectedFolder
+                    ? `Showing all ${filteredProjects.length} finished cuts inside the ${selectedFolder.name} folder.`
+                    : "Select any work folder or category below to open all finished video projects in that collection, or search directly across the entire vault."}
                 </p>
               </div>
             </div>
@@ -203,7 +316,6 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
           <section className="py-4 bg-[#090D0B] border-b border-[#2A3832] sticky top-16 lg:top-[72px] z-30">
             <div className="container-editorial">
               <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4">
-                {/* Search Input */}
                 <div className="relative flex-1 max-w-md">
                   <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9BAAA2]" />
                   <input
@@ -225,9 +337,7 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
                   )}
                 </div>
 
-                {/* Utility & View Switcher */}
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3 self-end md:self-auto">
-                  {/* Switch between Folders view and All Videos flat view */}
                   <div className="flex items-center gap-1 p-0.5 rounded-[5px] bg-[#1B2420] border border-[#2A3832] text-[10px] font-mono">
                     <button
                       type="button"
@@ -344,7 +454,7 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
                 </div>
               </div>
 
-              {/* Active Category Breadcrumb Strip when inside a folder or viewing videos */}
+              {/* Breadcrumb Strip */}
               {isShowingVideos && (
                 <div className="mt-3 pt-3 border-t border-[#1F2A25] flex items-center gap-2 overflow-x-auto no-scrollbar">
                   <button
@@ -356,13 +466,44 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
                     <span>All Folders</span>
                   </button>
 
+                  {customFolders.map((folder) => {
+                    const isCurrent =
+                      selectedFolder?.type === "customFolder" &&
+                      selectedFolder.id === folder.id;
+                    return (
+                      <button
+                        key={folder.id}
+                        type="button"
+                        onClick={() => openCustomFolder(folder.id, folder.name)}
+                        className={`px-3 py-1.5 rounded-[5px] text-xs font-sans font-medium whitespace-nowrap flex items-center gap-2 shrink-0 border transition-colors ${
+                          isCurrent
+                            ? "bg-[#00E5A0] border-[#00E5A0] text-[#090D0B] font-semibold"
+                            : "bg-[#1B2420] border-[#2A3832] text-[#CBD6D0] hover:text-[#F5F7F6] hover:border-[#1B5E47]"
+                        }`}
+                      >
+                        <span>{folder.name}</span>
+                        <span
+                          className={`font-mono text-[10px] px-1.5 py-0.5 rounded-[3px] ${
+                            isCurrent
+                              ? "bg-[#090D0B]/15 text-[#090D0B]"
+                              : "bg-[#151C19] text-[#9BAAA2]"
+                          }`}
+                        >
+                          {folder.count}
+                        </span>
+                      </button>
+                    );
+                  })}
+
                   {folderSummaries.map((folder) => {
-                    const isCurrent = selectedFolder === folder.name;
+                    const isCurrent =
+                      selectedFolder?.type === "category" &&
+                      selectedFolder.name === folder.name;
                     return (
                       <button
                         key={folder.name}
                         type="button"
-                        onClick={() => openFolder(folder.name)}
+                        onClick={() => openCategoryFolder(folder.name)}
                         className={`px-3 py-1.5 rounded-[5px] text-xs font-sans font-medium whitespace-nowrap flex items-center gap-2 shrink-0 border transition-colors ${
                           isCurrent
                             ? "bg-[#00E5A0] border-[#00E5A0] text-[#090D0B] font-semibold"
@@ -387,42 +528,74 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
             </div>
           </section>
 
-          {/* MAIN WORK BODY: EITHER 350x350 CATEGORY FOLDERS OR CATEGORY VIDEOS */}
+          {/* MAIN WORK BODY: CUSTOM FOLDERS + CATEGORY FOLDERS OR VIDEOS */}
           <section className="section-editorial bg-[#090D0B] relative">
             <div className="container-editorial">
               {!isShowingVideos ? (
-                <>
-                  <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#9BAAA2] mb-12 pb-3.5 border-b border-[#1F2A25]">
+                <div className="space-y-16">
+                  {/* Custom Work Folders Section (when admin created custom folders) */}
+                  {customFolders.length > 0 && (
                     <div>
-                      SHOWING{" "}
-                      <span className="text-[#00E5A0] font-bold">
-                        {folderSummaries.length}
-                      </span>{" "}
-                      ACTIVE CATEGORY FOLDERS
-                    </div>
-                    <span>CLICK ANY FOLDER TO INSPECT ALL VIDEOS</span>
-                  </div>
+                      <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#9BAAA2] mb-10 pb-3.5 border-b border-[#1F2A25]">
+                        <div>
+                          CUSTOM WORK FOLDERS ·{" "}
+                          <span className="text-[#00E5A0] font-bold">
+                            {customFolders.length}
+                          </span>{" "}
+                          CURATED COLLECTIONS
+                        </div>
+                        <span>CURATED BY ZENITH STUDIO</span>
+                      </div>
 
-                  {folderSummaries.length === 0 ? (
-                    <div className="py-24 text-center rounded-[10px] border border-[#2A3832] bg-[#1B2420]">
-                      <p className="text-[#CBD6D0] font-mono text-xs">
-                        NO PUBLISHED VIDEOS AVAILABLE YET.
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="flex flex-wrap justify-center gap-x-8 gap-y-14 sm:gap-x-10 sm:gap-y-16 pt-4">
-                      {folderSummaries.map((folder, idx) => (
-                        <CategoryFolderCard
-                          key={folder.name}
-                          index={idx}
-                          categoryName={folder.name}
-                          projects={folder.projects}
-                          onOpen={openFolder}
-                        />
-                      ))}
+                      <div className="flex flex-wrap justify-center gap-x-8 gap-y-14 sm:gap-x-10 sm:gap-y-16 pt-4">
+                        {customFolders.map((folder, idx) => (
+                          <CategoryFolderCard
+                            key={folder.id}
+                            index={idx}
+                            categoryName={folder.name}
+                            projects={folder.projects}
+                            folderBadgeLabel="CUSTOM WORK FOLDER"
+                            onOpen={() => openCustomFolder(folder.id, folder.name)}
+                          />
+                        ))}
+                      </div>
                     </div>
                   )}
-                </>
+
+                  {/* Category Folders Section */}
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#9BAAA2] mb-12 pb-3.5 border-b border-[#1F2A25]">
+                      <div>
+                        SHOWING{" "}
+                        <span className="text-[#00E5A0] font-bold">
+                          {folderSummaries.length}
+                        </span>{" "}
+                        ACTIVE CATEGORY FOLDERS
+                      </div>
+                      <span>CLICK ANY FOLDER TO INSPECT ALL VIDEOS</span>
+                    </div>
+
+                    {folderSummaries.length === 0 ? (
+                      <div className="py-24 text-center rounded-[10px] border border-[#2A3832] bg-[#1B2420]">
+                        <p className="text-[#CBD6D0] font-mono text-xs">
+                          NO PUBLISHED VIDEOS AVAILABLE YET.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="flex flex-wrap justify-center gap-x-8 gap-y-14 sm:gap-x-10 sm:gap-y-16 pt-4">
+                        {folderSummaries.map((folder, idx) => (
+                          <CategoryFolderCard
+                            key={folder.name}
+                            index={idx}
+                            categoryName={folder.name}
+                            projects={folder.projects}
+                            onOpen={openCategoryFolder}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
               ) : (
                 <>
                   <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#9BAAA2] mb-8 pb-3.5 border-b border-[#1F2A25]">
@@ -431,7 +604,7 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
                         <>
                           FOLDER{" "}
                           <span className="text-[#00E5A0] font-bold uppercase">
-                            {selectedFolder}
+                            {selectedFolder.name}
                           </span>{" "}
                           ·{" "}
                         </>
@@ -466,7 +639,7 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
                         onClick={backToFolders}
                         className="mt-5 px-5 py-2.5 rounded-[5px] bg-[#00E5A0] hover:bg-[#63F5C2] text-[#090D0B] font-sans text-xs font-semibold uppercase tracking-wider transition-colors"
                       >
-                        Back to Category Folders
+                        Back to Work Folders
                       </button>
                     </div>
                   ) : (
@@ -514,7 +687,7 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
             />
           )}
 
-          <Footer />
+          <Footer sectionVisibility={settings?.sectionVisibility} />
         </main>
       </SmoothScroll>
     </MotionConfig>

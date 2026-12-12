@@ -10,6 +10,7 @@ interface CategoryFolderCardProps {
   categoryName: string;
   projects: Project[];
   onOpen: (categoryName: string) => void;
+  folderBadgeLabel?: string;
 }
 
 function FolderSheetThumbnail({
@@ -72,6 +73,7 @@ export function CategoryFolderCard({
   categoryName,
   projects,
   onOpen,
+  folderBadgeLabel = "CATEGORY FOLDER",
 }: CategoryFolderCardProps) {
   const previewItems = projects.slice(0, 3);
   const count = projects.length;
@@ -132,7 +134,7 @@ export function CategoryFolderCard({
             <span className="block w-8 h-[2px] bg-[#00E5A0]/75 group-hover:w-14 group-hover:bg-[#00E5A0] transition-all duration-300 mb-3" />
 
             <div className="font-mono text-[10px] tracking-[0.14em] text-[#9BAAA2] uppercase mb-1">
-              CATEGORY FOLDER
+              {folderBadgeLabel}
             </div>
 
             <h3 className="font-display text-2xl sm:text-[30px] font-medium text-[#F5F7F6] group-hover:text-[#00E5A0] transition-colors duration-200 leading-[1.08] tracking-[-0.015em] line-clamp-2">

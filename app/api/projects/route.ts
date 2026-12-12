@@ -79,6 +79,9 @@ export async function POST(req: NextRequest) {
       published: typeof body.published === "boolean" ? body.published : true,
       timecode: body.timecode || `00:00:${body.duration || "30"}:00`,
       order: existing.length + 1,
+      folderIds: Array.isArray(body.folderIds)
+        ? body.folderIds.filter((fid: unknown): fid is string => typeof fid === "string" && fid.trim().length > 0)
+        : [],
       updatedAt: new Date().toISOString(),
     };
 

@@ -17,9 +17,18 @@ interface ContactSectionProps {
   initialPackage?: string;
   plans?: PricingPlan[];
   currencySymbol?: string;
+  showPrices?: boolean;
 }
 
-function getBudgetOptions(currencySymbol: string) {
+function getBudgetOptions(currencySymbol: string, showPrices: boolean) {
+  if (!showPrices) {
+    return [
+      { value: "Short-Form Monthly Retainer", label: "Short-Form Monthly Retainer" },
+      { value: "Long-Form YouTube Package", label: "Long-Form YouTube Package" },
+      { value: "Single Commercial / Launch", label: "Single Commercial / Launch" },
+      { value: "Full Studio Retainer", label: "Full Studio Retainer" },
+    ];
+  }
   const sym = (currencySymbol || "$").trim() || "$";
   if (sym === "₹") {
     return [
@@ -37,7 +46,14 @@ function getBudgetOptions(currencySymbol: string) {
   ];
 }
 
-function getPlanOptionLabel(plan: PricingPlan, currencySymbol: string) {
+function getPlanOptionLabel(
+  plan: PricingPlan,
+  currencySymbol: string,
+  showPrices: boolean
+) {
+  if (!showPrices) {
+    return `${plan.name} — ${plan.volume}`;
+  }
   return `${plan.name} — ${plan.volume} (${formatPlanPrice(plan.price, currencySymbol)})`;
 }
 
@@ -45,12 +61,13 @@ export function ContactSection({
   initialPackage,
   plans,
   currencySymbol = "$",
+  showPrices = true,
 }: ContactSectionProps = {}) {
   const activeCurrency = (currencySymbol || "$").trim() || "$";
-  const budgetOptions = getBudgetOptions(activeCurrency);
+  const budgetOptions = getBudgetOptions(activeCurrency, showPrices);
   const firstPlanLabel =
     plans && plans.length > 0
-      ? getPlanOptionLabel(plans[0], activeCurrency)
+      ? getPlanOptionLabel(plans[0], activeCurrency, showPrices)
       : "Starter (30 Reels)";
 
   const [formData, setFormData] = useState({
@@ -70,18 +87,18 @@ export function ContactSection({
         (p) => p.name.toLowerCase() === initialPackage.toLowerCase()
       );
       const nextScope = matchedPlan
-        ? getPlanOptionLabel(matchedPlan, activeCurrency)
+        ? getPlanOptionLabel(matchedPlan, activeCurrency, showPrices)
         : initialPackage;
       setFormData((prev) => ({ ...prev, projectType: nextScope }));
     }
-  }, [initialPackage, plans, activeCurrency]);
+  }, [initialPackage, plans, activeCurrency, showPrices]);
 
   useEffect(() => {
     setFormData((prev) => {
       const hasBudgetMatch = budgetOptions.some((b) => b.value === prev.budget);
       return hasBudgetMatch ? prev : { ...prev, budget: budgetOptions[1].value };
     });
-  }, [activeCurrency]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [activeCurrency, showPrices]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -348,7 +365,7 @@ export function ContactSection({
                     >
                       {plans && plans.length > 0 ? (
                         plans.map((p) => {
-                          const label = getPlanOptionLabel(p, activeCurrency);
+                          const label = getPlanOptionLabel(p, activeCurrency, showPrices);
                           return (
                             <option key={p.id} value={label} className="bg-[#1B2420] text-[#F5F7F6]">
                               {label}
@@ -382,7 +399,7 @@ export function ContactSection({
                       htmlFor="contact-budget"
                       className="block text-xs font-sans font-medium text-[#CBD6D0] mb-2"
                     >
-                      Estimated Budget
+                      {showPrices ? "Estimated Budget" : "Engagement Format"}
                     </label>
                     <select
                       id="contact-budget"

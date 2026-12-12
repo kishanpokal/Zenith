@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Project } from "@/data/projects";
 import {
   X,
@@ -49,7 +50,9 @@ export function AdminVideoPreviewModal({
     };
   }, [project, onClose]);
 
-  if (!project) return null;
+  if (!project) {
+    return <AnimatePresence>{null}</AnimatePresence>;
+  }
 
   const isVertical = project.aspectRatio === "9:16";
   const isPublished = project.published !== false;
@@ -66,18 +69,28 @@ export function AdminVideoPreviewModal({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Preview ${project.title}`}
-      className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 backdrop-blur-md animate-in fade-in duration-150 overflow-y-auto"
-      style={{ backgroundColor: "var(--adm-backdrop)" }}
-      onClick={onClose}
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl bg-[var(--adm-surface)] border border-[var(--adm-border-strong)] rounded-2xl shadow-[var(--adm-shadow-lg)] overflow-hidden flex flex-col my-auto max-h-[92vh]"
+    <AnimatePresence>
+      <motion.div
+        key={`preview-${project.id}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Preview ${project.title}`}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+        style={{ backgroundColor: "var(--adm-backdrop)" }}
+        onClick={onClose}
       >
+        <motion.div
+          initial={{ opacity: 0, y: 10, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 6, scale: 0.96 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          onClick={(e) => e.stopPropagation()}
+          className="relative w-full max-w-5xl bg-[var(--adm-surface)] border border-[var(--adm-border-strong)] rounded-[10px] shadow-[var(--adm-shadow-lg)] overflow-hidden flex flex-col my-auto max-h-[92vh]"
+        >
         {/* Header */}
         <header className="px-5 py-4 border-b border-[var(--adm-border)] bg-[var(--adm-bg-subtle)] flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
@@ -349,7 +362,8 @@ export function AdminVideoPreviewModal({
             </div>
           </div>
         </div>
-      </div>
-    </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
   );
 }

@@ -90,18 +90,11 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
 
   return (
     <div className="min-h-screen bg-[var(--adm-bg)] text-[var(--adm-text)] flex flex-col justify-between px-4 py-6 sm:px-8 relative overflow-hidden">
-      {/* Subtle Ambient Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[620px] h-[360px] rounded-full blur-3xl opacity-30"
-        style={{ background: "radial-gradient(circle, var(--adm-accent-soft), transparent 70%)" }}
-      />
-
       {/* Top Navigation & Theme Toggle */}
       <header className="relative z-10 w-full max-w-5xl mx-auto flex items-center justify-between">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--adm-surface)] border border-[var(--adm-border)] hover:border-[var(--adm-border-strong)] text-xs font-medium text-[var(--adm-text-2)] hover:text-[var(--adm-text)] transition-colors"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] bg-[var(--adm-surface)] border border-[var(--adm-border)] hover:border-[var(--adm-border-strong)] text-xs font-medium text-[var(--adm-text-2)] hover:text-[var(--adm-text)] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Portfolio</span>
@@ -113,16 +106,16 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
       {/* Main Centered Auth Card */}
       <main className="relative z-10 w-full max-w-md mx-auto my-auto py-8">
         <div className="text-center mb-7">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--adm-accent-soft)] border border-[var(--adm-accent-border)] text-xs font-semibold text-[var(--adm-accent)] mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[4px] bg-[var(--adm-accent-soft)] border border-[var(--adm-accent-border)] text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--adm-accent)] mb-4">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Zenith Studio Admin</span>
+            <span>Zenith Vault Admin</span>
           </div>
 
           <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--adm-text)] tracking-tight">
-            Welcome Back
+            Studio Sign In
           </h1>
           <p className="text-sm text-[var(--adm-text-2)] mt-2">
-            Sign in to manage videos, showcase sections, pricing, and client inquiries.
+            Sign in to manage main page visibility, custom work folders, categories, pricing, and leads.
           </p>
         </div>
 

@@ -27,6 +27,7 @@
     "footerNote": "Great editing keeps what matters and cuts the rest."
   },
   "pricing": {
+    "showPricesOnMainPage": true,
     "currencySymbol": "₹",
     "currencyCode": "INR",
     "headline": "SIMPLE PRICING.",

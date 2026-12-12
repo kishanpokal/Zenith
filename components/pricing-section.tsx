@@ -20,6 +20,7 @@ export function PricingSection({
   pricingSettings,
 }: PricingSectionProps = {}) {
   const config = pricingSettings || DEFAULT_PRICING_SETTINGS;
+  const showExplicitPrices = config.showPricesOnMainPage !== false;
   const currencySymbol = config.currencySymbol || "$";
   const plans =
     config.plans && config.plans.length > 0
@@ -67,22 +68,25 @@ export function PricingSection({
         >
           {plans.map((plan) => {
             const isPop = !!plan.popular;
-            const displayPrice = formatPlanPrice(plan.price, currencySymbol);
+            const rawDisplayPrice = formatPlanPrice(plan.price, currencySymbol);
             const isCustom = /^custom$/i.test((plan.price || "").trim());
-            const cadence =
-              plan.cadence !== undefined && plan.cadence !== null
-                ? plan.cadence
-                : isCustom
-                ? ""
-                : "/ month";
+            const displayPrice = showExplicitPrices ? rawDisplayPrice : "CUSTOM QUOTE";
+            const cadence = !showExplicitPrices
+              ? "Tailored to scope"
+              : plan.cadence !== undefined && plan.cadence !== null
+              ? plan.cadence
+              : isCustom
+              ? ""
+              : "/ month";
 
-            let whatsappMsg =
-              plan.whatsappMessage ||
-              `Hi Zenith! I want to start a project with the ${plan.name} package (${plan.volume} / ${displayPrice}).`;
-            if (!isCustom) {
+            let whatsappMsg = showExplicitPrices
+              ? plan.whatsappMessage ||
+                `Hi Zenith! I want to start a project with the ${plan.name} package (${plan.volume} / ${rawDisplayPrice}).`
+              : `Hi Zenith! I want to inquire about the ${plan.name} package (${plan.volume}).`;
+            if (showExplicitPrices && !isCustom) {
               whatsappMsg = whatsappMsg.replace(
                 /(?:C\$|A\$|[$€£₹¥]|(?:USD|EUR|GBP|INR|AED|Rs\.?)\s*)\s*[0-9,]+(?:\.[0-9]+)?/gi,
-                displayPrice
+                rawDisplayPrice
               );
             }
 

@@ -82,7 +82,7 @@ export function BeforeAfterPanel({
           <div className="adm-card-nested p-4 space-y-3.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-[var(--adm-text)]">
-                Left Side — Raw Footage Frame
+                Left Side: Raw Footage Frame
               </span>
               <span className="text-[11px] text-[var(--adm-muted)]">Before Edit</span>
             </div>
@@ -146,7 +146,7 @@ export function BeforeAfterPanel({
           <div className="adm-card-nested p-4 space-y-3.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-[var(--adm-accent)]">
-                Right Side — Finished Edit Frame
+                Right Side: Finished Edit Frame
               </span>
               <span className="text-[11px] text-[var(--adm-muted)]">After Edit</span>
             </div>
